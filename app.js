@@ -4,7 +4,9 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'
 
 const positionLabels = {all:'全部位置', initial:'词首', medial:'词中', final:'词尾'};
 const categoryLabels = {all:'全部特征', vowel:'元音音质', voicing:'清浊', place:'部位', manner:'方式'};
-const fallbackInventory = {consonants:['p','b','t','d','k','ɡ','tʃ','dʒ','f','v','θ','ð','s','z','ʃ','ʒ','h','m','n','ŋ','l','ɹ','w','j'], vowels:['i','ɪ','eɪ','ɛ','æ','aɪ','aʊ','oʊ','ɑ','ɔ','ʊ','u','ʌ','ə','ɝ','ɚ']};
+const fallbackInventory = {consonants:['consonant-p','consonant-b','consonant-t','consonant-d','consonant-k','consonant-g','consonant-ch','consonant-j','consonant-f','consonant-v','consonant-th','consonant-dh','consonant-s','consonant-z','consonant-sh','consonant-zh','consonant-h','consonant-m','consonant-n','consonant-ng','consonant-l','consonant-r','consonant-w','consonant-y'], vowels:['vowel-fleece','vowel-kit','vowel-face','vowel-dress','vowel-trap','vowel-price','vowel-mouth','vowel-goat','vowel-lot','vowel-thought','vowel-foot','vowel-goose','vowel-strut','vowel-schwa','vowel-nurse','vowel-r-colored-schwa']};
+const notationLabels = {ipa:'Modern IPA', dj:'DJ', kk:'KK', modernBritish:'Modern British', modernAmerican:'Modern American'};
+const notationKeys = ['ipa','dj','kk','modernBritish','modernAmerican'];
 
 let catalog;
 let audioMap;
@@ -17,7 +19,53 @@ let token = 0;
 let noticeTimer;
 let cancelPending;
 
-const state = {phonemeA:'', phonemeB:'', activeSlot:'A', category:'all', position:'all', search:'', reverse:false};
+const state = {soundA:'', soundB:'', activeSlot:'A', category:'all', position:'all', search:'', reverse:false, notation:'ipa'};
+
+function soundData(soundId) { return catalog?.sounds?.[soundId] || {}; }
+function guideData(soundId) { return phonemeGuide?.[soundId] || {}; }
+function notationFor(soundId, mode = state.notation) {
+  const sound = soundData(soundId);
+  return sound.notations?.[mode] || sound.notations?.modernAmerican || sound.notations?.ipa || soundId;
+}
+function notationMarkup(soundId, mode = state.notation) {
+  if (mode !== 'compare') return `/${esc(notationFor(soundId, mode))}/`;
+  return `<span class="notation-compare-inline">${notationKeys.map((key) => `<span><small>${esc(notationLabels[key])}</small> /${esc(notationFor(soundId, key))}/</span>`).join('')}</span>`;
+}
+function notationRows(soundId) {
+  return notationKeys.map((key) => `<div class="notation-row"><span>${esc(notationLabels[key])}</span><strong>/${esc(notationFor(soundId, key))}/</strong></div>`).join('');
+}
+function legacySoundId(value) {
+  if (!value) return '';
+  if (catalog?.sounds?.[value]) return value;
+  return Object.entries(catalog?.sounds || {}).find(([, sound]) => sound.notations?.ipa === value || sound.notations?.modernAmerican === value)?.[0] || '';
+}
+
+function ensureNavigationUi() {
+  const header = document.querySelector('header');
+  const aboutLink = header?.querySelector('a[href="#about"]');
+  if (header && !header.querySelector('.notation-switcher')) {
+    const tools = document.createElement('div');
+    tools.className = 'header-tools';
+    tools.innerHTML = `<div class="notation-switcher" role="group" aria-label="Notation Display Switcher"><span>Notation Display</span><button data-notation="ipa" aria-pressed="true">Modern IPA</button><button data-notation="dj" aria-pressed="false">DJ</button><button data-notation="kk" aria-pressed="false">KK</button><button data-notation="compare" aria-pressed="false">Compare</button></div><a href="notation-comparison.html">音标体系对照 ↗</a>`;
+    if (aboutLink) {
+      tools.append(aboutLink);
+    } else {
+      const link = document.createElement('a');
+      link.href = '#about';
+      link.textContent = '关于真人录音 ↗';
+      tools.append(link);
+    }
+    header.append(tools);
+  }
+  const workspace = document.querySelector('.workspace');
+  if (workspace && !document.querySelector('.sound-first-note')) {
+    const note = document.createElement('section');
+    note.className = 'sound-first-note';
+    note.setAttribute('aria-labelledby', 'sound-first-title');
+    note.innerHTML = `<div><div class="eyebrow">SOUND-FIRST, SYMBOL-SECOND</div><h2 id="sound-first-title">Sound ≠ Symbol</h2><p>同一个英语音素，在不同转写传统中可能采用不同符号。不要学习三套声音，而要学习一个 sound，并认识它的不同 labels。</p></div><div class="transcription-key"><p><code>/ /</code> = phonemic transcription · 音位转写，表示语言系统中的对立。</p><p><code>[ ]</code> = phonetic transcription · 语音转写，表示更具体的实际发音。</p><a class="compare-link" href="notation-comparison.html">打开音标体系对照 / Notation Comparison ↗</a></div>`;
+    workspace.before(note);
+  }
+}
 
 function notify(message) {
   clearTimeout(noticeTimer);
@@ -48,8 +96,8 @@ function assets(word) {
   return asset ? [asset, ...(asset.alternatives || [])].filter((item) => item.status === 'licensed' && item.kind === 'human' && item.accent === 'en-US' && item.url && item.licenseUrl && item.speaker) : [];
 }
 
-function phonemeAssets(symbol) {
-  const guide = phonemeGuide?.[symbol];
+function soundAssets(soundId) {
+  const guide = guideData(soundId);
   const sampleFile = guide?.sampleFile || guide?.audioFile || (guide?.sampleUrl ? 'Sounds American phonemes.mp3' : null);
   if (!sampleFile) return [];
   const file = sampleFile.replace(/ /g, '_');
@@ -78,28 +126,28 @@ function phonemeAssets(symbol) {
   }];
 }
 
-function phonemeChoices(symbol) {
-  const direct = phonemeAssets(symbol);
+function soundChoices(soundId) {
+  const direct = soundAssets(soundId);
   if (direct.length) return {choices:direct, exampleWord:null};
-  const exampleWord = phonemeGuide?.[symbol]?.exampleWord;
+  const exampleWord = guideData(soundId)?.exampleWord;
   return {choices:exampleWord ? assets(exampleWord) : [], exampleWord};
 }
 
 function isReady(pair) { return pair.wordIds.every((word) => assets(word).length > 0); }
 
 function pairDiff(pair) {
-  const [left, right] = pair.wordIds.map((id) => catalog.words[id].phonemes);
+  const [left, right] = pair.wordIds.map((id) => catalog.words[id].sound_ids);
   if (left.length !== right.length) return null;
   const differences = [];
-  left.forEach((phoneme, index) => { if (phoneme !== right[index]) differences.push(index); });
+  left.forEach((soundId, index) => { if (soundId !== right[index]) differences.push(index); });
   return differences.length === 1 ? {index:differences[0], left:left[differences[0]], right:right[differences[0]]} : null;
 }
 
 function selectedPair(pair) {
-  if (!state.phonemeA || !state.phonemeB || state.phonemeA === state.phonemeB) return false;
+  if (!state.soundA || !state.soundB || state.soundA === state.soundB) return false;
   const diff = pairDiff(pair);
   if (!diff) return false;
-  return new Set([diff.left, diff.right]).size === 2 && new Set([diff.left, diff.right]).has(state.phonemeA) && new Set([diff.left, diff.right]).has(state.phonemeB);
+  return new Set([diff.left, diff.right]).size === 2 && new Set([diff.left, diff.right]).has(state.soundA) && new Set([diff.left, diff.right]).has(state.soundB);
 }
 
 function pairCategory(pair) {
@@ -107,46 +155,48 @@ function pairCategory(pair) {
   return contrast?.category || 'all';
 }
 
-function countForPhoneme(phoneme) {
+function countForSound(soundId) {
   return catalog.pairs.filter((pair) => {
     const diff = pairDiff(pair);
-    return diff && isReady(pair) && (diff.left === phoneme || diff.right === phoneme);
+    return diff && isReady(pair) && (diff.left === soundId || diff.right === soundId);
   }).length;
 }
 
 function renderPicker() {
-  const inventory = catalog.phonemes || fallbackInventory;
+  const inventory = catalog.soundInventory || fallbackInventory;
   for (const [id, list] of [['consonants', inventory.consonants], ['vowels', inventory.vowels]]) {
     const container = $(`#${id}`);
-    container.innerHTML = list.map((phoneme) => {
-      const selectedA = state.phonemeA === phoneme;
-      const selectedB = state.phonemeB === phoneme;
+    container.innerHTML = list.filter((soundId) => !soundData(soundId).hidden).map((soundId) => {
+      const selectedA = state.soundA === soundId;
+      const selectedB = state.soundB === soundId;
       const selected = selectedA || selectedB;
       const classes = ['phoneme-btn'];
-      if (!countForPhoneme(phoneme)) classes.push('unavailable');
+      if (!countForSound(soundId)) classes.push('unavailable');
       if (selectedA) classes.push('slot-a');
       if (selectedB) classes.push('slot-b');
-      const label = `${phoneme}${selectedA ? '，音素 A' : ''}${selectedB ? '，音素 B' : ''}，${countForPhoneme(phoneme)} 组词对`;
-      return `<button class="${classes.join(' ')}" data-phoneme="${esc(phoneme)}" aria-pressed="${selected}" aria-label="点击选择并播放 /${esc(phoneme)}/；${esc(label)}" title="点击选择并播放 /${esc(phoneme)}/"><span>${esc(phoneme)}</span><small class="phoneme-count">${countForPhoneme(phoneme)}</small><em class="phoneme-play" aria-hidden="true">▶</em></button>`;
+      const label = `${notationFor(soundId)}${selectedA ? '，音素 A' : ''}${selectedB ? '，音素 B' : ''}，${countForSound(soundId)} 组词对`;
+      return `<button class="${classes.join(' ')}" data-sound-id="${esc(soundId)}" aria-pressed="${selected}" aria-label="点击选择并播放 /${esc(notationFor(soundId))}/；${esc(label)}" title="点击选择并播放 /${esc(notationFor(soundId))}/"><span class="picker-notation">${notationMarkup(soundId)}</span><small class="phoneme-count">${countForSound(soundId)}</small><em class="phoneme-play" aria-hidden="true">▶</em></button>`;
     }).join('');
   }
-  for (const [id, phoneme, slot] of [['slot-a',state.phonemeA,'A'],['slot-b',state.phonemeB,'B']]) {
+  for (const [id, soundId, slot] of [['slot-a',state.soundA,'A'],['slot-b',state.soundB,'B']]) {
     const button = $(`#${id}`);
     button.classList.toggle('active', state.activeSlot === slot);
     button.setAttribute('aria-pressed', String(state.activeSlot === slot));
-    button.querySelector('strong').textContent = phoneme || '—';
+    button.querySelector('strong').innerHTML = soundId ? notationMarkup(soundId) : '—';
   }
+  document.querySelectorAll('[data-notation]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.notation === state.notation)));
 }
 
 function hintForSelection() {
-  if (!state.phonemeA || !state.phonemeB) return '从上方音标图中选择音素 A 和音素 B。';
-  const contrast = catalog.contrasts.find((item) => new Set(item.phonemes).size === 2 && item.phonemes.includes(state.phonemeA) && item.phonemes.includes(state.phonemeB));
+  if (!state.soundA || !state.soundB) return '从上方音标图中选择音素 A 和音素 B。';
+  const contrast = catalog.contrasts.find((item) => new Set(item.sound_ids).size === 2 && item.sound_ids.includes(state.soundA) && item.sound_ids.includes(state.soundB));
   return contrast?.hint || '词库会按这两个音素的实际位置寻找只差一个音的词对。';
 }
 
-function guideCard(symbol, slot) {
-  const guide = phonemeGuide[symbol] || {};
-  const choice = phonemeChoices(symbol);
+function guideCard(soundId, slot) {
+  const sound = soundData(soundId);
+  const guide = guideData(soundId);
+  const choice = soundChoices(soundId);
   const hasAudio = choice.choices.length > 0;
   const contextSample = choice.choices[0]?.kind === 'human-phoneme-context';
   const spriteSample = choice.choices[0]?.kind === 'human-phoneme-sprite';
@@ -167,7 +217,7 @@ function guideCard(symbol, slot) {
     ? ` <a href="${esc(choice.choices[0].sourcePage)}" target="_blank" rel="noopener">查看来源 ↗</a>${spriteSample ? ' <a href="https://soundsamerican.net/article/terms_of_use" target="_blank" rel="noopener">许可条款 ↗</a>' : ''}`
     : '';
   const speakerNote = hasAudio && choice.choices[0].speaker ? ` · ${choice.choices[0].speaker}` : '';
-  return `<article class="guide-card"><div class="guide-top"><div><span class="guide-slot">${esc(slot)}</span><h3>/${esc(symbol)}/</h3><p class="guide-name">${esc(guide.name || '发音说明')}</p></div><button class="guide-play" data-guide-phoneme="${esc(symbol)}" ${hasAudio ? '' : 'disabled'} aria-label="${esc(audioLabel)}">▶ ${esc(audioLabel)}</button></div><p class="guide-summary">${esc(guide.summary || '')}</p><dl class="guide-facts"><dt>舌位</dt><dd>${esc(guide.tongue || '保持自然放松')}</dd><dt>嘴形</dt><dd>${esc(guide.lips || '保持自然')}</dd><dt>开口</dt><dd>${esc(guide.jaw || '中等开口')}</dd><dt>部位</dt><dd>${esc(guide.place || '口腔')}</dd><dt>声带</dt><dd>${esc(guide.voice || '根据音素调整')}</dd><dt>方式</dt><dd>${esc(guide.manner || '气流连续')}</dd></dl><p class="guide-source-note">${esc(sourceNote + speakerNote)}${sourceLink}</p></article>`;
+  return `<article class="guide-card" data-sound-id="${esc(soundId)}"><div class="guide-top"><div><span class="guide-slot">${esc(slot)} · ${esc(soundId)}</span><h3>${notationMarkup(soundId)}</h3><p class="guide-name">${esc(sound.lexical_set || guide.name || '发音说明')}</p></div><button class="guide-play" data-guide-sound="${esc(soundId)}" ${hasAudio ? '' : 'disabled'} aria-label="${esc(audioLabel)}">▶ ${esc(audioLabel)}</button></div><p class="guide-summary">${esc(guide.summary || sound.summary || '')}</p><section class="notation-comparison" aria-label="Notation Comparison"><h4>Notation Comparison</h4><div class="notation-grid">${notationRows(soundId)}</div></section><dl class="guide-facts"><dt>舌位</dt><dd>${esc(guide.tongue || '保持自然放松')}</dd><dt>嘴形</dt><dd>${esc(guide.lips || '保持自然')}</dd><dt>开口</dt><dd>${esc(guide.jaw || '中等开口')}</dd><dt>部位</dt><dd>${esc(guide.place || '口腔')}</dd><dt>声带</dt><dd>${esc(guide.voice || '根据音素调整')}</dd><dt>方式</dt><dd>${esc(guide.manner || '气流连续')}</dd></dl><p class="guide-source-note">${esc(sourceNote + speakerNote)}${sourceLink}</p></article>`;
 }
 
 function renderArticulation(hasSelection) {
@@ -179,8 +229,8 @@ function renderArticulation(hasSelection) {
     return;
   }
   panel.hidden = false;
-  const symbols = state.reverse ? [state.phonemeB, state.phonemeA] : [state.phonemeA, state.phonemeB];
-  $('#articulation-content').innerHTML = `<p class="guide-intro">把注意力放在舌位、唇形和声带的变化上；详情里的 ▶ 也可以单独播放这个音。</p><div class="guide-grid">${guideCard(symbols[0], '音素 A') }<div class="guide-bridge" aria-hidden="true"><b>↔</b><small>听出动作差异</small></div>${guideCard(symbols[1], '音素 B')}</div>`;
+  const soundIds = state.reverse ? [state.soundB, state.soundA] : [state.soundA, state.soundB];
+  $('#articulation-content').innerHTML = `<p class="guide-intro">把注意力放在舌位、唇形和声带的变化上；详情里的 ▶ 也可以单独播放这个 sound。</p><div class="guide-grid">${guideCard(soundIds[0], '音素 A') }<div class="guide-bridge" aria-hidden="true"><b>↔</b><small>听出动作差异</small></div>${guideCard(soundIds[1], '音素 B')}</div>`;
 }
 
 function save() {
@@ -189,21 +239,35 @@ function save() {
   history.replaceState(null, '', `?${params}`);
 }
 
-function highlightedIpa(word, pair) {
+function highlightedIpa(word, pair, mode = state.notation) {
   const diff = pairDiff(pair);
-  return word.phonemes.map((phoneme, index) => `${index === word.stressIndex ? 'ˈ' : ''}${diff && index === diff.index ? `<mark>${esc(phoneme)}</mark>` : esc(phoneme)}`).join('');
+  return word.sound_ids.map((soundId, index) => `${index === word.stressIndex ? 'ˈ' : ''}${diff && index === diff.index ? `<mark>${esc(notationFor(soundId, mode))}</mark>` : esc(notationFor(soundId, mode))}`).join('');
+}
+
+function wordNotationMarkup(word, pair) {
+  if (state.notation !== 'compare') return `/${highlightedIpa(word, pair)}/`;
+  return `<span class="word-notation-line"><small>IPA</small> /${highlightedIpa(word, pair, 'ipa')}/</span><span class="word-notation-line"><small>Modern American</small> /${highlightedIpa(word, pair, 'modernAmerican')}/</span>`;
+}
+
+function plainWordNotation(word, mode = state.notation) {
+  return word.sound_ids.map((soundId, index) => `${index === word.stressIndex ? 'ˈ' : ''}${notationFor(soundId, mode)}`).join('');
+}
+
+function wordCopyNotation(word, pair) {
+  if (state.notation !== 'compare') return `/${plainWordNotation(word)}/`;
+  return `/${plainWordNotation(word, 'ipa')}/ [Modern American /${plainWordNotation(word, 'modernAmerican')}/]`;
 }
 
 function render() {
   stop();
   save();
   renderPicker();
-  const hasSelection = state.phonemeA && state.phonemeB && state.phonemeA !== state.phonemeB;
+  const hasSelection = state.soundA && state.soundB && state.soundA !== state.soundB;
   const footerStats = $('#footer-stats');
-  if (footerStats) footerStats.textContent = `${catalog.pairs.filter(isReady).length} 组真人录音词对 · ${Object.values(catalog.phonemes || {}).flat().length} 个可选音素`;
+  if (footerStats) footerStats.textContent = `${catalog.pairs.filter(isReady).length} 组真人录音词对 · ${Object.values(catalog.soundInventory || {}).flat().length} 个可选音素`;
   $('#practice').hidden = !hasSelection;
   renderArticulation(hasSelection);
-  $('#contrast-title').textContent = hasSelection ? (state.reverse ? `/${state.phonemeB}/ ↔ /${state.phonemeA}/` : `/${state.phonemeA}/ ↔ /${state.phonemeB}/`) : state.phonemeA ? `/${state.phonemeA}/ ↔ 选择第二个音` : '先选择两个音素';
+  $('#contrast-title').textContent = hasSelection ? (state.reverse ? `/${notationFor(state.soundB)}/ ↔ /${notationFor(state.soundA)}/` : `/${notationFor(state.soundA)}/ ↔ /${notationFor(state.soundB)}/`) : state.soundA ? `/${notationFor(state.soundA)}/ ↔ 选择第二个音` : '先选择两个音素';
   $('#hint').textContent = hintForSelection();
   visible = hasSelection ? catalog.pairs.filter((pair) => {
     const matchesCategory = state.category === 'all' || pairCategory(pair) === state.category;
@@ -215,10 +279,10 @@ function render() {
   $('#cards').innerHTML = visible.map((pair, index) => {
     const ids = state.reverse ? [...pair.wordIds].reverse() : pair.wordIds;
     const category = pairCategory(pair);
-    return `<article class="pair"><div class="pair-top"><span>${String(index + 1).padStart(2,'0')}　${positionLabels[pair.position]} · ${categoryLabels[category]}</span><button data-sequence="${esc(pair.id)}" ${isReady(pair) ? '' : 'disabled'} aria-label="连播 ${esc(ids.join(' 然后 '))}">▶ A → B 连播</button></div><div class="pair-words">${ids.map((id) => {
+      return `<article class="pair"><div class="pair-top"><span>${String(index + 1).padStart(2,'0')}　${positionLabels[pair.position]} · ${categoryLabels[category]}</span><button data-sequence="${esc(pair.id)}" ${isReady(pair) ? '' : 'disabled'} aria-label="连播 ${esc(ids.join(' 然后 '))}">▶ A → B 连播</button></div><div class="pair-words">${ids.map((id) => {
       const word = catalog.words[id];
       const asset = assets(id)[0];
-      return `<div class="word"><div class="word-main"><div><h3>${esc(word.text)}</h3><div class="ipa">/${highlightedIpa(word, pair)}/</div></div><button class="play" data-word="${esc(id)}" ${asset ? '' : 'disabled'} aria-label="播放 ${esc(id)} 真人美音">▶</button></div><div class="meaning">${esc(word.meaning)}</div><span class="badge ${asset ? '' : 'missing'}">${asset ? '真人 · US' : '待补录'}</span><button class="source" data-source="${esc(id)}">${asset ? '来源与许可 ↗' : '查看缺口 ↗'}</button></div>`;
+      return `<div class="word"><div class="word-main"><div><h3>${esc(word.text)}</h3><div class="ipa">${wordNotationMarkup(word, pair)}</div></div><button class="play" data-word="${esc(id)}" ${asset ? '' : 'disabled'} aria-label="播放 ${esc(id)} 真人美音">▶</button></div><div class="meaning">${esc(word.meaning)}</div><span class="badge ${asset ? '' : 'missing'}">${asset ? '真人 · US' : '待补录'}</span><button class="source" data-source="${esc(id)}">${asset ? '来源与许可 ↗' : '查看缺口 ↗'}</button></div>`;
     }).join('')}</div></article>`;
   }).join('');
   $('#empty').hidden = visible.length > 0 || !hasSelection;
@@ -284,15 +348,16 @@ async function playWord(word, myToken) {
   }
 }
 
-async function playPhoneme(symbol) {
+async function playSound(soundId) {
   stop();
   const myToken = token;
-  const choice = phonemeChoices(symbol);
+  const choice = soundChoices(soundId);
+  const symbol = notationFor(soundId);
   if (!choice.choices.length) {
     notify(`/${symbol}/ 暂无可播放的真人音频`);
     return;
   }
-  const selector = `[data-phoneme="${CSS.escape(symbol)}"],[data-guide-phoneme="${CSS.escape(symbol)}"]`;
+  const selector = `[data-sound-id="${CSS.escape(soundId)}"],[data-guide-sound="${CSS.escape(soundId)}"]`;
   document.querySelectorAll(selector).forEach((button) => { button.classList.add('is-playing'); button.setAttribute('aria-busy', 'true'); });
   try {
     for (const asset of choice.choices) {
@@ -332,39 +397,42 @@ function showSource(word) {
   $('#source-dialog').showModal();
 }
 
+ensureNavigationUi();
+
 function reset() {
-  Object.assign(state, {phonemeA:'', phonemeB:'', activeSlot:'A', category:'all', position:'all', search:'', reverse:false});
+  Object.assign(state, {soundA:'', soundB:'', activeSlot:'A', category:'all', position:'all', search:'', reverse:false});
   $('#search').value = '';
   $('#category').value = 'all';
   render();
 }
 
-function choosePhoneme(phoneme) {
-  const wasComplete = Boolean(state.phonemeA && state.phonemeB && state.phonemeA !== state.phonemeB);
+function chooseSound(soundId) {
+  const wasComplete = Boolean(state.soundA && state.soundB && state.soundA !== state.soundB);
   if (state.activeSlot === 'A') {
-    if (phoneme === state.phonemeB) { notify('音素 A 与 B 需要不同'); return; }
-    state.phonemeA = phoneme;
+    if (soundId === state.soundB) { notify('音素 A 与 B 需要不同'); return; }
+    state.soundA = soundId;
     state.activeSlot = 'B';
   } else {
-    if (phoneme === state.phonemeA) { notify('音素 A 与 B 需要不同'); return; }
-    state.phonemeB = phoneme;
+    if (soundId === state.soundA) { notify('音素 A 与 B 需要不同'); return; }
+    state.soundB = soundId;
     state.activeSlot = 'A';
   }
-  const becomesComplete = Boolean(state.phonemeA && state.phonemeB && state.phonemeA !== state.phonemeB) && !wasComplete;
+  const becomesComplete = Boolean(state.soundA && state.soundB && state.soundA !== state.soundB) && !wasComplete;
   render();
   if (becomesComplete) requestAnimationFrame(() => $('#practice')?.scrollIntoView({behavior:'smooth', block:'start'}));
 }
 
-$('#consonants').onclick = (event) => { const button = event.target.closest('[data-phoneme]'); if (button) { choosePhoneme(button.dataset.phoneme); playPhoneme(button.dataset.phoneme); } };
-$('#vowels').onclick = (event) => { const button = event.target.closest('[data-phoneme]'); if (button) { choosePhoneme(button.dataset.phoneme); playPhoneme(button.dataset.phoneme); } };
+$('#consonants').onclick = (event) => { const button = event.target.closest('[data-sound-id]'); if (button) { chooseSound(button.dataset.soundId); playSound(button.dataset.soundId); } };
+$('#vowels').onclick = (event) => { const button = event.target.closest('[data-sound-id]'); if (button) { chooseSound(button.dataset.soundId); playSound(button.dataset.soundId); } };
+document.querySelectorAll('[data-notation]').forEach((button) => { button.onclick = () => { state.notation = button.dataset.notation; render(); }; });
 $('#slot-a').onclick = () => { state.activeSlot = 'A'; renderPicker(); };
 $('#slot-b').onclick = () => { state.activeSlot = 'B'; renderPicker(); };
-$('#clear-selection').onclick = () => { state.phonemeA = ''; state.phonemeB = ''; state.activeSlot = 'A'; render(); };
+$('#clear-selection').onclick = () => { state.soundA = ''; state.soundB = ''; state.activeSlot = 'A'; render(); };
 document.querySelectorAll('[data-position]').forEach((button) => { button.onclick = () => { state.position = button.dataset.position; render(); }; });
 $('#search').oninput = (event) => { state.search = event.target.value; render(); };
 $('#category').onchange = (event) => { state.category = event.target.value; render(); };
-$('#swap').onclick = () => { if (!state.phonemeA || !state.phonemeB) return; [state.phonemeA, state.phonemeB] = [state.phonemeB, state.phonemeA]; render(); };
-$('#articulation').onclick = (event) => { const button = event.target.closest('[data-guide-phoneme]'); if (button) playPhoneme(button.dataset.guidePhoneme); };
+$('#swap').onclick = () => { if (!state.soundA || !state.soundB) return; [state.soundA, state.soundB] = [state.soundB, state.soundA]; render(); };
+$('#articulation').onclick = (event) => { const button = event.target.closest('[data-guide-sound]'); if (button) playSound(button.dataset.guideSound); };
 $('#cards').onclick = (event) => {
   const wordButton = event.target.closest('[data-word]');
   const sourceButton = event.target.closest('[data-source]');
@@ -377,7 +445,7 @@ $('#close-dialog').onclick = () => $('#source-dialog').close();
 $('#reset').onclick = reset;
 $('#clear-empty').onclick = reset;
 $('#copy').onclick = async () => {
-  const text = visible.map((pair) => (state.reverse ? [...pair.wordIds].reverse() : pair.wordIds).map((word) => `${word} /${catalog.words[word].ipa}/`).join(' ↔ ')).join('\n');
+  const text = visible.map((pair) => (state.reverse ? [...pair.wordIds].reverse() : pair.wordIds).map((wordId) => `${wordId} ${wordCopyNotation(catalog.words[wordId], pair)}`).join(' ↔ ')).join('\n');
   try { await navigator.clipboard.writeText(text); notify(`已复制 ${visible.length} 组词对`); } catch { notify('浏览器未允许复制，请手动选择词对文字。'); }
 };
 window.addEventListener('pagehide', stop);
@@ -390,18 +458,19 @@ async function loadData() {
 try {
   const responses = await loadData();
   [catalog, audioMap, phonemeGuideData] = responses;
-  phonemeGuide = phonemeGuideData?.phonemes || {};
+  phonemeGuide = phonemeGuideData?.sounds || {};
   phonemeAudioDefaults = phonemeGuideData?.audioDefaults || {};
   const query = new URLSearchParams(location.search);
   const oldContrast = query.get('contrast');
   const contrast = catalog.contrasts.find((item) => item.id === oldContrast);
-  state.phonemeA = query.get('phonemeA') || query.get('a') || contrast?.phonemes?.[0] || state.phonemeA;
-  state.phonemeB = query.get('phonemeB') || query.get('b') || contrast?.phonemes?.[1] || state.phonemeB;
-  for (const key of ['activeSlot','category','position','search']) if (query.has(key)) state[key] = query.get(key);
+  state.soundA = legacySoundId(query.get('soundA') || query.get('phonemeA') || query.get('a')) || contrast?.sound_ids?.[0] || state.soundA;
+  state.soundB = legacySoundId(query.get('soundB') || query.get('phonemeB') || query.get('b')) || contrast?.sound_ids?.[1] || state.soundB;
+  for (const key of ['activeSlot','category','position','search','notation']) if (query.has(key)) state[key] = query.get(key);
   if (query.has('reverse')) state.reverse = query.get('reverse') === 'true';
   if (!Object.keys(categoryLabels).includes(state.category)) state.category = 'all';
   if (!Object.keys(positionLabels).includes(state.position)) state.position = 'all';
   if (!['A','B'].includes(state.activeSlot)) state.activeSlot = 'A';
+  if (!['ipa','dj','kk','modernBritish','modernAmerican','compare'].includes(state.notation)) state.notation = 'ipa';
   $('#search').value = state.search;
   $('#category').value = state.category;
   render();

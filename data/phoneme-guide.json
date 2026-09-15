@@ -8,8 +8,8 @@
     "changes": "None; original recording",
     "checkedAt": "2026-09-09"
   },
-  "phonemes": {
-    "i": {
+  "sounds": {
+    "vowel-fleece": {
       "category": "vowel",
       "name": "高前不圆唇元音",
       "summary": "舌位高而靠前，嘴角向两侧展开。",
@@ -30,9 +30,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 900 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 900 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-fleece",
+      "notations": {
+        "ipa": "i",
+        "dj": "iː",
+        "kk": "i",
+        "modernBritish": "iː",
+        "modernAmerican": "i"
+      },
+      "lexical_set": "FLEECE",
+      "hidden": false
     },
-    "ɪ": {
+    "vowel-kit": {
       "category": "vowel",
       "name": "近高近前不圆唇元音",
       "summary": "比 /i/ 更放松、更低，舌位仍在口腔前部。",
@@ -53,9 +63,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 600 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 600 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-kit",
+      "notations": {
+        "ipa": "ɪ",
+        "dj": "ɪ",
+        "kk": "ɪ",
+        "modernBritish": "ɪ",
+        "modernAmerican": "ɪ"
+      },
+      "lexical_set": "KIT",
+      "hidden": false
     },
-    "eɪ": {
+    "vowel-face": {
       "category": "vowel",
       "name": "前元音滑动组合",
       "summary": "从中前位置滑向较高的前部位置，嘴形也随之收紧。",
@@ -76,9 +96,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 4,
       "sampleDuration": 0.7,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "vowel-face",
+      "notations": {
+        "ipa": "eɪ",
+        "dj": "eɪ",
+        "kk": "e",
+        "modernBritish": "eɪ",
+        "modernAmerican": "eɪ"
+      },
+      "lexical_set": "FACE",
+      "hidden": false
     },
-    "ɛ": {
+    "vowel-dress": {
       "category": "vowel",
       "name": "半低前不圆唇元音",
       "summary": "舌位中低、靠前，下颌比 /ɪ/ 更打开。",
@@ -99,9 +129,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 600 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 600 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-dress",
+      "notations": {
+        "ipa": "ɛ",
+        "dj": "e",
+        "kk": "ɛ",
+        "modernBritish": "e",
+        "modernAmerican": "ɛ"
+      },
+      "lexical_set": "DRESS",
+      "hidden": false
     },
-    "æ": {
+    "vowel-trap": {
       "category": "vowel",
       "name": "近低前不圆唇元音",
       "summary": "舌位低而靠前，下颌打开，嘴角保持展开。",
@@ -122,9 +162,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 700 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 700 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-trap",
+      "notations": {
+        "ipa": "æ",
+        "dj": "æ",
+        "kk": "æ",
+        "modernBritish": "æ",
+        "modernAmerican": "æ"
+      },
+      "lexical_set": "TRAP",
+      "hidden": false
     },
-    "aɪ": {
+    "vowel-price": {
       "category": "vowel",
       "name": "开口到高前的滑动元音",
       "summary": "从较开放的起点滑向高前位置，结尾更紧。",
@@ -145,9 +195,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 14,
       "sampleDuration": 0.7,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "vowel-price",
+      "notations": {
+        "ipa": "aɪ",
+        "dj": "aɪ",
+        "kk": "aɪ",
+        "modernBritish": "aɪ",
+        "modernAmerican": "aɪ"
+      },
+      "lexical_set": "PRICE",
+      "hidden": false
     },
-    "aʊ": {
+    "vowel-mouth": {
       "category": "vowel",
       "name": "开口到高后圆唇的滑动元音",
       "summary": "从开放的起点滑向后部高位，嘴唇逐渐变圆。",
@@ -168,9 +228,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 15,
       "sampleDuration": 0.8,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "vowel-mouth",
+      "notations": {
+        "ipa": "aʊ",
+        "dj": "aʊ",
+        "kk": "aʊ",
+        "modernBritish": "aʊ",
+        "modernAmerican": "aʊ"
+      },
+      "lexical_set": "MOUTH",
+      "hidden": false
     },
-    "oʊ": {
+    "vowel-goat": {
       "category": "vowel",
       "name": "中后到高后圆唇滑动元音",
       "summary": "从中后位置滑向高后位置，嘴唇逐渐收圆。",
@@ -191,9 +261,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 12,
       "sampleDuration": 0.7,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "vowel-goat",
+      "notations": {
+        "ipa": "oʊ",
+        "dj": "əʊ",
+        "kk": "o",
+        "modernBritish": "əʊ",
+        "modernAmerican": "oʊ"
+      },
+      "lexical_set": "GOAT",
+      "hidden": false
     },
-    "ɑ": {
+    "vowel-lot": {
       "category": "vowel",
       "name": "低后不圆唇元音",
       "summary": "舌位低而靠后，嘴巴打开但嘴唇不圆。",
@@ -214,9 +294,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-lot",
+      "notations": {
+        "ipa": "ɑ",
+        "dj": "ɑː",
+        "kk": "ɑ",
+        "modernBritish": "ɒ",
+        "modernAmerican": "ɑ"
+      },
+      "lexical_set": "LOT",
+      "hidden": false
     },
-    "ɔ": {
+    "vowel-thought": {
       "category": "vowel",
       "name": "半低后圆唇元音",
       "summary": "舌位在后部中低位置，嘴唇明显收圆。",
@@ -237,9 +327,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 600 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 600 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-thought",
+      "notations": {
+        "ipa": "ɔ",
+        "dj": "ɔː",
+        "kk": "ɔ",
+        "modernBritish": "ɔː",
+        "modernAmerican": "ɔ"
+      },
+      "lexical_set": "THOUGHT",
+      "hidden": false
     },
-    "ʊ": {
+    "vowel-foot": {
       "category": "vowel",
       "name": "近高近后圆唇元音",
       "summary": "舌位高但不如 /u/ 紧，嘴唇轻微收圆。",
@@ -260,9 +360,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-foot",
+      "notations": {
+        "ipa": "ʊ",
+        "dj": "ʊ",
+        "kk": "ʊ",
+        "modernBritish": "ʊ",
+        "modernAmerican": "ʊ"
+      },
+      "lexical_set": "FOOT",
+      "hidden": false
     },
-    "u": {
+    "vowel-goose": {
       "category": "vowel",
       "name": "高后圆唇元音",
       "summary": "舌位高而靠后，嘴唇收圆并略向前突出。",
@@ -283,9 +393,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-goose",
+      "notations": {
+        "ipa": "u",
+        "dj": "uː",
+        "kk": "u",
+        "modernBritish": "uː",
+        "modernAmerican": "u"
+      },
+      "lexical_set": "GOOSE",
+      "hidden": false
     },
-    "ʌ": {
+    "vowel-strut": {
       "category": "vowel",
       "name": "中低不圆唇元音",
       "summary": "舌位在口腔中央偏后，嘴唇放松不圆。",
@@ -306,9 +426,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-strut",
+      "notations": {
+        "ipa": "ʌ",
+        "dj": "ʌ",
+        "kk": "ʌ",
+        "modernBritish": "ʌ",
+        "modernAmerican": "ʌ"
+      },
+      "lexical_set": "STRUT",
+      "hidden": false
     },
-    "ə": {
+    "vowel-schwa": {
       "category": "vowel",
       "name": "中央弱读元音",
       "summary": "舌头和嘴唇都保持中性，是英语弱读中最放松的元音。",
@@ -329,9 +459,19 @@
       "accent": "General American",
       "license": "CC BY-NC-ND 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。"
+      "sampleNote": "Sounds American IPA Chart 的真人美式音素样本；原始音频按 650 ms 片段播放，不改动音频文件。",
+      "sound_id": "vowel-schwa",
+      "notations": {
+        "ipa": "ə",
+        "dj": "ə",
+        "kk": "ə",
+        "modernBritish": "ə",
+        "modernAmerican": "ə"
+      },
+      "lexical_set": "SCHWA",
+      "hidden": false
     },
-    "ɝ": {
+    "vowel-nurse": {
       "category": "vowel",
       "name": "卷舌中元音",
       "summary": "舌身在中央偏后并带有美式卷舌，嘴唇通常不圆。",
@@ -352,9 +492,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 43,
       "sampleDuration": 0.8,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "vowel-nurse",
+      "notations": {
+        "ipa": "ɝ",
+        "dj": "ɜːr",
+        "kk": "ɜr",
+        "modernBritish": "ɜː",
+        "modernAmerican": "ɝ"
+      },
+      "lexical_set": "NURSE",
+      "hidden": false
     },
-    "ɚ": {
+    "vowel-r-colored-schwa": {
       "category": "vowel",
       "name": "弱读卷舌元音",
       "summary": "这是弱读位置的卷舌中央元音，力度比 /ɝ/ 更轻。",
@@ -375,9 +525,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 44,
       "sampleDuration": 0.7,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "vowel-r-colored-schwa",
+      "notations": {
+        "ipa": "ɚ",
+        "dj": "ə(r)",
+        "kk": "ər",
+        "modernBritish": "ə",
+        "modernAmerican": "ɚ"
+      },
+      "lexical_set": "weak r-colored vowel",
+      "hidden": false
     },
-    "p": {
+    "consonant-p": {
       "category": "consonant",
       "name": "清双唇塞音",
       "summary": "双唇先完全闭合，再突然释放气流。",
@@ -398,9 +558,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 17,
       "sampleDuration": 0.85,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-p",
+      "notations": {
+        "ipa": "p",
+        "dj": "p",
+        "kk": "p",
+        "modernBritish": "p",
+        "modernAmerican": "p"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "b": {
+    "consonant-b": {
       "category": "consonant",
       "name": "浊双唇塞音",
       "summary": "动作和 /p/ 相同，但释放前后声带保持振动。",
@@ -421,9 +591,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 18,
       "sampleDuration": 0.85,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-b",
+      "notations": {
+        "ipa": "b",
+        "dj": "b",
+        "kk": "b",
+        "modernBritish": "b",
+        "modernAmerican": "b"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "t": {
+    "consonant-t": {
       "category": "consonant",
       "name": "清齿龈塞音",
       "summary": "舌尖或舌端接触上齿龈，释放时形成清晰爆破。",
@@ -444,9 +624,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 19,
       "sampleDuration": 0.85,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-t",
+      "notations": {
+        "ipa": "t",
+        "dj": "t",
+        "kk": "t",
+        "modernBritish": "t",
+        "modernAmerican": "t"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "d": {
+    "consonant-d": {
       "category": "consonant",
       "name": "浊齿龈塞音",
       "summary": "舌尖位置和 /t/ 相同，但声带同步振动。",
@@ -467,9 +657,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 20,
       "sampleDuration": 0.85,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-d",
+      "notations": {
+        "ipa": "d",
+        "dj": "d",
+        "kk": "d",
+        "modernBritish": "d",
+        "modernAmerican": "d"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "k": {
+    "consonant-k": {
       "category": "consonant",
       "name": "清软腭塞音",
       "summary": "舌后部抬向软腭，气流在口腔后部被阻断。",
@@ -490,9 +690,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 21,
       "sampleDuration": 0.85,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-k",
+      "notations": {
+        "ipa": "k",
+        "dj": "k",
+        "kk": "k",
+        "modernBritish": "k",
+        "modernAmerican": "k"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "ɡ": {
+    "consonant-g": {
       "category": "consonant",
       "name": "浊软腭塞音",
       "summary": "舌后部和软腭形成阻塞，声带同时振动。",
@@ -513,9 +723,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 22,
       "sampleDuration": 0.85,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-g",
+      "notations": {
+        "ipa": "ɡ",
+        "dj": "g",
+        "kk": "g",
+        "modernBritish": "ɡ",
+        "modernAmerican": "ɡ"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "tʃ": {
+    "consonant-ch": {
       "category": "consonant",
       "name": "清后齿龈塞擦音",
       "summary": "先在后齿龈位置阻塞，再连续释放成摩擦。",
@@ -536,9 +756,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 34,
       "sampleDuration": 0.7,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-ch",
+      "notations": {
+        "ipa": "tʃ",
+        "dj": "tʃ",
+        "kk": "tʃ",
+        "modernBritish": "tʃ",
+        "modernAmerican": "tʃ"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "dʒ": {
+    "consonant-j": {
       "category": "consonant",
       "name": "浊后齿龈塞擦音",
       "summary": "动作和 /tʃ/ 相同，但声带从阻塞阶段就开始振动。",
@@ -559,9 +789,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 35,
       "sampleDuration": 0.7,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-j",
+      "notations": {
+        "ipa": "dʒ",
+        "dj": "dʒ",
+        "kk": "dʒ",
+        "modernBritish": "dʒ",
+        "modernAmerican": "dʒ"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "f": {
+    "consonant-f": {
       "category": "consonant",
       "name": "清唇齿擦音",
       "summary": "上齿轻触下唇，气流从缝隙连续摩擦通过。",
@@ -582,9 +822,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 25,
       "sampleDuration": 0.7,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-f",
+      "notations": {
+        "ipa": "f",
+        "dj": "f",
+        "kk": "f",
+        "modernBritish": "f",
+        "modernAmerican": "f"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "v": {
+    "consonant-v": {
       "category": "consonant",
       "name": "浊唇齿擦音",
       "summary": "嘴形和 /f/ 相同，但摩擦时声带保持振动。",
@@ -605,9 +855,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 26,
       "sampleDuration": 0.8,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-v",
+      "notations": {
+        "ipa": "v",
+        "dj": "v",
+        "kk": "v",
+        "modernBritish": "v",
+        "modernAmerican": "v"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "θ": {
+    "consonant-th": {
       "category": "consonant",
       "name": "清齿间擦音",
       "summary": "舌尖轻放在上下齿之间，气流从舌尖两侧擦过。",
@@ -628,9 +888,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 27,
       "sampleDuration": 0.65,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-th",
+      "notations": {
+        "ipa": "θ",
+        "dj": "θ",
+        "kk": "θ",
+        "modernBritish": "θ",
+        "modernAmerican": "θ"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "ð": {
+    "consonant-dh": {
       "category": "consonant",
       "name": "浊齿间擦音",
       "summary": "舌尖位置和 /θ/ 相同，但声带持续振动。",
@@ -651,9 +921,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 28,
       "sampleDuration": 0.8,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-dh",
+      "notations": {
+        "ipa": "ð",
+        "dj": "ð",
+        "kk": "ð",
+        "modernBritish": "ð",
+        "modernAmerican": "ð"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "s": {
+    "consonant-s": {
       "category": "consonant",
       "name": "清齿龈擦音",
       "summary": "舌尖靠近齿龈，中央形成细窄气流通道。",
@@ -674,9 +954,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 29,
       "sampleDuration": 0.86,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-s",
+      "notations": {
+        "ipa": "s",
+        "dj": "s",
+        "kk": "s",
+        "modernBritish": "s",
+        "modernAmerican": "s"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "z": {
+    "consonant-z": {
       "category": "consonant",
       "name": "浊齿龈擦音",
       "summary": "舌位和 /s/ 相同，但摩擦时声带振动。",
@@ -697,9 +987,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 30,
       "sampleDuration": 0.94,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-z",
+      "notations": {
+        "ipa": "z",
+        "dj": "z",
+        "kk": "z",
+        "modernBritish": "z",
+        "modernAmerican": "z"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "ʃ": {
+    "consonant-sh": {
       "category": "consonant",
       "name": "清后齿龈擦音",
       "summary": "舌位比 /s/ 更靠后，嘴唇略圆，摩擦声更厚。",
@@ -720,9 +1020,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 31,
       "sampleDuration": 0.96,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-sh",
+      "notations": {
+        "ipa": "ʃ",
+        "dj": "ʃ",
+        "kk": "ʃ",
+        "modernBritish": "ʃ",
+        "modernAmerican": "ʃ"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "ʒ": {
+    "consonant-zh": {
       "category": "consonant",
       "name": "浊后齿龈擦音",
       "summary": "舌位和 /ʃ/ 相近，但声带振动，声音更有共鸣。",
@@ -743,9 +1053,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 32,
       "sampleDuration": 0.96,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-zh",
+      "notations": {
+        "ipa": "ʒ",
+        "dj": "ʒ",
+        "kk": "ʒ",
+        "modernBritish": "ʒ",
+        "modernAmerican": "ʒ"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "h": {
+    "consonant-h": {
       "category": "consonant",
       "name": "清声门擦音",
       "summary": "声带之间留出缝隙，气流从喉部通过，不在口腔形成阻塞。",
@@ -766,9 +1086,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 33,
       "sampleDuration": 0.46,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-h",
+      "notations": {
+        "ipa": "h",
+        "dj": "h",
+        "kk": "h",
+        "modernBritish": "h",
+        "modernAmerican": "h"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "m": {
+    "consonant-m": {
       "category": "consonant",
       "name": "浊双唇鼻音",
       "summary": "双唇闭合，软腭下降，气流从鼻腔流出。",
@@ -789,9 +1119,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 37,
       "sampleDuration": 0.9,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-m",
+      "notations": {
+        "ipa": "m",
+        "dj": "m",
+        "kk": "m",
+        "modernBritish": "m",
+        "modernAmerican": "m"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "n": {
+    "consonant-n": {
       "category": "consonant",
       "name": "浊齿龈鼻音",
       "summary": "舌尖接触上齿龈，软腭下降让气流从鼻腔通过。",
@@ -812,9 +1152,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 36,
       "sampleDuration": 0.9,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-n",
+      "notations": {
+        "ipa": "n",
+        "dj": "n",
+        "kk": "n",
+        "modernBritish": "n",
+        "modernAmerican": "n"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "ŋ": {
+    "consonant-ng": {
       "category": "consonant",
       "name": "浊软腭鼻音",
       "summary": "舌后部接触软腭，气流从鼻腔流出，词尾通常不带 /ɡ/。",
@@ -835,9 +1185,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 38,
       "sampleDuration": 0.9,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-ng",
+      "notations": {
+        "ipa": "ŋ",
+        "dj": "ŋ",
+        "kk": "ŋ",
+        "modernBritish": "ŋ",
+        "modernAmerican": "ŋ"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "l": {
+    "consonant-l": {
       "category": "consonant",
       "name": "浊齿龈边音",
       "summary": "舌尖接触上齿龈，气流从舌头一侧或两侧通过。",
@@ -858,9 +1218,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 39,
       "sampleDuration": 0.9,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-l",
+      "notations": {
+        "ipa": "l",
+        "dj": "l",
+        "kk": "l",
+        "modernBritish": "l",
+        "modernAmerican": "l"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "ɹ": {
+    "consonant-r": {
       "category": "consonant",
       "name": "浊齿龈近音",
       "summary": "舌尖向上卷或舌身后缩，但不接触上齿龈，形成美式 /ɹ/。",
@@ -881,9 +1251,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 40,
       "sampleDuration": 0.8,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-r",
+      "notations": {
+        "ipa": "ɹ",
+        "dj": "r",
+        "kk": "r",
+        "modernBritish": "r",
+        "modernAmerican": "ɹ"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "w": {
+    "consonant-w": {
       "category": "consonant",
       "name": "浊双唇软腭近音",
       "summary": "双唇先收圆，同时舌后部抬向软腭，再迅速滑向后续元音。",
@@ -904,9 +1284,19 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 41,
       "sampleDuration": 0.9,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-w",
+      "notations": {
+        "ipa": "w",
+        "dj": "w",
+        "kk": "w",
+        "modernBritish": "w",
+        "modernAmerican": "w"
+      },
+      "lexical_set": null,
+      "hidden": false
     },
-    "j": {
+    "consonant-y": {
       "category": "consonant",
       "name": "浊硬腭近音",
       "summary": "舌面前部靠近硬腭，位置类似快速滑向 /i/。",
@@ -927,7 +1317,30 @@
       "sampleSourcePage": "https://soundsamerican.net/",
       "sampleStart": 42,
       "sampleDuration": 0.4,
-      "source": "Sounds American"
+      "source": "Sounds American",
+      "sound_id": "consonant-y",
+      "notations": {
+        "ipa": "j",
+        "dj": "j",
+        "kk": "j",
+        "modernBritish": "j",
+        "modernAmerican": "j"
+      },
+      "lexical_set": null,
+      "hidden": false
+    },
+    "syllabic-l": {
+      "sound_id": "syllabic-l",
+      "category": "special",
+      "notations": {
+        "ipa": "əl",
+        "dj": "əl",
+        "kk": "əl",
+        "modernBritish": "əl",
+        "modernAmerican": "əl"
+      },
+      "lexical_set": "syllabic L",
+      "hidden": true
     }
   }
 }

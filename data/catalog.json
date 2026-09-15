@@ -1,398 +1,1056 @@
 {
-  "phonemes": {
+  "soundInventory": {
     "consonants": [
-      "p",
-      "b",
-      "t",
-      "d",
-      "k",
-      "ɡ",
-      "tʃ",
-      "dʒ",
-      "f",
-      "v",
-      "θ",
-      "ð",
-      "s",
-      "z",
-      "ʃ",
-      "ʒ",
-      "h",
-      "m",
-      "n",
-      "ŋ",
-      "l",
-      "ɹ",
-      "w",
-      "j"
+      "consonant-p",
+      "consonant-b",
+      "consonant-t",
+      "consonant-d",
+      "consonant-k",
+      "consonant-g",
+      "consonant-ch",
+      "consonant-j",
+      "consonant-f",
+      "consonant-v",
+      "consonant-th",
+      "consonant-dh",
+      "consonant-s",
+      "consonant-z",
+      "consonant-sh",
+      "consonant-zh",
+      "consonant-h",
+      "consonant-m",
+      "consonant-n",
+      "consonant-ng",
+      "consonant-l",
+      "consonant-r",
+      "consonant-w",
+      "consonant-y"
     ],
     "vowels": [
-      "i",
-      "ɪ",
-      "eɪ",
-      "ɛ",
-      "æ",
-      "aɪ",
-      "aʊ",
-      "oʊ",
-      "ɑ",
-      "ɔ",
-      "ʊ",
-      "u",
-      "ʌ",
-      "ə",
-      "ɝ",
-      "ɚ"
+      "vowel-fleece",
+      "vowel-kit",
+      "vowel-face",
+      "vowel-dress",
+      "vowel-trap",
+      "vowel-price",
+      "vowel-mouth",
+      "vowel-goat",
+      "vowel-lot",
+      "vowel-thought",
+      "vowel-foot",
+      "vowel-goose",
+      "vowel-strut",
+      "vowel-schwa",
+      "vowel-nurse",
+      "vowel-r-colored-schwa"
     ]
+  },
+  "sounds": {
+    "vowel-fleece": {
+      "sound_id": "vowel-fleece",
+      "category": "vowel",
+      "lexical_set": "FLEECE",
+      "priority": true,
+      "hidden": false,
+      "notations": {
+        "ipa": "i",
+        "dj": "iː",
+        "kk": "i",
+        "modernBritish": "iː",
+        "modernAmerican": "i"
+      },
+      "name": "高前不圆唇元音",
+      "summary": "舌位高而靠前，嘴角向两侧展开。"
+    },
+    "vowel-kit": {
+      "sound_id": "vowel-kit",
+      "category": "vowel",
+      "lexical_set": "KIT",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ɪ",
+        "dj": "ɪ",
+        "kk": "ɪ",
+        "modernBritish": "ɪ",
+        "modernAmerican": "ɪ"
+      },
+      "name": "近高近前不圆唇元音",
+      "summary": "比 /i/ 更放松、更低，舌位仍在口腔前部。"
+    },
+    "vowel-face": {
+      "sound_id": "vowel-face",
+      "category": "vowel",
+      "lexical_set": "FACE",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "eɪ",
+        "dj": "eɪ",
+        "kk": "e",
+        "modernBritish": "eɪ",
+        "modernAmerican": "eɪ"
+      },
+      "name": "前元音滑动组合",
+      "summary": "从中前位置滑向较高的前部位置，嘴形也随之收紧。"
+    },
+    "vowel-dress": {
+      "sound_id": "vowel-dress",
+      "category": "vowel",
+      "lexical_set": "DRESS",
+      "priority": true,
+      "hidden": false,
+      "notations": {
+        "ipa": "ɛ",
+        "dj": "e",
+        "kk": "ɛ",
+        "modernBritish": "e",
+        "modernAmerican": "ɛ"
+      },
+      "name": "半低前不圆唇元音",
+      "summary": "舌位中低、靠前，下颌比 /ɪ/ 更打开。"
+    },
+    "vowel-trap": {
+      "sound_id": "vowel-trap",
+      "category": "vowel",
+      "lexical_set": "TRAP",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "æ",
+        "dj": "æ",
+        "kk": "æ",
+        "modernBritish": "æ",
+        "modernAmerican": "æ"
+      },
+      "name": "近低前不圆唇元音",
+      "summary": "舌位低而靠前，下颌打开，嘴角保持展开。"
+    },
+    "vowel-price": {
+      "sound_id": "vowel-price",
+      "category": "vowel",
+      "lexical_set": "PRICE",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "aɪ",
+        "dj": "aɪ",
+        "kk": "aɪ",
+        "modernBritish": "aɪ",
+        "modernAmerican": "aɪ"
+      },
+      "name": "开口到高前的滑动元音",
+      "summary": "从较开放的起点滑向高前位置，结尾更紧。"
+    },
+    "vowel-mouth": {
+      "sound_id": "vowel-mouth",
+      "category": "vowel",
+      "lexical_set": "MOUTH",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "aʊ",
+        "dj": "aʊ",
+        "kk": "aʊ",
+        "modernBritish": "aʊ",
+        "modernAmerican": "aʊ"
+      },
+      "name": "开口到高后圆唇的滑动元音",
+      "summary": "从开放的起点滑向后部高位，嘴唇逐渐变圆。"
+    },
+    "vowel-goat": {
+      "sound_id": "vowel-goat",
+      "category": "vowel",
+      "lexical_set": "GOAT",
+      "priority": true,
+      "hidden": false,
+      "notations": {
+        "ipa": "oʊ",
+        "dj": "əʊ",
+        "kk": "o",
+        "modernBritish": "əʊ",
+        "modernAmerican": "oʊ"
+      },
+      "name": "中后到高后圆唇滑动元音",
+      "summary": "从中后位置滑向高后位置，嘴唇逐渐收圆。"
+    },
+    "vowel-lot": {
+      "sound_id": "vowel-lot",
+      "category": "vowel",
+      "lexical_set": "LOT",
+      "priority": true,
+      "hidden": false,
+      "notations": {
+        "ipa": "ɑ",
+        "dj": "ɑː",
+        "kk": "ɑ",
+        "modernBritish": "ɒ",
+        "modernAmerican": "ɑ"
+      },
+      "name": "低后不圆唇元音",
+      "summary": "舌位低而靠后，嘴巴打开但嘴唇不圆。"
+    },
+    "vowel-thought": {
+      "sound_id": "vowel-thought",
+      "category": "vowel",
+      "lexical_set": "THOUGHT",
+      "priority": true,
+      "hidden": false,
+      "notations": {
+        "ipa": "ɔ",
+        "dj": "ɔː",
+        "kk": "ɔ",
+        "modernBritish": "ɔː",
+        "modernAmerican": "ɔ"
+      },
+      "name": "半低后圆唇元音",
+      "summary": "舌位在后部中低位置，嘴唇明显收圆。"
+    },
+    "vowel-foot": {
+      "sound_id": "vowel-foot",
+      "category": "vowel",
+      "lexical_set": "FOOT",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ʊ",
+        "dj": "ʊ",
+        "kk": "ʊ",
+        "modernBritish": "ʊ",
+        "modernAmerican": "ʊ"
+      },
+      "name": "近高近后圆唇元音",
+      "summary": "舌位高但不如 /u/ 紧，嘴唇轻微收圆。"
+    },
+    "vowel-goose": {
+      "sound_id": "vowel-goose",
+      "category": "vowel",
+      "lexical_set": "GOOSE",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "u",
+        "dj": "uː",
+        "kk": "u",
+        "modernBritish": "uː",
+        "modernAmerican": "u"
+      },
+      "name": "高后圆唇元音",
+      "summary": "舌位高而靠后，嘴唇收圆并略向前突出。"
+    },
+    "vowel-strut": {
+      "sound_id": "vowel-strut",
+      "category": "vowel",
+      "lexical_set": "STRUT",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ʌ",
+        "dj": "ʌ",
+        "kk": "ʌ",
+        "modernBritish": "ʌ",
+        "modernAmerican": "ʌ"
+      },
+      "name": "中低不圆唇元音",
+      "summary": "舌位在口腔中央偏后，嘴唇放松不圆。"
+    },
+    "vowel-schwa": {
+      "sound_id": "vowel-schwa",
+      "category": "vowel",
+      "lexical_set": "SCHWA",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ə",
+        "dj": "ə",
+        "kk": "ə",
+        "modernBritish": "ə",
+        "modernAmerican": "ə"
+      },
+      "name": "中央弱读元音",
+      "summary": "舌头和嘴唇都保持中性，是英语弱读中最放松的元音。"
+    },
+    "vowel-nurse": {
+      "sound_id": "vowel-nurse",
+      "category": "vowel",
+      "lexical_set": "NURSE",
+      "priority": true,
+      "hidden": false,
+      "notations": {
+        "ipa": "ɝ",
+        "dj": "ɜːr",
+        "kk": "ɜr",
+        "modernBritish": "ɜː",
+        "modernAmerican": "ɝ"
+      },
+      "name": "卷舌中元音",
+      "summary": "舌身在中央偏后并带有美式卷舌，嘴唇通常不圆。"
+    },
+    "vowel-r-colored-schwa": {
+      "sound_id": "vowel-r-colored-schwa",
+      "category": "vowel",
+      "lexical_set": "weak r-colored vowel",
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ɚ",
+        "dj": "ə(r)",
+        "kk": "ər",
+        "modernBritish": "ə",
+        "modernAmerican": "ɚ"
+      },
+      "name": "弱读卷舌元音",
+      "summary": "这是弱读位置的卷舌中央元音，力度比 /ɝ/ 更轻。"
+    },
+    "consonant-p": {
+      "sound_id": "consonant-p",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "p",
+        "dj": "p",
+        "kk": "p",
+        "modernBritish": "p",
+        "modernAmerican": "p"
+      },
+      "name": "清双唇塞音",
+      "summary": "双唇先完全闭合，再突然释放气流。"
+    },
+    "consonant-b": {
+      "sound_id": "consonant-b",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "b",
+        "dj": "b",
+        "kk": "b",
+        "modernBritish": "b",
+        "modernAmerican": "b"
+      },
+      "name": "浊双唇塞音",
+      "summary": "动作和 /p/ 相同，但释放前后声带保持振动。"
+    },
+    "consonant-t": {
+      "sound_id": "consonant-t",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "t",
+        "dj": "t",
+        "kk": "t",
+        "modernBritish": "t",
+        "modernAmerican": "t"
+      },
+      "name": "清齿龈塞音",
+      "summary": "舌尖或舌端接触上齿龈，释放时形成清晰爆破。"
+    },
+    "consonant-d": {
+      "sound_id": "consonant-d",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "d",
+        "dj": "d",
+        "kk": "d",
+        "modernBritish": "d",
+        "modernAmerican": "d"
+      },
+      "name": "浊齿龈塞音",
+      "summary": "舌尖位置和 /t/ 相同，但声带同步振动。"
+    },
+    "consonant-k": {
+      "sound_id": "consonant-k",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "k",
+        "dj": "k",
+        "kk": "k",
+        "modernBritish": "k",
+        "modernAmerican": "k"
+      },
+      "name": "清软腭塞音",
+      "summary": "舌后部抬向软腭，气流在口腔后部被阻断。"
+    },
+    "consonant-g": {
+      "sound_id": "consonant-g",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ɡ",
+        "dj": "g",
+        "kk": "g",
+        "modernBritish": "ɡ",
+        "modernAmerican": "ɡ"
+      },
+      "name": "浊软腭塞音",
+      "summary": "舌后部和软腭形成阻塞，声带同时振动。"
+    },
+    "consonant-ch": {
+      "sound_id": "consonant-ch",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "tʃ",
+        "dj": "tʃ",
+        "kk": "tʃ",
+        "modernBritish": "tʃ",
+        "modernAmerican": "tʃ"
+      },
+      "name": "清后齿龈塞擦音",
+      "summary": "先在后齿龈位置阻塞，再连续释放成摩擦。"
+    },
+    "consonant-j": {
+      "sound_id": "consonant-j",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "dʒ",
+        "dj": "dʒ",
+        "kk": "dʒ",
+        "modernBritish": "dʒ",
+        "modernAmerican": "dʒ"
+      },
+      "name": "浊后齿龈塞擦音",
+      "summary": "动作和 /tʃ/ 相同，但声带从阻塞阶段就开始振动。"
+    },
+    "consonant-f": {
+      "sound_id": "consonant-f",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "f",
+        "dj": "f",
+        "kk": "f",
+        "modernBritish": "f",
+        "modernAmerican": "f"
+      },
+      "name": "清唇齿擦音",
+      "summary": "上齿轻触下唇，气流从缝隙连续摩擦通过。"
+    },
+    "consonant-v": {
+      "sound_id": "consonant-v",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "v",
+        "dj": "v",
+        "kk": "v",
+        "modernBritish": "v",
+        "modernAmerican": "v"
+      },
+      "name": "浊唇齿擦音",
+      "summary": "嘴形和 /f/ 相同，但摩擦时声带保持振动。"
+    },
+    "consonant-th": {
+      "sound_id": "consonant-th",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "θ",
+        "dj": "θ",
+        "kk": "θ",
+        "modernBritish": "θ",
+        "modernAmerican": "θ"
+      },
+      "name": "清齿间擦音",
+      "summary": "舌尖轻放在上下齿之间，气流从舌尖两侧擦过。"
+    },
+    "consonant-dh": {
+      "sound_id": "consonant-dh",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ð",
+        "dj": "ð",
+        "kk": "ð",
+        "modernBritish": "ð",
+        "modernAmerican": "ð"
+      },
+      "name": "浊齿间擦音",
+      "summary": "舌尖位置和 /θ/ 相同，但声带持续振动。"
+    },
+    "consonant-s": {
+      "sound_id": "consonant-s",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "s",
+        "dj": "s",
+        "kk": "s",
+        "modernBritish": "s",
+        "modernAmerican": "s"
+      },
+      "name": "清齿龈擦音",
+      "summary": "舌尖靠近齿龈，中央形成细窄气流通道。"
+    },
+    "consonant-z": {
+      "sound_id": "consonant-z",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "z",
+        "dj": "z",
+        "kk": "z",
+        "modernBritish": "z",
+        "modernAmerican": "z"
+      },
+      "name": "浊齿龈擦音",
+      "summary": "舌位和 /s/ 相同，但摩擦时声带振动。"
+    },
+    "consonant-sh": {
+      "sound_id": "consonant-sh",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ʃ",
+        "dj": "ʃ",
+        "kk": "ʃ",
+        "modernBritish": "ʃ",
+        "modernAmerican": "ʃ"
+      },
+      "name": "清后齿龈擦音",
+      "summary": "舌位比 /s/ 更靠后，嘴唇略圆，摩擦声更厚。"
+    },
+    "consonant-zh": {
+      "sound_id": "consonant-zh",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ʒ",
+        "dj": "ʒ",
+        "kk": "ʒ",
+        "modernBritish": "ʒ",
+        "modernAmerican": "ʒ"
+      },
+      "name": "浊后齿龈擦音",
+      "summary": "舌位和 /ʃ/ 相近，但声带振动，声音更有共鸣。"
+    },
+    "consonant-h": {
+      "sound_id": "consonant-h",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "h",
+        "dj": "h",
+        "kk": "h",
+        "modernBritish": "h",
+        "modernAmerican": "h"
+      },
+      "name": "清声门擦音",
+      "summary": "声带之间留出缝隙，气流从喉部通过，不在口腔形成阻塞。"
+    },
+    "consonant-m": {
+      "sound_id": "consonant-m",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "m",
+        "dj": "m",
+        "kk": "m",
+        "modernBritish": "m",
+        "modernAmerican": "m"
+      },
+      "name": "浊双唇鼻音",
+      "summary": "双唇闭合，软腭下降，气流从鼻腔流出。"
+    },
+    "consonant-n": {
+      "sound_id": "consonant-n",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "n",
+        "dj": "n",
+        "kk": "n",
+        "modernBritish": "n",
+        "modernAmerican": "n"
+      },
+      "name": "浊齿龈鼻音",
+      "summary": "舌尖接触上齿龈，软腭下降让气流从鼻腔通过。"
+    },
+    "consonant-ng": {
+      "sound_id": "consonant-ng",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ŋ",
+        "dj": "ŋ",
+        "kk": "ŋ",
+        "modernBritish": "ŋ",
+        "modernAmerican": "ŋ"
+      },
+      "name": "浊软腭鼻音",
+      "summary": "舌后部接触软腭，气流从鼻腔流出，词尾通常不带 /ɡ/。"
+    },
+    "consonant-l": {
+      "sound_id": "consonant-l",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "l",
+        "dj": "l",
+        "kk": "l",
+        "modernBritish": "l",
+        "modernAmerican": "l"
+      },
+      "name": "浊齿龈边音",
+      "summary": "舌尖接触上齿龈，气流从舌头一侧或两侧通过。"
+    },
+    "consonant-r": {
+      "sound_id": "consonant-r",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "ɹ",
+        "dj": "r",
+        "kk": "r",
+        "modernBritish": "r",
+        "modernAmerican": "ɹ"
+      },
+      "name": "浊齿龈近音",
+      "summary": "舌尖向上卷或舌身后缩，但不接触上齿龈，形成美式 /ɹ/。"
+    },
+    "consonant-w": {
+      "sound_id": "consonant-w",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "w",
+        "dj": "w",
+        "kk": "w",
+        "modernBritish": "w",
+        "modernAmerican": "w"
+      },
+      "name": "浊双唇软腭近音",
+      "summary": "双唇先收圆，同时舌后部抬向软腭，再迅速滑向后续元音。"
+    },
+    "consonant-y": {
+      "sound_id": "consonant-y",
+      "category": "consonant",
+      "lexical_set": null,
+      "priority": false,
+      "hidden": false,
+      "notations": {
+        "ipa": "j",
+        "dj": "j",
+        "kk": "j",
+        "modernBritish": "j",
+        "modernAmerican": "j"
+      },
+      "name": "浊硬腭近音",
+      "summary": "舌面前部靠近硬腭，位置类似快速滑向 /i/。"
+    },
+    "syllabic-l": {
+      "sound_id": "syllabic-l",
+      "category": "special",
+      "lexical_set": "syllabic L",
+      "priority": false,
+      "hidden": true,
+      "notations": {
+        "ipa": "əl",
+        "dj": "əl",
+        "kk": "əl",
+        "modernBritish": "əl",
+        "modernAmerican": "əl"
+      },
+      "name": "əl",
+      "summary": ""
+    }
   },
   "contrasts": [
     {
       "id": "ih-i",
-      "phonemes": [
-        "ɪ",
-        "i"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "舌位更高、嘴角更紧的 /i/ 与放松的 /ɪ/。"
+      "hint": "舌位更高、嘴角更紧的 /i/ 与放松的 /ɪ/。",
+      "sound_ids": [
+        "vowel-kit",
+        "vowel-fleece"
+      ]
     },
     {
       "id": "eh-ae",
-      "phonemes": [
-        "ɛ",
-        "æ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "从 /ɛ/ 到 /æ/，下颌更打开，舌位更低。"
+      "hint": "从 /ɛ/ 到 /æ/，下颌更打开，舌位更低。",
+      "sound_ids": [
+        "vowel-dress",
+        "vowel-trap"
+      ]
     },
     {
       "id": "ae-uh",
-      "phonemes": [
-        "æ",
-        "ʌ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "前开的 /æ/ 与更居中的 /ʌ/。"
+      "hint": "前开的 /æ/ 与更居中的 /ʌ/。",
+      "sound_ids": [
+        "vowel-trap",
+        "vowel-strut"
+      ]
     },
     {
       "id": "p-b",
-      "phonemes": [
-        "p",
-        "b"
-      ],
       "category": "voicing",
       "features": [
         "voicing"
       ],
-      "hint": "双唇闭合再释放；/b/ 伴随声带振动。"
+      "hint": "双唇闭合再释放；/b/ 伴随声带振动。",
+      "sound_ids": [
+        "consonant-p",
+        "consonant-b"
+      ]
     },
     {
       "id": "t-d",
-      "phonemes": [
-        "t",
-        "d"
-      ],
       "category": "voicing",
       "features": [
         "voicing"
       ],
-      "hint": "舌尖短暂接触齿龈；/d/ 伴随声带振动。"
+      "hint": "舌尖短暂接触齿龈；/d/ 伴随声带振动。",
+      "sound_ids": [
+        "consonant-t",
+        "consonant-d"
+      ]
     },
     {
       "id": "k-g",
-      "phonemes": [
-        "k",
-        "ɡ"
-      ],
       "category": "voicing",
       "features": [
         "voicing"
       ],
-      "hint": "舌后部接触软腭；/ɡ/ 伴随声带振动。"
+      "hint": "舌后部接触软腭；/ɡ/ 伴随声带振动。",
+      "sound_ids": [
+        "consonant-k",
+        "consonant-g"
+      ]
     },
     {
       "id": "f-v",
-      "phonemes": [
-        "f",
-        "v"
-      ],
       "category": "voicing",
       "features": [
         "voicing"
       ],
-      "hint": "上齿轻触下唇；/v/ 伴随声带振动。"
+      "hint": "上齿轻触下唇；/v/ 伴随声带振动。",
+      "sound_ids": [
+        "consonant-f",
+        "consonant-v"
+      ]
     },
     {
       "id": "s-z",
-      "phonemes": [
-        "s",
-        "z"
-      ],
       "category": "voicing",
       "features": [
         "voicing"
       ],
-      "hint": "气流摩擦位置相近；/z/ 伴随声带振动。"
+      "hint": "气流摩擦位置相近；/z/ 伴随声带振动。",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-z"
+      ]
     },
     {
       "id": "s-th",
-      "phonemes": [
-        "s",
-        "θ"
-      ],
       "category": "place",
       "features": [
         "place"
       ],
-      "hint": "舌头在齿后形成 /s/；/θ/ 舌尖轻抵齿缘。"
+      "hint": "舌头在齿后形成 /s/；/θ/ 舌尖轻抵齿缘。",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-th"
+      ]
     },
     {
       "id": "th-dh",
-      "phonemes": [
-        "θ",
-        "ð"
-      ],
       "category": "voicing",
       "features": [
         "voicing"
       ],
-      "hint": "舌尖位置相近；/ð/ 伴随声带振动。"
+      "hint": "舌尖位置相近；/ð/ 伴随声带振动。",
+      "sound_ids": [
+        "consonant-th",
+        "consonant-dh"
+      ]
     },
     {
       "id": "s-sh",
-      "phonemes": [
-        "s",
-        "ʃ"
-      ],
       "category": "place",
       "features": [
         "place"
       ],
-      "hint": "从 /s/ 到更靠后的 /ʃ/，嘴唇可略圆。"
+      "hint": "从 /s/ 到更靠后的 /ʃ/，嘴唇可略圆。",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-sh"
+      ]
     },
     {
       "id": "sh-ch",
-      "phonemes": [
-        "ʃ",
-        "tʃ"
-      ],
       "category": "manner",
       "features": [
         "manner"
       ],
-      "hint": "/ʃ/ 可持续摩擦；/tʃ/ 先阻塞再释放摩擦。"
+      "hint": "/ʃ/ 可持续摩擦；/tʃ/ 先阻塞再释放摩擦。",
+      "sound_ids": [
+        "consonant-sh",
+        "consonant-ch"
+      ]
     },
     {
       "id": "ch-j",
-      "phonemes": [
-        "tʃ",
-        "dʒ"
-      ],
       "category": "voicing",
       "features": [
         "voicing"
       ],
-      "hint": "都以塞擦音开始；/dʒ/ 伴随声带振动。"
+      "hint": "都以塞擦音开始；/dʒ/ 伴随声带振动。",
+      "sound_ids": [
+        "consonant-ch",
+        "consonant-j"
+      ]
     },
     {
       "id": "n-ng",
-      "phonemes": [
-        "n",
-        "ŋ"
-      ],
       "category": "place",
       "features": [
         "place"
       ],
-      "hint": "舌尖的 /n/ 与舌后部的 /ŋ/ 对比；/ŋ/ 不另加 /ɡ/。"
+      "hint": "舌尖的 /n/ 与舌后部的 /ŋ/ 对比；/ŋ/ 不另加 /ɡ/。",
+      "sound_ids": [
+        "consonant-n",
+        "consonant-ng"
+      ]
     },
     {
       "id": "m-n",
-      "phonemes": [
-        "m",
-        "n"
-      ],
       "category": "place",
       "features": [
         "place"
       ],
-      "hint": "都是鼻音；/m/ 用双唇，/n/ 用舌尖。"
+      "hint": "都是鼻音；/m/ 用双唇，/n/ 用舌尖。",
+      "sound_ids": [
+        "consonant-m",
+        "consonant-n"
+      ]
     },
     {
       "id": "l-r",
-      "phonemes": [
-        "l",
-        "ɹ"
-      ],
       "category": "place",
       "features": [
         "place"
       ],
-      "hint": "舌尖接触齿龈的 /l/ 与不接触的美音 /ɹ/。"
+      "hint": "舌尖接触齿龈的 /l/ 与不接触的美音 /ɹ/。",
+      "sound_ids": [
+        "consonant-l",
+        "consonant-r"
+      ]
     },
     {
       "id": "v-w",
-      "phonemes": [
-        "v",
-        "w"
-      ],
       "category": "manner",
       "features": [
         "manner"
       ],
-      "hint": "唇齿摩擦的 /v/ 与双唇近音 /w/。"
+      "hint": "唇齿摩擦的 /v/ 与双唇近音 /w/。",
+      "sound_ids": [
+        "consonant-v",
+        "consonant-w"
+      ]
     },
     {
       "id": "eɪ-ɛ",
-      "phonemes": [
-        "eɪ",
-        "ɛ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "从滑动的 /eɪ/ 到短促的 /ɛ/。"
+      "hint": "从滑动的 /eɪ/ 到短促的 /ɛ/。",
+      "sound_ids": [
+        "vowel-face",
+        "vowel-dress"
+      ]
     },
     {
       "id": "eɪ-aɪ",
-      "phonemes": [
-        "eɪ",
-        "aɪ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "两个双元音都从前元音起步；/aɪ/ 收得更低、更后。"
+      "hint": "两个双元音都从前元音起步；/aɪ/ 收得更低、更后。",
+      "sound_ids": [
+        "vowel-face",
+        "vowel-price"
+      ]
     },
     {
       "id": "ih-eh",
-      "phonemes": [
-        "ɪ",
-        "ɛ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "短前元音中，/ɛ/ 的下颌开口更大。"
+      "hint": "短前元音中，/ɛ/ 的下颌开口更大。",
+      "sound_ids": [
+        "vowel-kit",
+        "vowel-dress"
+      ]
     },
     {
       "id": "uh-oo",
-      "phonemes": [
-        "ʊ",
-        "u"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "/ʊ/ 更短、更松；/u/ 舌位更高、嘴唇更圆。"
+      "hint": "/ʊ/ 更短、更松；/u/ 舌位更高、嘴唇更圆。",
+      "sound_ids": [
+        "vowel-foot",
+        "vowel-goose"
+      ]
     },
     {
       "id": "ai-au",
-      "phonemes": [
-        "aɪ",
-        "aʊ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "从 /aɪ/ 到 /aʊ/，结尾的舌位与嘴唇变化不同。"
+      "hint": "从 /aɪ/ 到 /aʊ/，结尾的舌位与嘴唇变化不同。",
+      "sound_ids": [
+        "vowel-price",
+        "vowel-mouth"
+      ]
     },
     {
       "id": "au-oʊ",
-      "phonemes": [
-        "aʊ",
-        "oʊ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "都从后元音起步；/aʊ/ 收得更高，/oʊ/ 收得更圆。"
+      "hint": "都从后元音起步；/aʊ/ 收得更高，/oʊ/ 收得更圆。",
+      "sound_ids": [
+        "vowel-mouth",
+        "vowel-goat"
+      ]
     },
     {
       "id": "i-eɪ",
-      "phonemes": [
-        "i",
-        "eɪ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "从紧的 /i/ 到滑动的 /eɪ/。"
+      "hint": "从紧的 /i/ 到滑动的 /eɪ/。",
+      "sound_ids": [
+        "vowel-fleece",
+        "vowel-face"
+      ]
     },
     {
       "id": "ae-eɪ",
-      "phonemes": [
-        "æ",
-        "eɪ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "从开口的 /æ/ 到滑动的 /eɪ/。"
+      "hint": "从开口的 /æ/ 到滑动的 /eɪ/。",
+      "sound_ids": [
+        "vowel-trap",
+        "vowel-face"
+      ]
     },
     {
       "id": "uh-ɑ",
-      "phonemes": [
-        "ʌ",
-        "ɑ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "居中的 /ʌ/ 与后低的 /ɑ/。"
+      "hint": "居中的 /ʌ/ 与后低的 /ɑ/。",
+      "sound_ids": [
+        "vowel-strut",
+        "vowel-lot"
+      ]
     },
     {
       "id": "ɑ-ɔ",
-      "phonemes": [
-        "ɑ",
-        "ɔ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "后低元音的两个常见美音对比；不同地区可能合流。"
+      "hint": "后低元音的两个常见美音对比；不同地区可能合流。",
+      "sound_ids": [
+        "vowel-lot",
+        "vowel-thought"
+      ]
     },
     {
       "id": "ɛ-ʌ",
-      "phonemes": [
-        "ɛ",
-        "ʌ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "短前的 /ɛ/ 与居中的 /ʌ/。"
+      "hint": "短前的 /ɛ/ 与居中的 /ʌ/。",
+      "sound_ids": [
+        "vowel-dress",
+        "vowel-strut"
+      ]
     },
     {
       "id": "ɔ-oʊ",
-      "phonemes": [
-        "ɔ",
-        "oʊ"
-      ],
       "category": "vowel",
       "features": [
         "vowel"
       ],
-      "hint": "从圆唇的 /ɔ/ 到双元音 /oʊ/。"
+      "hint": "从圆唇的 /ɔ/ 到双元音 /oʊ/。",
+      "sound_ids": [
+        "vowel-thought",
+        "vowel-goat"
+      ]
     }
   ],
   "words": {
@@ -400,5811 +1058,5811 @@
       "id": "ship",
       "text": "ship",
       "ipa": "ʃɪp",
-      "phonemes": [
-        "ʃ",
-        "ɪ",
-        "p"
-      ],
       "meaning": "船",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-kit",
+        "consonant-p"
+      ]
     },
     "sheep": {
       "id": "sheep",
       "text": "sheep",
       "ipa": "ʃip",
-      "phonemes": [
-        "ʃ",
-        "i",
-        "p"
-      ],
       "meaning": "绵羊",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-fleece",
+        "consonant-p"
+      ]
     },
     "bit": {
       "id": "bit",
       "text": "bit",
       "ipa": "bɪt",
-      "phonemes": [
-        "b",
-        "ɪ",
-        "t"
-      ],
       "meaning": "一点",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-kit",
+        "consonant-t"
+      ]
     },
     "beat": {
       "id": "beat",
       "text": "beat",
       "ipa": "bit",
-      "phonemes": [
-        "b",
-        "i",
-        "t"
-      ],
       "meaning": "节拍",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-fleece",
+        "consonant-t"
+      ]
     },
     "sit": {
       "id": "sit",
       "text": "sit",
       "ipa": "sɪt",
-      "phonemes": [
-        "s",
-        "ɪ",
-        "t"
-      ],
       "meaning": "坐",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-kit",
+        "consonant-t"
+      ]
     },
     "seat": {
       "id": "seat",
       "text": "seat",
       "ipa": "sit",
-      "phonemes": [
-        "s",
-        "i",
-        "t"
-      ],
       "meaning": "座位",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-fleece",
+        "consonant-t"
+      ]
     },
     "fill": {
       "id": "fill",
       "text": "fill",
       "ipa": "fɪl",
-      "phonemes": [
-        "f",
-        "ɪ",
-        "l"
-      ],
       "meaning": "填满",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-kit",
+        "consonant-l"
+      ]
     },
     "feel": {
       "id": "feel",
       "text": "feel",
       "ipa": "fil",
-      "phonemes": [
-        "f",
-        "i",
-        "l"
-      ],
       "meaning": "感觉",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "lick": {
       "id": "lick",
       "text": "lick",
       "ipa": "lɪk",
-      "phonemes": [
-        "l",
-        "ɪ",
-        "k"
-      ],
       "meaning": "舔",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-kit",
+        "consonant-k"
+      ]
     },
     "leak": {
       "id": "leak",
       "text": "leak",
       "ipa": "lik",
-      "phonemes": [
-        "l",
-        "i",
-        "k"
-      ],
       "meaning": "泄漏",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-fleece",
+        "consonant-k"
+      ]
     },
     "heat": {
       "id": "heat",
       "text": "heat",
       "ipa": "hit",
-      "phonemes": [
-        "h",
-        "i",
-        "t"
-      ],
       "meaning": "热",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-fleece",
+        "consonant-t"
+      ]
     },
     "hit": {
       "id": "hit",
       "text": "hit",
       "ipa": "hɪt",
-      "phonemes": [
-        "h",
-        "ɪ",
-        "t"
-      ],
       "meaning": "击打",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-kit",
+        "consonant-t"
+      ]
     },
     "peak": {
       "id": "peak",
       "text": "peak",
       "ipa": "pik",
-      "phonemes": [
-        "p",
-        "i",
-        "k"
-      ],
       "meaning": "山峰",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-fleece",
+        "consonant-k"
+      ]
     },
     "pick": {
       "id": "pick",
       "text": "pick",
       "ipa": "pɪk",
-      "phonemes": [
-        "p",
-        "ɪ",
-        "k"
-      ],
       "meaning": "挑选",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-kit",
+        "consonant-k"
+      ]
     },
     "meal": {
       "id": "meal",
       "text": "meal",
       "ipa": "mil",
-      "phonemes": [
-        "m",
-        "i",
-        "l"
-      ],
       "meaning": "一餐",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "mill": {
       "id": "mill",
       "text": "mill",
       "ipa": "mɪl",
-      "phonemes": [
-        "m",
-        "ɪ",
-        "l"
-      ],
       "meaning": "磨坊",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-kit",
+        "consonant-l"
+      ]
     },
     "peel": {
       "id": "peel",
       "text": "peel",
       "ipa": "pil",
-      "phonemes": [
-        "p",
-        "i",
-        "l"
-      ],
       "meaning": "剥皮",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "pill": {
       "id": "pill",
       "text": "pill",
       "ipa": "pɪl",
-      "phonemes": [
-        "p",
-        "ɪ",
-        "l"
-      ],
       "meaning": "药片",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-kit",
+        "consonant-l"
+      ]
     },
     "steal": {
       "id": "steal",
       "text": "steal",
       "ipa": "stil",
-      "phonemes": [
-        "s",
-        "t",
-        "i",
-        "l"
-      ],
       "meaning": "偷",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "still": {
       "id": "still",
       "text": "still",
       "ipa": "stɪl",
-      "phonemes": [
-        "s",
-        "t",
-        "ɪ",
-        "l"
-      ],
       "meaning": "仍然",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-kit",
+        "consonant-l"
+      ]
     },
     "keen": {
       "id": "keen",
       "text": "keen",
       "ipa": "kin",
-      "phonemes": [
-        "k",
-        "i",
-        "n"
-      ],
       "meaning": "热衷的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-fleece",
+        "consonant-n"
+      ]
     },
     "kin": {
       "id": "kin",
       "text": "kin",
       "ipa": "kɪn",
-      "phonemes": [
-        "k",
-        "ɪ",
-        "n"
-      ],
       "meaning": "亲属",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "bean": {
       "id": "bean",
       "text": "bean",
       "ipa": "bin",
-      "phonemes": [
-        "b",
-        "i",
-        "n"
-      ],
       "meaning": "豆子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-fleece",
+        "consonant-n"
+      ]
     },
     "bin": {
       "id": "bin",
       "text": "bin",
       "ipa": "bɪn",
-      "phonemes": [
-        "b",
-        "ɪ",
-        "n"
-      ],
       "meaning": "箱子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "leave": {
       "id": "leave",
       "text": "leave",
       "ipa": "liv",
-      "phonemes": [
-        "l",
-        "i",
-        "v"
-      ],
       "meaning": "离开",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-fleece",
+        "consonant-v"
+      ]
     },
     "live": {
       "id": "live",
       "text": "live",
       "ipa": "lɪv",
-      "phonemes": [
-        "l",
-        "ɪ",
-        "v"
-      ],
       "meaning": "生活",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-kit",
+        "consonant-v"
+      ]
     },
     "heel": {
       "id": "heel",
       "text": "heel",
       "ipa": "hil",
-      "phonemes": [
-        "h",
-        "i",
-        "l"
-      ],
       "meaning": "脚后跟",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "hill": {
       "id": "hill",
       "text": "hill",
       "ipa": "hɪl",
-      "phonemes": [
-        "h",
-        "ɪ",
-        "l"
-      ],
       "meaning": "小山",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-kit",
+        "consonant-l"
+      ]
     },
     "seek": {
       "id": "seek",
       "text": "seek",
       "ipa": "sik",
-      "phonemes": [
-        "s",
-        "i",
-        "k"
-      ],
       "meaning": "寻找",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-fleece",
+        "consonant-k"
+      ]
     },
     "sick": {
       "id": "sick",
       "text": "sick",
       "ipa": "sɪk",
-      "phonemes": [
-        "s",
-        "ɪ",
-        "k"
-      ],
       "meaning": "生病的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-kit",
+        "consonant-k"
+      ]
     },
     "fit": {
       "id": "fit",
       "text": "fit",
       "ipa": "fɪt",
-      "phonemes": [
-        "f",
-        "ɪ",
-        "t"
-      ],
       "meaning": "适合",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-kit",
+        "consonant-t"
+      ]
     },
     "feet": {
       "id": "feet",
       "text": "feet",
       "ipa": "fit",
-      "phonemes": [
-        "f",
-        "i",
-        "t"
-      ],
       "meaning": "脚",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-fleece",
+        "consonant-t"
+      ]
     },
     "grin": {
       "id": "grin",
       "text": "grin",
       "ipa": "ɡɹɪn",
-      "phonemes": [
-        "ɡ",
-        "ɹ",
-        "ɪ",
-        "n"
-      ],
       "meaning": "咧嘴笑",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "consonant-r",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "green": {
       "id": "green",
       "text": "green",
       "ipa": "ɡɹin",
-      "phonemes": [
-        "ɡ",
-        "ɹ",
-        "i",
-        "n"
-      ],
       "meaning": "绿色的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "consonant-r",
+        "vowel-fleece",
+        "consonant-n"
+      ]
     },
     "slip": {
       "id": "slip",
       "text": "slip",
       "ipa": "slɪp",
-      "phonemes": [
-        "s",
-        "l",
-        "ɪ",
-        "p"
-      ],
       "meaning": "滑倒",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-l",
+        "vowel-kit",
+        "consonant-p"
+      ]
     },
     "sleep": {
       "id": "sleep",
       "text": "sleep",
       "ipa": "slip",
-      "phonemes": [
-        "s",
-        "l",
-        "i",
-        "p"
-      ],
       "meaning": "睡觉",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-l",
+        "vowel-fleece",
+        "consonant-p"
+      ]
     },
     "chip": {
       "id": "chip",
       "text": "chip",
       "ipa": "tʃɪp",
-      "phonemes": [
-        "tʃ",
-        "ɪ",
-        "p"
-      ],
       "meaning": "碎片",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-kit",
+        "consonant-p"
+      ]
     },
     "cheep": {
       "id": "cheep",
       "text": "cheep",
       "ipa": "tʃip",
-      "phonemes": [
-        "tʃ",
-        "i",
-        "p"
-      ],
       "meaning": "吱吱叫",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-fleece",
+        "consonant-p"
+      ]
     },
     "wick": {
       "id": "wick",
       "text": "wick",
       "ipa": "wɪk",
-      "phonemes": [
-        "w",
-        "ɪ",
-        "k"
-      ],
       "meaning": "灯芯",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-kit",
+        "consonant-k"
+      ]
     },
     "week": {
       "id": "week",
       "text": "week",
       "ipa": "wik",
-      "phonemes": [
-        "w",
-        "i",
-        "k"
-      ],
       "meaning": "星期",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-fleece",
+        "consonant-k"
+      ]
     },
     "bed": {
       "id": "bed",
       "text": "bed",
       "ipa": "bɛd",
-      "phonemes": [
-        "b",
-        "ɛ",
-        "d"
-      ],
       "meaning": "床",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-dress",
+        "consonant-d"
+      ]
     },
     "bad": {
       "id": "bad",
       "text": "bad",
       "ipa": "bæd",
-      "phonemes": [
-        "b",
-        "æ",
-        "d"
-      ],
       "meaning": "坏的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-trap",
+        "consonant-d"
+      ]
     },
     "pen": {
       "id": "pen",
       "text": "pen",
       "ipa": "pɛn",
-      "phonemes": [
-        "p",
-        "ɛ",
-        "n"
-      ],
       "meaning": "钢笔",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-dress",
+        "consonant-n"
+      ]
     },
     "pan": {
       "id": "pan",
       "text": "pan",
       "ipa": "pæn",
-      "phonemes": [
-        "p",
-        "æ",
-        "n"
-      ],
       "meaning": "平底锅",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-trap",
+        "consonant-n"
+      ]
     },
     "men": {
       "id": "men",
       "text": "men",
       "ipa": "mɛn",
-      "phonemes": [
-        "m",
-        "ɛ",
-        "n"
-      ],
       "meaning": "男人们",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-dress",
+        "consonant-n"
+      ]
     },
     "man": {
       "id": "man",
       "text": "man",
       "ipa": "mæn",
-      "phonemes": [
-        "m",
-        "æ",
-        "n"
-      ],
       "meaning": "男人",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-trap",
+        "consonant-n"
+      ]
     },
     "said": {
       "id": "said",
       "text": "said",
       "ipa": "sɛd",
-      "phonemes": [
-        "s",
-        "ɛ",
-        "d"
-      ],
       "meaning": "说过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-dress",
+        "consonant-d"
+      ]
     },
     "sad": {
       "id": "sad",
       "text": "sad",
       "ipa": "sæd",
-      "phonemes": [
-        "s",
-        "æ",
-        "d"
-      ],
       "meaning": "难过的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-trap",
+        "consonant-d"
+      ]
     },
     "set": {
       "id": "set",
       "text": "set",
       "ipa": "sɛt",
-      "phonemes": [
-        "s",
-        "ɛ",
-        "t"
-      ],
       "meaning": "放置",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-dress",
+        "consonant-t"
+      ]
     },
     "sat": {
       "id": "sat",
       "text": "sat",
       "ipa": "sæt",
-      "phonemes": [
-        "s",
-        "æ",
-        "t"
-      ],
       "meaning": "坐下了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-trap",
+        "consonant-t"
+      ]
     },
     "met": {
       "id": "met",
       "text": "met",
       "ipa": "mɛt",
-      "phonemes": [
-        "m",
-        "ɛ",
-        "t"
-      ],
       "meaning": "见过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-dress",
+        "consonant-t"
+      ]
     },
     "mat": {
       "id": "mat",
       "text": "mat",
       "ipa": "mæt",
-      "phonemes": [
-        "m",
-        "æ",
-        "t"
-      ],
       "meaning": "垫子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-trap",
+        "consonant-t"
+      ]
     },
     "bet": {
       "id": "bet",
       "text": "bet",
       "ipa": "bɛt",
-      "phonemes": [
-        "b",
-        "ɛ",
-        "t"
-      ],
       "meaning": "打赌",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-dress",
+        "consonant-t"
+      ]
     },
     "bat": {
       "id": "bat",
       "text": "bat",
       "ipa": "bæt",
-      "phonemes": [
-        "b",
-        "æ",
-        "t"
-      ],
       "meaning": "球棒",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-trap",
+        "consonant-t"
+      ]
     },
     "head": {
       "id": "head",
       "text": "head",
       "ipa": "hɛd",
-      "phonemes": [
-        "h",
-        "ɛ",
-        "d"
-      ],
       "meaning": "头",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-dress",
+        "consonant-d"
+      ]
     },
     "had": {
       "id": "had",
       "text": "had",
       "ipa": "hæd",
-      "phonemes": [
-        "h",
-        "æ",
-        "d"
-      ],
       "meaning": "有过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-trap",
+        "consonant-d"
+      ]
     },
     "neck": {
       "id": "neck",
       "text": "neck",
       "ipa": "nɛk",
-      "phonemes": [
-        "n",
-        "ɛ",
-        "k"
-      ],
       "meaning": "脖子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-n",
+        "vowel-dress",
+        "consonant-k"
+      ]
     },
     "knack": {
       "id": "knack",
       "text": "knack",
       "ipa": "næk",
-      "phonemes": [
-        "n",
-        "æ",
-        "k"
-      ],
       "meaning": "诀窍",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-n",
+        "vowel-trap",
+        "consonant-k"
+      ]
     },
     "ten": {
       "id": "ten",
       "text": "ten",
       "ipa": "tɛn",
-      "phonemes": [
-        "t",
-        "ɛ",
-        "n"
-      ],
       "meaning": "十",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-dress",
+        "consonant-n"
+      ]
     },
     "tan": {
       "id": "tan",
       "text": "tan",
       "ipa": "tæn",
-      "phonemes": [
-        "t",
-        "æ",
-        "n"
-      ],
       "meaning": "晒黑",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-trap",
+        "consonant-n"
+      ]
     },
     "gem": {
       "id": "gem",
       "text": "gem",
       "ipa": "dʒɛm",
-      "phonemes": [
-        "dʒ",
-        "ɛ",
-        "m"
-      ],
       "meaning": "宝石",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-dress",
+        "consonant-m"
+      ]
     },
     "jam": {
       "id": "jam",
       "text": "jam",
       "ipa": "dʒæm",
-      "phonemes": [
-        "dʒ",
-        "æ",
-        "m"
-      ],
       "meaning": "果酱",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-trap",
+        "consonant-m"
+      ]
     },
     "lend": {
       "id": "lend",
       "text": "lend",
       "ipa": "lɛnd",
-      "phonemes": [
-        "l",
-        "ɛ",
-        "n",
-        "d"
-      ],
       "meaning": "借出",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-dress",
+        "consonant-n",
+        "consonant-d"
+      ]
     },
     "land": {
       "id": "land",
       "text": "land",
       "ipa": "lænd",
-      "phonemes": [
-        "l",
-        "æ",
-        "n",
-        "d"
-      ],
       "meaning": "土地",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-trap",
+        "consonant-n",
+        "consonant-d"
+      ]
     },
     "wreck": {
       "id": "wreck",
       "text": "wreck",
       "ipa": "ɹɛk",
-      "phonemes": [
-        "ɹ",
-        "ɛ",
-        "k"
-      ],
       "meaning": "残骸",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-dress",
+        "consonant-k"
+      ]
     },
     "rack": {
       "id": "rack",
       "text": "rack",
       "ipa": "ɹæk",
-      "phonemes": [
-        "ɹ",
-        "æ",
-        "k"
-      ],
       "meaning": "架子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-trap",
+        "consonant-k"
+      ]
     },
     "cat": {
       "id": "cat",
       "text": "cat",
       "ipa": "kæt",
-      "phonemes": [
-        "k",
-        "æ",
-        "t"
-      ],
       "meaning": "猫",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-trap",
+        "consonant-t"
+      ]
     },
     "cut": {
       "id": "cut",
       "text": "cut",
       "ipa": "kʌt",
-      "phonemes": [
-        "k",
-        "ʌ",
-        "t"
-      ],
       "meaning": "切",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-strut",
+        "consonant-t"
+      ]
     },
     "cap": {
       "id": "cap",
       "text": "cap",
       "ipa": "kæp",
-      "phonemes": [
-        "k",
-        "æ",
-        "p"
-      ],
       "meaning": "帽子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-trap",
+        "consonant-p"
+      ]
     },
     "cup": {
       "id": "cup",
       "text": "cup",
       "ipa": "kʌp",
-      "phonemes": [
-        "k",
-        "ʌ",
-        "p"
-      ],
       "meaning": "杯子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-strut",
+        "consonant-p"
+      ]
     },
     "ankle": {
       "id": "ankle",
       "text": "ankle",
       "ipa": "æŋkəl",
-      "phonemes": [
-        "æ",
-        "ŋ",
-        "k",
-        "əl"
-      ],
       "meaning": "脚踝",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-trap",
+        "consonant-ng",
+        "consonant-k",
+        "syllabic-l"
+      ]
     },
     "uncle": {
       "id": "uncle",
       "text": "uncle",
       "ipa": "ʌŋkəl",
-      "phonemes": [
-        "ʌ",
-        "ŋ",
-        "k",
-        "əl"
-      ],
       "meaning": "叔叔",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-strut",
+        "consonant-ng",
+        "consonant-k",
+        "syllabic-l"
+      ]
     },
     "but": {
       "id": "but",
       "text": "but",
       "ipa": "bʌt",
-      "phonemes": [
-        "b",
-        "ʌ",
-        "t"
-      ],
       "meaning": "但是",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-strut",
+        "consonant-t"
+      ]
     },
     "hat": {
       "id": "hat",
       "text": "hat",
       "ipa": "hæt",
-      "phonemes": [
-        "h",
-        "æ",
-        "t"
-      ],
       "meaning": "帽子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-trap",
+        "consonant-t"
+      ]
     },
     "hut": {
       "id": "hut",
       "text": "hut",
       "ipa": "hʌt",
-      "phonemes": [
-        "h",
-        "ʌ",
-        "t"
-      ],
       "meaning": "小屋",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-strut",
+        "consonant-t"
+      ]
     },
     "pack": {
       "id": "pack",
       "text": "pack",
       "ipa": "pæk",
-      "phonemes": [
-        "p",
-        "æ",
-        "k"
-      ],
       "meaning": "打包",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-trap",
+        "consonant-k"
+      ]
     },
     "puck": {
       "id": "puck",
       "text": "puck",
       "ipa": "pʌk",
-      "phonemes": [
-        "p",
-        "ʌ",
-        "k"
-      ],
       "meaning": "冰球",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-strut",
+        "consonant-k"
+      ]
     },
     "dam": {
       "id": "dam",
       "text": "dam",
       "ipa": "dæm",
-      "phonemes": [
-        "d",
-        "æ",
-        "m"
-      ],
       "meaning": "水坝",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-trap",
+        "consonant-m"
+      ]
     },
     "dumb": {
       "id": "dumb",
       "text": "dumb",
       "ipa": "dʌm",
-      "phonemes": [
-        "d",
-        "ʌ",
-        "m"
-      ],
       "meaning": "哑的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-strut",
+        "consonant-m"
+      ]
     },
     "lack": {
       "id": "lack",
       "text": "lack",
       "ipa": "læk",
-      "phonemes": [
-        "l",
-        "æ",
-        "k"
-      ],
       "meaning": "缺少",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-trap",
+        "consonant-k"
+      ]
     },
     "luck": {
       "id": "luck",
       "text": "luck",
       "ipa": "lʌk",
-      "phonemes": [
-        "l",
-        "ʌ",
-        "k"
-      ],
       "meaning": "运气",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-strut",
+        "consonant-k"
+      ]
     },
     "sack": {
       "id": "sack",
       "text": "sack",
       "ipa": "sæk",
-      "phonemes": [
-        "s",
-        "æ",
-        "k"
-      ],
       "meaning": "麻袋",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-trap",
+        "consonant-k"
+      ]
     },
     "suck": {
       "id": "suck",
       "text": "suck",
       "ipa": "sʌk",
-      "phonemes": [
-        "s",
-        "ʌ",
-        "k"
-      ],
       "meaning": "吮吸",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-strut",
+        "consonant-k"
+      ]
     },
     "track": {
       "id": "track",
       "text": "track",
       "ipa": "tɹæk",
-      "phonemes": [
-        "t",
-        "ɹ",
-        "æ",
-        "k"
-      ],
       "meaning": "轨道",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "consonant-r",
+        "vowel-trap",
+        "consonant-k"
+      ]
     },
     "truck": {
       "id": "truck",
       "text": "truck",
       "ipa": "tɹʌk",
-      "phonemes": [
-        "t",
-        "ɹ",
-        "ʌ",
-        "k"
-      ],
       "meaning": "卡车",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "consonant-r",
+        "vowel-strut",
+        "consonant-k"
+      ]
     },
     "rash": {
       "id": "rash",
       "text": "rash",
       "ipa": "ɹæʃ",
-      "phonemes": [
-        "ɹ",
-        "æ",
-        "ʃ"
-      ],
       "meaning": "皮疹",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-trap",
+        "consonant-sh"
+      ]
     },
     "rush": {
       "id": "rush",
       "text": "rush",
       "ipa": "ɹʌʃ",
-      "phonemes": [
-        "ɹ",
-        "ʌ",
-        "ʃ"
-      ],
       "meaning": "冲",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-strut",
+        "consonant-sh"
+      ]
     },
     "stack": {
       "id": "stack",
       "text": "stack",
       "ipa": "stæk",
-      "phonemes": [
-        "s",
-        "t",
-        "æ",
-        "k"
-      ],
       "meaning": "堆",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-trap",
+        "consonant-k"
+      ]
     },
     "stuck": {
       "id": "stuck",
       "text": "stuck",
       "ipa": "stʌk",
-      "phonemes": [
-        "s",
-        "t",
-        "ʌ",
-        "k"
-      ],
       "meaning": "卡住",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-strut",
+        "consonant-k"
+      ]
     },
     "drag": {
       "id": "drag",
       "text": "drag",
       "ipa": "dɹæɡ",
-      "phonemes": [
-        "d",
-        "ɹ",
-        "æ",
-        "ɡ"
-      ],
       "meaning": "拖拽",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "consonant-r",
+        "vowel-trap",
+        "consonant-g"
+      ]
     },
     "drug": {
       "id": "drug",
       "text": "drug",
       "ipa": "dɹʌɡ",
-      "phonemes": [
-        "d",
-        "ɹ",
-        "ʌ",
-        "ɡ"
-      ],
       "meaning": "药物",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "consonant-r",
+        "vowel-strut",
+        "consonant-g"
+      ]
     },
     "crash": {
       "id": "crash",
       "text": "crash",
       "ipa": "kɹæʃ",
-      "phonemes": [
-        "k",
-        "ɹ",
-        "æ",
-        "ʃ"
-      ],
       "meaning": "撞车",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "consonant-r",
+        "vowel-trap",
+        "consonant-sh"
+      ]
     },
     "crush": {
       "id": "crush",
       "text": "crush",
       "ipa": "kɹʌʃ",
-      "phonemes": [
-        "k",
-        "ɹ",
-        "ʌ",
-        "ʃ"
-      ],
       "meaning": "压碎",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "consonant-r",
+        "vowel-strut",
+        "consonant-sh"
+      ]
     },
     "pat": {
       "id": "pat",
       "text": "pat",
       "ipa": "pæt",
-      "phonemes": [
-        "p",
-        "æ",
-        "t"
-      ],
       "meaning": "轻拍",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-trap",
+        "consonant-t"
+      ]
     },
     "pig": {
       "id": "pig",
       "text": "pig",
       "ipa": "pɪɡ",
-      "phonemes": [
-        "p",
-        "ɪ",
-        "ɡ"
-      ],
       "meaning": "猪",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-kit",
+        "consonant-g"
+      ]
     },
     "big": {
       "id": "big",
       "text": "big",
       "ipa": "bɪɡ",
-      "phonemes": [
-        "b",
-        "ɪ",
-        "ɡ"
-      ],
       "meaning": "大的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-kit",
+        "consonant-g"
+      ]
     },
     "pin": {
       "id": "pin",
       "text": "pin",
       "ipa": "pɪn",
-      "phonemes": [
-        "p",
-        "ɪ",
-        "n"
-      ],
       "meaning": "别针",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "pie": {
       "id": "pie",
       "text": "pie",
       "ipa": "paɪ",
-      "phonemes": [
-        "p",
-        "aɪ"
-      ],
       "meaning": "馅饼",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-price"
+      ]
     },
     "buy": {
       "id": "buy",
       "text": "buy",
       "ipa": "baɪ",
-      "phonemes": [
-        "b",
-        "aɪ"
-      ],
       "meaning": "购买",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-price"
+      ]
     },
     "back": {
       "id": "back",
       "text": "back",
       "ipa": "bæk",
-      "phonemes": [
-        "b",
-        "æ",
-        "k"
-      ],
       "meaning": "背部",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-trap",
+        "consonant-k"
+      ]
     },
     "pear": {
       "id": "pear",
       "text": "pear",
       "ipa": "pɛɹ",
-      "phonemes": [
-        "p",
-        "ɛ",
-        "ɹ"
-      ],
       "meaning": "梨",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-dress",
+        "consonant-r"
+      ]
     },
     "bear": {
       "id": "bear",
       "text": "bear",
       "ipa": "bɛɹ",
-      "phonemes": [
-        "b",
-        "ɛ",
-        "ɹ"
-      ],
       "meaning": "熊",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-dress",
+        "consonant-r"
+      ]
     },
     "pull": {
       "id": "pull",
       "text": "pull",
       "ipa": "pʊl",
-      "phonemes": [
-        "p",
-        "ʊ",
-        "l"
-      ],
       "meaning": "拉",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-foot",
+        "consonant-l"
+      ]
     },
     "bull": {
       "id": "bull",
       "text": "bull",
       "ipa": "bʊl",
-      "phonemes": [
-        "b",
-        "ʊ",
-        "l"
-      ],
       "meaning": "公牛",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-foot",
+        "consonant-l"
+      ]
     },
     "path": {
       "id": "path",
       "text": "path",
       "ipa": "pæθ",
-      "phonemes": [
-        "p",
-        "æ",
-        "θ"
-      ],
       "meaning": "小路",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-trap",
+        "consonant-th"
+      ]
     },
     "bath": {
       "id": "bath",
       "text": "bath",
       "ipa": "bæθ",
-      "phonemes": [
-        "b",
-        "æ",
-        "θ"
-      ],
       "meaning": "洗澡",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-trap",
+        "consonant-th"
+      ]
     },
     "cab": {
       "id": "cab",
       "text": "cab",
       "ipa": "kæb",
-      "phonemes": [
-        "k",
-        "æ",
-        "b"
-      ],
       "meaning": "出租车",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-trap",
+        "consonant-b"
+      ]
     },
     "mop": {
       "id": "mop",
       "text": "mop",
       "ipa": "mɑp",
-      "phonemes": [
-        "m",
-        "ɑ",
-        "p"
-      ],
       "meaning": "拖把",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-lot",
+        "consonant-p"
+      ]
     },
     "mob": {
       "id": "mob",
       "text": "mob",
       "ipa": "mɑb",
-      "phonemes": [
-        "m",
-        "ɑ",
-        "b"
-      ],
       "meaning": "暴徒",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-lot",
+        "consonant-b"
+      ]
     },
     "cub": {
       "id": "cub",
       "text": "cub",
       "ipa": "kʌb",
-      "phonemes": [
-        "k",
-        "ʌ",
-        "b"
-      ],
       "meaning": "幼兽",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-strut",
+        "consonant-b"
+      ]
     },
     "rip": {
       "id": "rip",
       "text": "rip",
       "ipa": "ɹɪp",
-      "phonemes": [
-        "ɹ",
-        "ɪ",
-        "p"
-      ],
       "meaning": "撕裂",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-kit",
+        "consonant-p"
+      ]
     },
     "rib": {
       "id": "rib",
       "text": "rib",
       "ipa": "ɹɪb",
-      "phonemes": [
-        "ɹ",
-        "ɪ",
-        "b"
-      ],
       "meaning": "肋骨",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-kit",
+        "consonant-b"
+      ]
     },
     "rope": {
       "id": "rope",
       "text": "rope",
       "ipa": "ɹoʊp",
-      "phonemes": [
-        "ɹ",
-        "oʊ",
-        "p"
-      ],
       "meaning": "绳子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-goat",
+        "consonant-p"
+      ]
     },
     "robe": {
       "id": "robe",
       "text": "robe",
       "ipa": "ɹoʊb",
-      "phonemes": [
-        "ɹ",
-        "oʊ",
-        "b"
-      ],
       "meaning": "长袍",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-goat",
+        "consonant-b"
+      ]
     },
     "pea": {
       "id": "pea",
       "text": "pea",
       "ipa": "pi",
-      "phonemes": [
-        "p",
-        "i"
-      ],
       "meaning": "豌豆",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-fleece"
+      ]
     },
     "bee": {
       "id": "bee",
       "text": "bee",
       "ipa": "bi",
-      "phonemes": [
-        "b",
-        "i"
-      ],
       "meaning": "蜜蜂",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-fleece"
+      ]
     },
     "ban": {
       "id": "ban",
       "text": "ban",
       "ipa": "bæn",
-      "phonemes": [
-        "b",
-        "æ",
-        "n"
-      ],
       "meaning": "禁止",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-trap",
+        "consonant-n"
+      ]
     },
     "pet": {
       "id": "pet",
       "text": "pet",
       "ipa": "pɛt",
-      "phonemes": [
-        "p",
-        "ɛ",
-        "t"
-      ],
       "meaning": "宠物",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-dress",
+        "consonant-t"
+      ]
     },
     "pond": {
       "id": "pond",
       "text": "pond",
       "ipa": "pɑnd",
-      "phonemes": [
-        "p",
-        "ɑ",
-        "n",
-        "d"
-      ],
       "meaning": "池塘",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-lot",
+        "consonant-n",
+        "consonant-d"
+      ]
     },
     "bond": {
       "id": "bond",
       "text": "bond",
       "ipa": "bɑnd",
-      "phonemes": [
-        "b",
-        "ɑ",
-        "n",
-        "d"
-      ],
       "meaning": "纽带",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-lot",
+        "consonant-n",
+        "consonant-d"
+      ]
     },
     "pour": {
       "id": "pour",
       "text": "pour",
       "ipa": "pɔɹ",
-      "phonemes": [
-        "p",
-        "ɔ",
-        "ɹ"
-      ],
       "meaning": "倾倒",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-thought",
+        "consonant-r"
+      ]
     },
     "boar": {
       "id": "boar",
       "text": "boar",
       "ipa": "bɔɹ",
-      "phonemes": [
-        "b",
-        "ɔ",
-        "ɹ"
-      ],
       "meaning": "公猪",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-thought",
+        "consonant-r"
+      ]
     },
     "lap": {
       "id": "lap",
       "text": "lap",
       "ipa": "læp",
-      "phonemes": [
-        "l",
-        "æ",
-        "p"
-      ],
       "meaning": "膝盖",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-trap",
+        "consonant-p"
+      ]
     },
     "lab": {
       "id": "lab",
       "text": "lab",
       "ipa": "læb",
-      "phonemes": [
-        "l",
-        "æ",
-        "b"
-      ],
       "meaning": "实验室",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-trap",
+        "consonant-b"
+      ]
     },
     "den": {
       "id": "den",
       "text": "den",
       "ipa": "dɛn",
-      "phonemes": [
-        "d",
-        "ɛ",
-        "n"
-      ],
       "meaning": "兽穴",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-dress",
+        "consonant-n"
+      ]
     },
     "tie": {
       "id": "tie",
       "text": "tie",
       "ipa": "taɪ",
-      "phonemes": [
-        "t",
-        "aɪ"
-      ],
       "meaning": "领带",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-price"
+      ]
     },
     "die": {
       "id": "die",
       "text": "die",
       "ipa": "daɪ",
-      "phonemes": [
-        "d",
-        "aɪ"
-      ],
       "meaning": "死亡",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-price"
+      ]
     },
     "tip": {
       "id": "tip",
       "text": "tip",
       "ipa": "tɪp",
-      "phonemes": [
-        "t",
-        "ɪ",
-        "p"
-      ],
       "meaning": "尖端",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-kit",
+        "consonant-p"
+      ]
     },
     "dip": {
       "id": "dip",
       "text": "dip",
       "ipa": "dɪp",
-      "phonemes": [
-        "d",
-        "ɪ",
-        "p"
-      ],
       "meaning": "蘸",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-kit",
+        "consonant-p"
+      ]
     },
     "town": {
       "id": "town",
       "text": "town",
       "ipa": "taʊn",
-      "phonemes": [
-        "t",
-        "aʊ",
-        "n"
-      ],
       "meaning": "城镇",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-mouth",
+        "consonant-n"
+      ]
     },
     "down": {
       "id": "down",
       "text": "down",
       "ipa": "daʊn",
-      "phonemes": [
-        "d",
-        "aʊ",
-        "n"
-      ],
       "meaning": "向下",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-mouth",
+        "consonant-n"
+      ]
     },
     "time": {
       "id": "time",
       "text": "time",
       "ipa": "taɪm",
-      "phonemes": [
-        "t",
-        "aɪ",
-        "m"
-      ],
       "meaning": "时间",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-price",
+        "consonant-m"
+      ]
     },
     "dime": {
       "id": "dime",
       "text": "dime",
       "ipa": "daɪm",
-      "phonemes": [
-        "d",
-        "aɪ",
-        "m"
-      ],
       "meaning": "一角硬币",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-price",
+        "consonant-m"
+      ]
     },
     "two": {
       "id": "two",
       "text": "two",
       "ipa": "tu",
-      "phonemes": [
-        "t",
-        "u"
-      ],
       "meaning": "二",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-goose"
+      ]
     },
     "do": {
       "id": "do",
       "text": "do",
       "ipa": "du",
-      "phonemes": [
-        "d",
-        "u"
-      ],
       "meaning": "做",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-goose"
+      ]
     },
     "tear": {
       "id": "tear",
       "text": "tear",
       "ipa": "tɛɹ",
-      "phonemes": [
-        "t",
-        "ɛ",
-        "ɹ"
-      ],
       "meaning": "眼泪",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-dress",
+        "consonant-r"
+      ]
     },
     "dear": {
       "id": "dear",
       "text": "dear",
       "ipa": "dɛɹ",
-      "phonemes": [
-        "d",
-        "ɛ",
-        "ɹ"
-      ],
       "meaning": "亲爱的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-dress",
+        "consonant-r"
+      ]
     },
     "trunk": {
       "id": "trunk",
       "text": "trunk",
       "ipa": "tɹʌŋk",
-      "phonemes": [
-        "t",
-        "ɹ",
-        "ʌ",
-        "ŋ",
-        "k"
-      ],
       "meaning": "树干",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "consonant-r",
+        "vowel-strut",
+        "consonant-ng",
+        "consonant-k"
+      ]
     },
     "drunk": {
       "id": "drunk",
       "text": "drunk",
       "ipa": "dɹʌŋk",
-      "phonemes": [
-        "d",
-        "ɹ",
-        "ʌ",
-        "ŋ",
-        "k"
-      ],
       "meaning": "醉的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "consonant-r",
+        "vowel-strut",
+        "consonant-ng",
+        "consonant-k"
+      ]
     },
     "seed": {
       "id": "seed",
       "text": "seed",
       "ipa": "sid",
-      "phonemes": [
-        "s",
-        "i",
-        "d"
-      ],
       "meaning": "种子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-fleece",
+        "consonant-d"
+      ]
     },
     "coat": {
       "id": "coat",
       "text": "coat",
       "ipa": "koʊt",
-      "phonemes": [
-        "k",
-        "oʊ",
-        "t"
-      ],
       "meaning": "外套",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-goat",
+        "consonant-t"
+      ]
     },
     "code": {
       "id": "code",
       "text": "code",
       "ipa": "koʊd",
-      "phonemes": [
-        "k",
-        "oʊ",
-        "d"
-      ],
       "meaning": "代码",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-goat",
+        "consonant-d"
+      ]
     },
     "write": {
       "id": "write",
       "text": "write",
       "ipa": "ɹaɪt",
-      "phonemes": [
-        "ɹ",
-        "aɪ",
-        "t"
-      ],
       "meaning": "写",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-price",
+        "consonant-t"
+      ]
     },
     "ride": {
       "id": "ride",
       "text": "ride",
       "ipa": "ɹaɪd",
-      "phonemes": [
-        "ɹ",
-        "aɪ",
-        "d"
-      ],
       "meaning": "骑",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-price",
+        "consonant-d"
+      ]
     },
     "rate": {
       "id": "rate",
       "text": "rate",
       "ipa": "ɹeɪt",
-      "phonemes": [
-        "ɹ",
-        "eɪ",
-        "t"
-      ],
       "meaning": "比率",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-face",
+        "consonant-t"
+      ]
     },
     "raid": {
       "id": "raid",
       "text": "raid",
       "ipa": "ɹeɪd",
-      "phonemes": [
-        "ɹ",
-        "eɪ",
-        "d"
-      ],
       "meaning": "突袭",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-face",
+        "consonant-d"
+      ]
     },
     "root": {
       "id": "root",
       "text": "root",
       "ipa": "ɹut",
-      "phonemes": [
-        "ɹ",
-        "u",
-        "t"
-      ],
       "meaning": "根",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-goose",
+        "consonant-t"
+      ]
     },
     "rude": {
       "id": "rude",
       "text": "rude",
       "ipa": "ɹud",
-      "phonemes": [
-        "ɹ",
-        "u",
-        "d"
-      ],
       "meaning": "粗鲁的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-goose",
+        "consonant-d"
+      ]
     },
     "light": {
       "id": "light",
       "text": "light",
       "ipa": "laɪt",
-      "phonemes": [
-        "l",
-        "aɪ",
-        "t"
-      ],
       "meaning": "光",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-price",
+        "consonant-t"
+      ]
     },
     "lied": {
       "id": "lied",
       "text": "lied",
       "ipa": "laɪd",
-      "phonemes": [
-        "l",
-        "aɪ",
-        "d"
-      ],
       "meaning": "撒谎了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-price",
+        "consonant-d"
+      ]
     },
     "cart": {
       "id": "cart",
       "text": "cart",
       "ipa": "kɑɹt",
-      "phonemes": [
-        "k",
-        "ɑ",
-        "ɹ",
-        "t"
-      ],
       "meaning": "手推车",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-lot",
+        "consonant-r",
+        "consonant-t"
+      ]
     },
     "card": {
       "id": "card",
       "text": "card",
       "ipa": "kɑɹd",
-      "phonemes": [
-        "k",
-        "ɑ",
-        "ɹ",
-        "d"
-      ],
       "meaning": "卡片",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-lot",
+        "consonant-r",
+        "consonant-d"
+      ]
     },
     "gap": {
       "id": "gap",
       "text": "gap",
       "ipa": "ɡæp",
-      "phonemes": [
-        "ɡ",
-        "æ",
-        "p"
-      ],
       "meaning": "缺口",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "vowel-trap",
+        "consonant-p"
+      ]
     },
     "goat": {
       "id": "goat",
       "text": "goat",
       "ipa": "ɡoʊt",
-      "phonemes": [
-        "ɡ",
-        "oʊ",
-        "t"
-      ],
       "meaning": "山羊",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "vowel-goat",
+        "consonant-t"
+      ]
     },
     "cold": {
       "id": "cold",
       "text": "cold",
       "ipa": "koʊld",
-      "phonemes": [
-        "k",
-        "oʊ",
-        "l",
-        "d"
-      ],
       "meaning": "冷的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-goat",
+        "consonant-l",
+        "consonant-d"
+      ]
     },
     "gold": {
       "id": "gold",
       "text": "gold",
       "ipa": "ɡoʊld",
-      "phonemes": [
-        "ɡ",
-        "oʊ",
-        "l",
-        "d"
-      ],
       "meaning": "金子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "vowel-goat",
+        "consonant-l",
+        "consonant-d"
+      ]
     },
     "curl": {
       "id": "curl",
       "text": "curl",
       "ipa": "kɝl",
-      "phonemes": [
-        "k",
-        "ɝ",
-        "l"
-      ],
       "meaning": "卷曲",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-nurse",
+        "consonant-l"
+      ]
     },
     "girl": {
       "id": "girl",
       "text": "girl",
       "ipa": "ɡɝl",
-      "phonemes": [
-        "ɡ",
-        "ɝ",
-        "l"
-      ],
       "meaning": "女孩",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "vowel-nurse",
+        "consonant-l"
+      ]
     },
     "class": {
       "id": "class",
       "text": "class",
       "ipa": "klæs",
-      "phonemes": [
-        "k",
-        "l",
-        "æ",
-        "s"
-      ],
       "meaning": "班级",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "consonant-l",
+        "vowel-trap",
+        "consonant-s"
+      ]
     },
     "glass": {
       "id": "glass",
       "text": "glass",
       "ipa": "ɡlæs",
-      "phonemes": [
-        "ɡ",
-        "l",
-        "æ",
-        "s"
-      ],
       "meaning": "玻璃",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "consonant-l",
+        "vowel-trap",
+        "consonant-s"
+      ]
     },
     "bag": {
       "id": "bag",
       "text": "bag",
       "ipa": "bæɡ",
-      "phonemes": [
-        "b",
-        "æ",
-        "ɡ"
-      ],
       "meaning": "袋子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-trap",
+        "consonant-g"
+      ]
     },
     "dock": {
       "id": "dock",
       "text": "dock",
       "ipa": "dɑk",
-      "phonemes": [
-        "d",
-        "ɑ",
-        "k"
-      ],
       "meaning": "码头",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "dog": {
       "id": "dog",
       "text": "dog",
       "ipa": "dɑɡ",
-      "phonemes": [
-        "d",
-        "ɑ",
-        "ɡ"
-      ],
       "meaning": "狗",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-lot",
+        "consonant-g"
+      ]
     },
     "lock": {
       "id": "lock",
       "text": "lock",
       "ipa": "lɑk",
-      "phonemes": [
-        "l",
-        "ɑ",
-        "k"
-      ],
       "meaning": "锁",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "log": {
       "id": "log",
       "text": "log",
       "ipa": "lɑɡ",
-      "phonemes": [
-        "l",
-        "ɑ",
-        "ɡ"
-      ],
       "meaning": "木头",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-lot",
+        "consonant-g"
+      ]
     },
     "cane": {
       "id": "cane",
       "text": "cane",
       "ipa": "keɪn",
-      "phonemes": [
-        "k",
-        "eɪ",
-        "n"
-      ],
       "meaning": "甘蔗",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "gain": {
       "id": "gain",
       "text": "gain",
       "ipa": "ɡeɪn",
-      "phonemes": [
-        "ɡ",
-        "eɪ",
-        "n"
-      ],
       "meaning": "获得",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "clue": {
       "id": "clue",
       "text": "clue",
       "ipa": "klu",
-      "phonemes": [
-        "k",
-        "l",
-        "u"
-      ],
       "meaning": "线索",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "consonant-l",
+        "vowel-goose"
+      ]
     },
     "glue": {
       "id": "glue",
       "text": "glue",
       "ipa": "ɡlu",
-      "phonemes": [
-        "ɡ",
-        "l",
-        "u"
-      ],
       "meaning": "胶水",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "consonant-l",
+        "vowel-goose"
+      ]
     },
     "league": {
       "id": "league",
       "text": "league",
       "ipa": "liɡ",
-      "phonemes": [
-        "l",
-        "i",
-        "ɡ"
-      ],
       "meaning": "联盟",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-fleece",
+        "consonant-g"
+      ]
     },
     "rag": {
       "id": "rag",
       "text": "rag",
       "ipa": "ɹæɡ",
-      "phonemes": [
-        "ɹ",
-        "æ",
-        "ɡ"
-      ],
       "meaning": "抹布",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-trap",
+        "consonant-g"
+      ]
     },
     "lag": {
       "id": "lag",
       "text": "lag",
       "ipa": "læɡ",
-      "phonemes": [
-        "l",
-        "æ",
-        "ɡ"
-      ],
       "meaning": "落后",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-trap",
+        "consonant-g"
+      ]
     },
     "sag": {
       "id": "sag",
       "text": "sag",
       "ipa": "sæɡ",
-      "phonemes": [
-        "s",
-        "æ",
-        "ɡ"
-      ],
       "meaning": "下垂",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-trap",
+        "consonant-g"
+      ]
     },
     "fan": {
       "id": "fan",
       "text": "fan",
       "ipa": "fæn",
-      "phonemes": [
-        "f",
-        "æ",
-        "n"
-      ],
       "meaning": "风扇",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-trap",
+        "consonant-n"
+      ]
     },
     "van": {
       "id": "van",
       "text": "van",
       "ipa": "væn",
-      "phonemes": [
-        "v",
-        "æ",
-        "n"
-      ],
       "meaning": "厢式车",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-trap",
+        "consonant-n"
+      ]
     },
     "fine": {
       "id": "fine",
       "text": "fine",
       "ipa": "faɪn",
-      "phonemes": [
-        "f",
-        "aɪ",
-        "n"
-      ],
       "meaning": "好的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-price",
+        "consonant-n"
+      ]
     },
     "vine": {
       "id": "vine",
       "text": "vine",
       "ipa": "vaɪn",
-      "phonemes": [
-        "v",
-        "aɪ",
-        "n"
-      ],
       "meaning": "藤",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-price",
+        "consonant-n"
+      ]
     },
     "safe": {
       "id": "safe",
       "text": "safe",
       "ipa": "seɪf",
-      "phonemes": [
-        "s",
-        "eɪ",
-        "f"
-      ],
       "meaning": "安全的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-face",
+        "consonant-f"
+      ]
     },
     "save": {
       "id": "save",
       "text": "save",
       "ipa": "seɪv",
-      "phonemes": [
-        "s",
-        "eɪ",
-        "v"
-      ],
       "meaning": "保存",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-face",
+        "consonant-v"
+      ]
     },
     "leaf": {
       "id": "leaf",
       "text": "leaf",
       "ipa": "lif",
-      "phonemes": [
-        "l",
-        "i",
-        "f"
-      ],
       "meaning": "叶子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-fleece",
+        "consonant-f"
+      ]
     },
     "few": {
       "id": "few",
       "text": "few",
       "ipa": "fju",
-      "phonemes": [
-        "f",
-        "j",
-        "u"
-      ],
       "meaning": "少数",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "consonant-y",
+        "vowel-goose"
+      ]
     },
     "view": {
       "id": "view",
       "text": "view",
       "ipa": "vju",
-      "phonemes": [
-        "v",
-        "j",
-        "u"
-      ],
       "meaning": "观点",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "consonant-y",
+        "vowel-goose"
+      ]
     },
     "fast": {
       "id": "fast",
       "text": "fast",
       "ipa": "fæst",
-      "phonemes": [
-        "f",
-        "æ",
-        "s",
-        "t"
-      ],
       "meaning": "快的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-trap",
+        "consonant-s",
+        "consonant-t"
+      ]
     },
     "vast": {
       "id": "vast",
       "text": "vast",
       "ipa": "væst",
-      "phonemes": [
-        "v",
-        "æ",
-        "s",
-        "t"
-      ],
       "meaning": "广阔的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-trap",
+        "consonant-s",
+        "consonant-t"
+      ]
     },
     "ferry": {
       "id": "ferry",
       "text": "ferry",
       "ipa": "fɛɹi",
-      "phonemes": [
-        "f",
-        "ɛ",
-        "ɹ",
-        "i"
-      ],
       "meaning": "渡船",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-dress",
+        "consonant-r",
+        "vowel-fleece"
+      ]
     },
     "very": {
       "id": "very",
       "text": "very",
       "ipa": "vɛɹi",
-      "phonemes": [
-        "v",
-        "ɛ",
-        "ɹ",
-        "i"
-      ],
       "meaning": "非常",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-dress",
+        "consonant-r",
+        "vowel-fleece"
+      ]
     },
     "belief": {
       "id": "belief",
       "text": "belief",
       "ipa": "bəlif",
-      "phonemes": [
-        "b",
-        "ə",
-        "l",
-        "i",
-        "f"
-      ],
       "meaning": "信念",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-schwa",
+        "consonant-l",
+        "vowel-fleece",
+        "consonant-f"
+      ]
     },
     "believe": {
       "id": "believe",
       "text": "believe",
       "ipa": "bəliv",
-      "phonemes": [
-        "b",
-        "ə",
-        "l",
-        "i",
-        "v"
-      ],
       "meaning": "相信",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-schwa",
+        "consonant-l",
+        "vowel-fleece",
+        "consonant-v"
+      ]
     },
     "half": {
       "id": "half",
       "text": "half",
       "ipa": "hæf",
-      "phonemes": [
-        "h",
-        "æ",
-        "f"
-      ],
       "meaning": "一半",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-trap",
+        "consonant-f"
+      ]
     },
     "halve": {
       "id": "halve",
       "text": "halve",
       "ipa": "hæv",
-      "phonemes": [
-        "h",
-        "æ",
-        "v"
-      ],
       "meaning": "减半",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-trap",
+        "consonant-v"
+      ]
     },
     "proof": {
       "id": "proof",
       "text": "proof",
       "ipa": "pɹuf",
-      "phonemes": [
-        "p",
-        "ɹ",
-        "u",
-        "f"
-      ],
       "meaning": "证明",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "consonant-r",
+        "vowel-goose",
+        "consonant-f"
+      ]
     },
     "prove": {
       "id": "prove",
       "text": "prove",
       "ipa": "pɹuv",
-      "phonemes": [
-        "p",
-        "ɹ",
-        "u",
-        "v"
-      ],
       "meaning": "证明",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "consonant-r",
+        "vowel-goose",
+        "consonant-v"
+      ]
     },
     "surf": {
       "id": "surf",
       "text": "surf",
       "ipa": "sɝf",
-      "phonemes": [
-        "s",
-        "ɝ",
-        "f"
-      ],
       "meaning": "冲浪",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-nurse",
+        "consonant-f"
+      ]
     },
     "serve": {
       "id": "serve",
       "text": "serve",
       "ipa": "sɝv",
-      "phonemes": [
-        "s",
-        "ɝ",
-        "v"
-      ],
       "meaning": "服务",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-nurse",
+        "consonant-v"
+      ]
     },
     "sip": {
       "id": "sip",
       "text": "sip",
       "ipa": "sɪp",
-      "phonemes": [
-        "s",
-        "ɪ",
-        "p"
-      ],
       "meaning": "小口喝",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-kit",
+        "consonant-p"
+      ]
     },
     "zip": {
       "id": "zip",
       "text": "zip",
       "ipa": "zɪp",
-      "phonemes": [
-        "z",
-        "ɪ",
-        "p"
-      ],
       "meaning": "拉链",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-z",
+        "vowel-kit",
+        "consonant-p"
+      ]
     },
     "seal": {
       "id": "seal",
       "text": "seal",
       "ipa": "sil",
-      "phonemes": [
-        "s",
-        "i",
-        "l"
-      ],
       "meaning": "海豹",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "zeal": {
       "id": "zeal",
       "text": "zeal",
       "ipa": "zil",
-      "phonemes": [
-        "z",
-        "i",
-        "l"
-      ],
       "meaning": "热情",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-z",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "sue": {
       "id": "sue",
       "text": "sue",
       "ipa": "su",
-      "phonemes": [
-        "s",
-        "u"
-      ],
       "meaning": "起诉",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-goose"
+      ]
     },
     "zoo": {
       "id": "zoo",
       "text": "zoo",
       "ipa": "zu",
-      "phonemes": [
-        "z",
-        "u"
-      ],
       "meaning": "动物园",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-z",
+        "vowel-goose"
+      ]
     },
     "sink": {
       "id": "sink",
       "text": "sink",
       "ipa": "sɪŋk",
-      "phonemes": [
-        "s",
-        "ɪ",
-        "ŋ",
-        "k"
-      ],
       "meaning": "水槽",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-kit",
+        "consonant-ng",
+        "consonant-k"
+      ]
     },
     "zinc": {
       "id": "zinc",
       "text": "zinc",
       "ipa": "zɪŋk",
-      "phonemes": [
-        "z",
-        "ɪ",
-        "ŋ",
-        "k"
-      ],
       "meaning": "锌",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-z",
+        "vowel-kit",
+        "consonant-ng",
+        "consonant-k"
+      ]
     },
     "price": {
       "id": "price",
       "text": "price",
       "ipa": "pɹaɪs",
-      "phonemes": [
-        "p",
-        "ɹ",
-        "aɪ",
-        "s"
-      ],
       "meaning": "价格",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "consonant-r",
+        "vowel-price",
+        "consonant-s"
+      ]
     },
     "prize": {
       "id": "prize",
       "text": "prize",
       "ipa": "pɹaɪz",
-      "phonemes": [
-        "p",
-        "ɹ",
-        "aɪ",
-        "z"
-      ],
       "meaning": "奖品",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "consonant-r",
+        "vowel-price",
+        "consonant-z"
+      ]
     },
     "ice": {
       "id": "ice",
       "text": "ice",
       "ipa": "aɪs",
-      "phonemes": [
-        "aɪ",
-        "s"
-      ],
       "meaning": "冰",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-price",
+        "consonant-s"
+      ]
     },
     "eyes": {
       "id": "eyes",
       "text": "eyes",
       "ipa": "aɪz",
-      "phonemes": [
-        "aɪ",
-        "z"
-      ],
       "meaning": "眼睛",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-price",
+        "consonant-z"
+      ]
     },
     "rice": {
       "id": "rice",
       "text": "rice",
       "ipa": "ɹaɪs",
-      "phonemes": [
-        "ɹ",
-        "aɪ",
-        "s"
-      ],
       "meaning": "米饭",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-price",
+        "consonant-s"
+      ]
     },
     "rise": {
       "id": "rise",
       "text": "rise",
       "ipa": "ɹaɪz",
-      "phonemes": [
-        "ɹ",
-        "aɪ",
-        "z"
-      ],
       "meaning": "上升",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-price",
+        "consonant-z"
+      ]
     },
     "bus": {
       "id": "bus",
       "text": "bus",
       "ipa": "bʌs",
-      "phonemes": [
-        "b",
-        "ʌ",
-        "s"
-      ],
       "meaning": "公交车",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-strut",
+        "consonant-s"
+      ]
     },
     "buzz": {
       "id": "buzz",
       "text": "buzz",
       "ipa": "bʌz",
-      "phonemes": [
-        "b",
-        "ʌ",
-        "z"
-      ],
       "meaning": "嗡嗡声",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-strut",
+        "consonant-z"
+      ]
     },
     "peace": {
       "id": "peace",
       "text": "peace",
       "ipa": "pis",
-      "phonemes": [
-        "p",
-        "i",
-        "s"
-      ],
       "meaning": "和平",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-fleece",
+        "consonant-s"
+      ]
     },
     "peas": {
       "id": "peas",
       "text": "peas",
       "ipa": "piz",
-      "phonemes": [
-        "p",
-        "i",
-        "z"
-      ],
       "meaning": "豌豆",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-fleece",
+        "consonant-z"
+      ]
     },
     "face": {
       "id": "face",
       "text": "face",
       "ipa": "feɪs",
-      "phonemes": [
-        "f",
-        "eɪ",
-        "s"
-      ],
       "meaning": "脸",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-face",
+        "consonant-s"
+      ]
     },
     "phase": {
       "id": "phase",
       "text": "phase",
       "ipa": "feɪz",
-      "phonemes": [
-        "f",
-        "eɪ",
-        "z"
-      ],
       "meaning": "阶段",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-face",
+        "consonant-z"
+      ]
     },
     "race": {
       "id": "race",
       "text": "race",
       "ipa": "ɹeɪs",
-      "phonemes": [
-        "ɹ",
-        "eɪ",
-        "s"
-      ],
       "meaning": "比赛",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-face",
+        "consonant-s"
+      ]
     },
     "raise": {
       "id": "raise",
       "text": "raise",
       "ipa": "ɹeɪz",
-      "phonemes": [
-        "ɹ",
-        "eɪ",
-        "z"
-      ],
       "meaning": "提高",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-face",
+        "consonant-z"
+      ]
     },
     "advice": {
       "id": "advice",
       "text": "advice",
       "ipa": "ædvaɪs",
-      "phonemes": [
-        "æ",
-        "d",
-        "v",
-        "aɪ",
-        "s"
-      ],
       "meaning": "建议",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-trap",
+        "consonant-d",
+        "consonant-v",
+        "vowel-price",
+        "consonant-s"
+      ]
     },
     "advise": {
       "id": "advise",
       "text": "advise",
       "ipa": "ædvaɪz",
-      "phonemes": [
-        "æ",
-        "d",
-        "v",
-        "aɪ",
-        "z"
-      ],
       "meaning": "建议；劝告",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-trap",
+        "consonant-d",
+        "consonant-v",
+        "vowel-price",
+        "consonant-z"
+      ]
     },
     "think": {
       "id": "think",
       "text": "think",
       "ipa": "θɪŋk",
-      "phonemes": [
-        "θ",
-        "ɪ",
-        "ŋ",
-        "k"
-      ],
       "meaning": "思考",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-th",
+        "vowel-kit",
+        "consonant-ng",
+        "consonant-k"
+      ]
     },
     "thick": {
       "id": "thick",
       "text": "thick",
       "ipa": "θɪk",
-      "phonemes": [
-        "θ",
-        "ɪ",
-        "k"
-      ],
       "meaning": "厚的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-th",
+        "vowel-kit",
+        "consonant-k"
+      ]
     },
     "mouse": {
       "id": "mouse",
       "text": "mouse",
       "ipa": "maʊs",
-      "phonemes": [
-        "m",
-        "aʊ",
-        "s"
-      ],
       "meaning": "老鼠",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-mouth",
+        "consonant-s"
+      ]
     },
     "mouth": {
       "id": "mouth",
       "text": "mouth",
       "ipa": "maʊθ",
-      "phonemes": [
-        "m",
-        "aʊ",
-        "θ"
-      ],
       "meaning": "嘴",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-mouth",
+        "consonant-th"
+      ]
     },
     "sigh": {
       "id": "sigh",
       "text": "sigh",
       "ipa": "saɪ",
-      "phonemes": [
-        "s",
-        "aɪ"
-      ],
       "meaning": "叹气",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-price"
+      ]
     },
     "thigh": {
       "id": "thigh",
       "text": "thigh",
       "ipa": "θaɪ",
-      "phonemes": [
-        "θ",
-        "aɪ"
-      ],
       "meaning": "大腿",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-th",
+        "vowel-price"
+      ]
     },
     "sank": {
       "id": "sank",
       "text": "sank",
       "ipa": "sæŋk",
-      "phonemes": [
-        "s",
-        "æ",
-        "ŋ",
-        "k"
-      ],
       "meaning": "下沉了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-trap",
+        "consonant-ng",
+        "consonant-k"
+      ]
     },
     "thank": {
       "id": "thank",
       "text": "thank",
       "ipa": "θæŋk",
-      "phonemes": [
-        "θ",
-        "æ",
-        "ŋ",
-        "k"
-      ],
       "meaning": "感谢",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-th",
+        "vowel-trap",
+        "consonant-ng",
+        "consonant-k"
+      ]
     },
     "sum": {
       "id": "sum",
       "text": "sum",
       "ipa": "sʌm",
-      "phonemes": [
-        "s",
-        "ʌ",
-        "m"
-      ],
       "meaning": "总和",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-strut",
+        "consonant-m"
+      ]
     },
     "thumb": {
       "id": "thumb",
       "text": "thumb",
       "ipa": "θʌm",
-      "phonemes": [
-        "θ",
-        "ʌ",
-        "m"
-      ],
       "meaning": "拇指",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-th",
+        "vowel-strut",
+        "consonant-m"
+      ]
     },
     "thy": {
       "id": "thy",
       "text": "thy",
       "ipa": "ðaɪ",
-      "phonemes": [
-        "ð",
-        "aɪ"
-      ],
       "meaning": "你的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-dh",
+        "vowel-price"
+      ]
     },
     "teeth": {
       "id": "teeth",
       "text": "teeth",
       "ipa": "tiθ",
-      "phonemes": [
-        "t",
-        "i",
-        "θ"
-      ],
       "meaning": "牙齿",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-fleece",
+        "consonant-th"
+      ]
     },
     "teethe": {
       "id": "teethe",
       "text": "teethe",
       "ipa": "tið",
-      "phonemes": [
-        "t",
-        "i",
-        "ð"
-      ],
       "meaning": "出牙",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-fleece",
+        "consonant-dh"
+      ]
     },
     "wreath": {
       "id": "wreath",
       "text": "wreath",
       "ipa": "ɹiθ",
-      "phonemes": [
-        "ɹ",
-        "i",
-        "θ"
-      ],
       "meaning": "花环",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-fleece",
+        "consonant-th"
+      ]
     },
     "wreathe": {
       "id": "wreathe",
       "text": "wreathe",
       "ipa": "ɹið",
-      "phonemes": [
-        "ɹ",
-        "i",
-        "ð"
-      ],
       "meaning": "环绕",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-fleece",
+        "consonant-dh"
+      ]
     },
     "see": {
       "id": "see",
       "text": "see",
       "ipa": "si",
-      "phonemes": [
-        "s",
-        "i"
-      ],
       "meaning": "看见",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-fleece"
+      ]
     },
     "she": {
       "id": "she",
       "text": "she",
       "ipa": "ʃi",
-      "phonemes": [
-        "ʃ",
-        "i"
-      ],
       "meaning": "她",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-fleece"
+      ]
     },
     "sell": {
       "id": "sell",
       "text": "sell",
       "ipa": "sɛl",
-      "phonemes": [
-        "s",
-        "ɛ",
-        "l"
-      ],
       "meaning": "卖",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-dress",
+        "consonant-l"
+      ]
     },
     "shell": {
       "id": "shell",
       "text": "shell",
       "ipa": "ʃɛl",
-      "phonemes": [
-        "ʃ",
-        "ɛ",
-        "l"
-      ],
       "meaning": "贝壳",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-dress",
+        "consonant-l"
+      ]
     },
     "shoe": {
       "id": "shoe",
       "text": "shoe",
       "ipa": "ʃu",
-      "phonemes": [
-        "ʃ",
-        "u"
-      ],
       "meaning": "鞋",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-goose"
+      ]
     },
     "sop": {
       "id": "sop",
       "text": "sop",
       "ipa": "sɑp",
-      "phonemes": [
-        "s",
-        "ɑ",
-        "p"
-      ],
       "meaning": "浸湿",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-lot",
+        "consonant-p"
+      ]
     },
     "shop": {
       "id": "shop",
       "text": "shop",
       "ipa": "ʃɑp",
-      "phonemes": [
-        "ʃ",
-        "ɑ",
-        "p"
-      ],
       "meaning": "商店",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-lot",
+        "consonant-p"
+      ]
     },
     "sore": {
       "id": "sore",
       "text": "sore",
       "ipa": "sɔɹ",
-      "phonemes": [
-        "s",
-        "ɔ",
-        "ɹ"
-      ],
       "meaning": "疼的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-thought",
+        "consonant-r"
+      ]
     },
     "shore": {
       "id": "shore",
       "text": "shore",
       "ipa": "ʃɔɹ",
-      "phonemes": [
-        "ʃ",
-        "ɔ",
-        "ɹ"
-      ],
       "meaning": "岸边",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-thought",
+        "consonant-r"
+      ]
     },
     "so": {
       "id": "so",
       "text": "so",
       "ipa": "soʊ",
-      "phonemes": [
-        "s",
-        "oʊ"
-      ],
       "meaning": "所以",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-goat"
+      ]
     },
     "show": {
       "id": "show",
       "text": "show",
       "ipa": "ʃoʊ",
-      "phonemes": [
-        "ʃ",
-        "oʊ"
-      ],
       "meaning": "展示",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-goat"
+      ]
     },
     "mass": {
       "id": "mass",
       "text": "mass",
       "ipa": "mæs",
-      "phonemes": [
-        "m",
-        "æ",
-        "s"
-      ],
       "meaning": "大量",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-trap",
+        "consonant-s"
+      ]
     },
     "mash": {
       "id": "mash",
       "text": "mash",
       "ipa": "mæʃ",
-      "phonemes": [
-        "m",
-        "æ",
-        "ʃ"
-      ],
       "meaning": "捣碎",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-trap",
+        "consonant-sh"
+      ]
     },
     "sock": {
       "id": "sock",
       "text": "sock",
       "ipa": "sɑk",
-      "phonemes": [
-        "s",
-        "ɑ",
-        "k"
-      ],
       "meaning": "袜子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "shock": {
       "id": "shock",
       "text": "shock",
       "ipa": "ʃɑk",
-      "phonemes": [
-        "ʃ",
-        "ɑ",
-        "k"
-      ],
       "meaning": "震惊",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "shack": {
       "id": "shack",
       "text": "shack",
       "ipa": "ʃæk",
-      "phonemes": [
-        "ʃ",
-        "æ",
-        "k"
-      ],
       "meaning": "小屋",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-trap",
+        "consonant-k"
+      ]
     },
     "sort": {
       "id": "sort",
       "text": "sort",
       "ipa": "sɔɹt",
-      "phonemes": [
-        "s",
-        "ɔ",
-        "ɹ",
-        "t"
-      ],
       "meaning": "分类",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-thought",
+        "consonant-r",
+        "consonant-t"
+      ]
     },
     "short": {
       "id": "short",
       "text": "short",
       "ipa": "ʃɔɹt",
-      "phonemes": [
-        "ʃ",
-        "ɔ",
-        "ɹ",
-        "t"
-      ],
       "meaning": "短的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-thought",
+        "consonant-r",
+        "consonant-t"
+      ]
     },
     "shin": {
       "id": "shin",
       "text": "shin",
       "ipa": "ʃɪn",
-      "phonemes": [
-        "ʃ",
-        "ɪ",
-        "n"
-      ],
       "meaning": "胫部",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "chin": {
       "id": "chin",
       "text": "chin",
       "ipa": "tʃɪn",
-      "phonemes": [
-        "tʃ",
-        "ɪ",
-        "n"
-      ],
       "meaning": "下巴",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "chop": {
       "id": "chop",
       "text": "chop",
       "ipa": "tʃɑp",
-      "phonemes": [
-        "tʃ",
-        "ɑ",
-        "p"
-      ],
       "meaning": "砍",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-lot",
+        "consonant-p"
+      ]
     },
     "share": {
       "id": "share",
       "text": "share",
       "ipa": "ʃɛɹ",
-      "phonemes": [
-        "ʃ",
-        "ɛ",
-        "ɹ"
-      ],
       "meaning": "分享",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-dress",
+        "consonant-r"
+      ]
     },
     "chair": {
       "id": "chair",
       "text": "chair",
       "ipa": "tʃɛɹ",
-      "phonemes": [
-        "tʃ",
-        "ɛ",
-        "ɹ"
-      ],
       "meaning": "椅子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-dress",
+        "consonant-r"
+      ]
     },
     "chew": {
       "id": "chew",
       "text": "chew",
       "ipa": "tʃu",
-      "phonemes": [
-        "tʃ",
-        "u"
-      ],
       "meaning": "咀嚼",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-goose"
+      ]
     },
     "cash": {
       "id": "cash",
       "text": "cash",
       "ipa": "kæʃ",
-      "phonemes": [
-        "k",
-        "æ",
-        "ʃ"
-      ],
       "meaning": "现金",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-trap",
+        "consonant-sh"
+      ]
     },
     "catch": {
       "id": "catch",
       "text": "catch",
       "ipa": "kætʃ",
-      "phonemes": [
-        "k",
-        "æ",
-        "tʃ"
-      ],
       "meaning": "接住",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-trap",
+        "consonant-ch"
+      ]
     },
     "wash": {
       "id": "wash",
       "text": "wash",
       "ipa": "wɑʃ",
-      "phonemes": [
-        "w",
-        "ɑ",
-        "ʃ"
-      ],
       "meaning": "洗",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-lot",
+        "consonant-sh"
+      ]
     },
     "watch": {
       "id": "watch",
       "text": "watch",
       "ipa": "wɑtʃ",
-      "phonemes": [
-        "w",
-        "ɑ",
-        "tʃ"
-      ],
       "meaning": "手表",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-lot",
+        "consonant-ch"
+      ]
     },
     "chore": {
       "id": "chore",
       "text": "chore",
       "ipa": "tʃɔɹ",
-      "phonemes": [
-        "tʃ",
-        "ɔ",
-        "ɹ"
-      ],
       "meaning": "家务",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-thought",
+        "consonant-r"
+      ]
     },
     "lash": {
       "id": "lash",
       "text": "lash",
       "ipa": "læʃ",
-      "phonemes": [
-        "l",
-        "æ",
-        "ʃ"
-      ],
       "meaning": "鞭打",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-trap",
+        "consonant-sh"
+      ]
     },
     "latch": {
       "id": "latch",
       "text": "latch",
       "ipa": "lætʃ",
-      "phonemes": [
-        "l",
-        "æ",
-        "tʃ"
-      ],
       "meaning": "门闩",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-trap",
+        "consonant-ch"
+      ]
     },
     "match": {
       "id": "match",
       "text": "match",
       "ipa": "mætʃ",
-      "phonemes": [
-        "m",
-        "æ",
-        "tʃ"
-      ],
       "meaning": "比赛",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-trap",
+        "consonant-ch"
+      ]
     },
     "cheap": {
       "id": "cheap",
       "text": "cheap",
       "ipa": "tʃip",
-      "phonemes": [
-        "tʃ",
-        "i",
-        "p"
-      ],
       "meaning": "便宜的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-fleece",
+        "consonant-p"
+      ]
     },
     "jeep": {
       "id": "jeep",
       "text": "jeep",
       "ipa": "dʒip",
-      "phonemes": [
-        "dʒ",
-        "i",
-        "p"
-      ],
       "meaning": "吉普车",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-fleece",
+        "consonant-p"
+      ]
     },
     "cheer": {
       "id": "cheer",
       "text": "cheer",
       "ipa": "tʃɪɹ",
-      "phonemes": [
-        "tʃ",
-        "ɪ",
-        "ɹ"
-      ],
       "meaning": "欢呼",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-kit",
+        "consonant-r"
+      ]
     },
     "jeer": {
       "id": "jeer",
       "text": "jeer",
       "ipa": "dʒɪɹ",
-      "phonemes": [
-        "dʒ",
-        "ɪ",
-        "ɹ"
-      ],
       "meaning": "嘲笑",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-kit",
+        "consonant-r"
+      ]
     },
     "chunk": {
       "id": "chunk",
       "text": "chunk",
       "ipa": "tʃʌŋk",
-      "phonemes": [
-        "tʃ",
-        "ʌ",
-        "ŋ",
-        "k"
-      ],
       "meaning": "大块",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-strut",
+        "consonant-ng",
+        "consonant-k"
+      ]
     },
     "junk": {
       "id": "junk",
       "text": "junk",
       "ipa": "dʒʌŋk",
-      "phonemes": [
-        "dʒ",
-        "ʌ",
-        "ŋ",
-        "k"
-      ],
       "meaning": "垃圾",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-strut",
+        "consonant-ng",
+        "consonant-k"
+      ]
     },
     "choke": {
       "id": "choke",
       "text": "choke",
       "ipa": "tʃoʊk",
-      "phonemes": [
-        "tʃ",
-        "oʊ",
-        "k"
-      ],
       "meaning": "噎住",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-goat",
+        "consonant-k"
+      ]
     },
     "joke": {
       "id": "joke",
       "text": "joke",
       "ipa": "dʒoʊk",
-      "phonemes": [
-        "dʒ",
-        "oʊ",
-        "k"
-      ],
       "meaning": "笑话",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-goat",
+        "consonant-k"
+      ]
     },
     "chain": {
       "id": "chain",
       "text": "chain",
       "ipa": "tʃeɪn",
-      "phonemes": [
-        "tʃ",
-        "eɪ",
-        "n"
-      ],
       "meaning": "链条",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "Jane": {
       "id": "Jane",
       "text": "Jane",
       "ipa": "dʒeɪn",
-      "phonemes": [
-        "dʒ",
-        "eɪ",
-        "n"
-      ],
       "meaning": "简",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "rich": {
       "id": "rich",
       "text": "rich",
       "ipa": "ɹɪtʃ",
-      "phonemes": [
-        "ɹ",
-        "ɪ",
-        "tʃ"
-      ],
       "meaning": "富有的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-kit",
+        "consonant-ch"
+      ]
     },
     "ridge": {
       "id": "ridge",
       "text": "ridge",
       "ipa": "ɹɪdʒ",
-      "phonemes": [
-        "ɹ",
-        "ɪ",
-        "dʒ"
-      ],
       "meaning": "山脊",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-kit",
+        "consonant-j"
+      ]
     },
     "batch": {
       "id": "batch",
       "text": "batch",
       "ipa": "bætʃ",
-      "phonemes": [
-        "b",
-        "æ",
-        "tʃ"
-      ],
       "meaning": "一批",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-trap",
+        "consonant-ch"
+      ]
     },
     "badge": {
       "id": "badge",
       "text": "badge",
       "ipa": "bædʒ",
-      "phonemes": [
-        "b",
-        "æ",
-        "dʒ"
-      ],
       "meaning": "徽章",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-trap",
+        "consonant-j"
+      ]
     },
     "Jew": {
       "id": "Jew",
       "text": "Jew",
       "ipa": "dʒu",
-      "phonemes": [
-        "dʒ",
-        "u"
-      ],
       "meaning": "犹太人",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-goose"
+      ]
     },
     "chest": {
       "id": "chest",
       "text": "chest",
       "ipa": "tʃɛst",
-      "phonemes": [
-        "tʃ",
-        "ɛ",
-        "s",
-        "t"
-      ],
       "meaning": "胸部",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-dress",
+        "consonant-s",
+        "consonant-t"
+      ]
     },
     "jest": {
       "id": "jest",
       "text": "jest",
       "ipa": "dʒɛst",
-      "phonemes": [
-        "dʒ",
-        "ɛ",
-        "s",
-        "t"
-      ],
       "meaning": "笑话",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-dress",
+        "consonant-s",
+        "consonant-t"
+      ]
     },
     "chive": {
       "id": "chive",
       "text": "chive",
       "ipa": "tʃaɪv",
-      "phonemes": [
-        "tʃ",
-        "aɪ",
-        "v"
-      ],
       "meaning": "细香葱",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-price",
+        "consonant-v"
+      ]
     },
     "jive": {
       "id": "jive",
       "text": "jive",
       "ipa": "dʒaɪv",
-      "phonemes": [
-        "dʒ",
-        "aɪ",
-        "v"
-      ],
       "meaning": "摇摆舞",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-j",
+        "vowel-price",
+        "consonant-v"
+      ]
     },
     "etch": {
       "id": "etch",
       "text": "etch",
       "ipa": "ɛtʃ",
-      "phonemes": [
-        "ɛ",
-        "tʃ"
-      ],
       "meaning": "蚀刻",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-dress",
+        "consonant-ch"
+      ]
     },
     "edge": {
       "id": "edge",
       "text": "edge",
       "ipa": "ɛdʒ",
-      "phonemes": [
-        "ɛ",
-        "dʒ"
-      ],
       "meaning": "边缘",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-dress",
+        "consonant-j"
+      ]
     },
     "sin": {
       "id": "sin",
       "text": "sin",
       "ipa": "sɪn",
-      "phonemes": [
-        "s",
-        "ɪ",
-        "n"
-      ],
       "meaning": "罪",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "sing": {
       "id": "sing",
       "text": "sing",
       "ipa": "sɪŋ",
-      "phonemes": [
-        "s",
-        "ɪ",
-        "ŋ"
-      ],
       "meaning": "唱",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-kit",
+        "consonant-ng"
+      ]
     },
     "thin": {
       "id": "thin",
       "text": "thin",
       "ipa": "θɪn",
-      "phonemes": [
-        "θ",
-        "ɪ",
-        "n"
-      ],
       "meaning": "薄的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-th",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "thing": {
       "id": "thing",
       "text": "thing",
       "ipa": "θɪŋ",
-      "phonemes": [
-        "θ",
-        "ɪ",
-        "ŋ"
-      ],
       "meaning": "东西",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-th",
+        "vowel-kit",
+        "consonant-ng"
+      ]
     },
     "sun": {
       "id": "sun",
       "text": "sun",
       "ipa": "sʌn",
-      "phonemes": [
-        "s",
-        "ʌ",
-        "n"
-      ],
       "meaning": "太阳",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-strut",
+        "consonant-n"
+      ]
     },
     "sung": {
       "id": "sung",
       "text": "sung",
       "ipa": "sʌŋ",
-      "phonemes": [
-        "s",
-        "ʌ",
-        "ŋ"
-      ],
       "meaning": "唱过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-strut",
+        "consonant-ng"
+      ]
     },
     "king": {
       "id": "king",
       "text": "king",
       "ipa": "kɪŋ",
-      "phonemes": [
-        "k",
-        "ɪ",
-        "ŋ"
-      ],
       "meaning": "国王",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-kit",
+        "consonant-ng"
+      ]
     },
     "win": {
       "id": "win",
       "text": "win",
       "ipa": "wɪn",
-      "phonemes": [
-        "w",
-        "ɪ",
-        "n"
-      ],
       "meaning": "赢",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "wing": {
       "id": "wing",
       "text": "wing",
       "ipa": "wɪŋ",
-      "phonemes": [
-        "w",
-        "ɪ",
-        "ŋ"
-      ],
       "meaning": "翅膀",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-kit",
+        "consonant-ng"
+      ]
     },
     "ran": {
       "id": "ran",
       "text": "ran",
       "ipa": "ɹæn",
-      "phonemes": [
-        "ɹ",
-        "æ",
-        "n"
-      ],
       "meaning": "跑过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-trap",
+        "consonant-n"
+      ]
     },
     "rang": {
       "id": "rang",
       "text": "rang",
       "ipa": "ɹæŋ",
-      "phonemes": [
-        "ɹ",
-        "æ",
-        "ŋ"
-      ],
       "meaning": "响过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-trap",
+        "consonant-ng"
+      ]
     },
     "bang": {
       "id": "bang",
       "text": "bang",
       "ipa": "bæŋ",
-      "phonemes": [
-        "b",
-        "æ",
-        "ŋ"
-      ],
       "meaning": "巨响",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-trap",
+        "consonant-ng"
+      ]
     },
     "fang": {
       "id": "fang",
       "text": "fang",
       "ipa": "fæŋ",
-      "phonemes": [
-        "f",
-        "æ",
-        "ŋ"
-      ],
       "meaning": "尖牙",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-trap",
+        "consonant-ng"
+      ]
     },
     "din": {
       "id": "din",
       "text": "din",
       "ipa": "dɪn",
-      "phonemes": [
-        "d",
-        "ɪ",
-        "n"
-      ],
       "meaning": "喧闹",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "ding": {
       "id": "ding",
       "text": "ding",
       "ipa": "dɪŋ",
-      "phonemes": [
-        "d",
-        "ɪ",
-        "ŋ"
-      ],
       "meaning": "叮",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-kit",
+        "consonant-ng"
+      ]
     },
     "tin": {
       "id": "tin",
       "text": "tin",
       "ipa": "tɪn",
-      "phonemes": [
-        "t",
-        "ɪ",
-        "n"
-      ],
       "meaning": "锡；罐头",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-kit",
+        "consonant-n"
+      ]
     },
     "ting": {
       "id": "ting",
       "text": "ting",
       "ipa": "tɪŋ",
-      "phonemes": [
-        "t",
-        "ɪ",
-        "ŋ"
-      ],
       "meaning": "叮的一声",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-kit",
+        "consonant-ng"
+      ]
     },
     "ram": {
       "id": "ram",
       "text": "ram",
       "ipa": "ɹæm",
-      "phonemes": [
-        "ɹ",
-        "æ",
-        "m"
-      ],
       "meaning": "公羊",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-trap",
+        "consonant-m"
+      ]
     },
     "team": {
       "id": "team",
       "text": "team",
       "ipa": "tim",
-      "phonemes": [
-        "t",
-        "i",
-        "m"
-      ],
       "meaning": "队伍",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-fleece",
+        "consonant-m"
+      ]
     },
     "teen": {
       "id": "teen",
       "text": "teen",
       "ipa": "tin",
-      "phonemes": [
-        "t",
-        "i",
-        "n"
-      ],
       "meaning": "青少年",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-fleece",
+        "consonant-n"
+      ]
     },
     "seem": {
       "id": "seem",
       "text": "seem",
       "ipa": "sim",
-      "phonemes": [
-        "s",
-        "i",
-        "m"
-      ],
       "meaning": "似乎",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-fleece",
+        "consonant-m"
+      ]
     },
     "seen": {
       "id": "seen",
       "text": "seen",
       "ipa": "sin",
-      "phonemes": [
-        "s",
-        "i",
-        "n"
-      ],
       "meaning": "看见过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-fleece",
+        "consonant-n"
+      ]
     },
     "mail": {
       "id": "mail",
       "text": "mail",
       "ipa": "meɪl",
-      "phonemes": [
-        "m",
-        "eɪ",
-        "l"
-      ],
       "meaning": "邮件",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "nail": {
       "id": "nail",
       "text": "nail",
       "ipa": "neɪl",
-      "phonemes": [
-        "n",
-        "eɪ",
-        "l"
-      ],
       "meaning": "钉子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-n",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "meat": {
       "id": "meat",
       "text": "meat",
       "ipa": "mit",
-      "phonemes": [
-        "m",
-        "i",
-        "t"
-      ],
       "meaning": "肉",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-fleece",
+        "consonant-t"
+      ]
     },
     "neat": {
       "id": "neat",
       "text": "neat",
       "ipa": "nit",
-      "phonemes": [
-        "n",
-        "i",
-        "t"
-      ],
       "meaning": "整洁的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-n",
+        "vowel-fleece",
+        "consonant-t"
+      ]
     },
     "dine": {
       "id": "dine",
       "text": "dine",
       "ipa": "daɪn",
-      "phonemes": [
-        "d",
-        "aɪ",
-        "n"
-      ],
       "meaning": "吃饭",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-price",
+        "consonant-n"
+      ]
     },
     "seam": {
       "id": "seam",
       "text": "seam",
       "ipa": "sim",
-      "phonemes": [
-        "s",
-        "i",
-        "m"
-      ],
       "meaning": "接缝",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-fleece",
+        "consonant-m"
+      ]
     },
     "foam": {
       "id": "foam",
       "text": "foam",
       "ipa": "foʊm",
-      "phonemes": [
-        "f",
-        "oʊ",
-        "m"
-      ],
       "meaning": "泡沫",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-goat",
+        "consonant-m"
+      ]
     },
     "phone": {
       "id": "phone",
       "text": "phone",
       "ipa": "foʊn",
-      "phonemes": [
-        "f",
-        "oʊ",
-        "n"
-      ],
       "meaning": "电话",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-goat",
+        "consonant-n"
+      ]
     },
     "home": {
       "id": "home",
       "text": "home",
       "ipa": "hoʊm",
-      "phonemes": [
-        "h",
-        "oʊ",
-        "m"
-      ],
       "meaning": "家",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-goat",
+        "consonant-m"
+      ]
     },
     "hone": {
       "id": "hone",
       "text": "hone",
       "ipa": "hoʊn",
-      "phonemes": [
-        "h",
-        "oʊ",
-        "n"
-      ],
       "meaning": "磨刀",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-goat",
+        "consonant-n"
+      ]
     },
     "right": {
       "id": "right",
       "text": "right",
       "ipa": "ɹaɪt",
-      "phonemes": [
-        "ɹ",
-        "aɪ",
-        "t"
-      ],
       "meaning": "右边",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-price",
+        "consonant-t"
+      ]
     },
     "grass": {
       "id": "grass",
       "text": "grass",
       "ipa": "ɡɹæs",
-      "phonemes": [
-        "ɡ",
-        "ɹ",
-        "æ",
-        "s"
-      ],
       "meaning": "草",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "consonant-r",
+        "vowel-trap",
+        "consonant-s"
+      ]
     },
     "collect": {
       "id": "collect",
       "text": "collect",
       "ipa": "kəlɛkt",
-      "phonemes": [
-        "k",
-        "ə",
-        "l",
-        "ɛ",
-        "k",
-        "t"
-      ],
       "meaning": "收集",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-schwa",
+        "consonant-l",
+        "vowel-dress",
+        "consonant-k",
+        "consonant-t"
+      ]
     },
     "correct": {
       "id": "correct",
       "text": "correct",
       "ipa": "kəɹɛkt",
-      "phonemes": [
-        "k",
-        "ə",
-        "ɹ",
-        "ɛ",
-        "k",
-        "t"
-      ],
       "meaning": "正确的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-schwa",
+        "consonant-r",
+        "vowel-dress",
+        "consonant-k",
+        "consonant-t"
+      ]
     },
     "late": {
       "id": "late",
       "text": "late",
       "ipa": "leɪt",
-      "phonemes": [
-        "l",
-        "eɪ",
-        "t"
-      ],
       "meaning": "迟的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-face",
+        "consonant-t"
+      ]
     },
     "lake": {
       "id": "lake",
       "text": "lake",
       "ipa": "leɪk",
-      "phonemes": [
-        "l",
-        "eɪ",
-        "k"
-      ],
       "meaning": "湖",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-face",
+        "consonant-k"
+      ]
     },
     "rake": {
       "id": "rake",
       "text": "rake",
       "ipa": "ɹeɪk",
-      "phonemes": [
-        "ɹ",
-        "eɪ",
-        "k"
-      ],
       "meaning": "耙子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-face",
+        "consonant-k"
+      ]
     },
     "rock": {
       "id": "rock",
       "text": "rock",
       "ipa": "ɹɑk",
-      "phonemes": [
-        "ɹ",
-        "ɑ",
-        "k"
-      ],
       "meaning": "岩石",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "long": {
       "id": "long",
       "text": "long",
       "ipa": "lɔŋ",
-      "phonemes": [
-        "l",
-        "ɔ",
-        "ŋ"
-      ],
       "meaning": "长的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-thought",
+        "consonant-ng"
+      ]
     },
     "wrong": {
       "id": "wrong",
       "text": "wrong",
       "ipa": "ɹɔŋ",
-      "phonemes": [
-        "ɹ",
-        "ɔ",
-        "ŋ"
-      ],
       "meaning": "错误的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-thought",
+        "consonant-ng"
+      ]
     },
     "lip": {
       "id": "lip",
       "text": "lip",
       "ipa": "lɪp",
-      "phonemes": [
-        "l",
-        "ɪ",
-        "p"
-      ],
       "meaning": "嘴唇",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-kit",
+        "consonant-p"
+      ]
     },
     "play": {
       "id": "play",
       "text": "play",
       "ipa": "pleɪ",
-      "phonemes": [
-        "p",
-        "l",
-        "eɪ"
-      ],
       "meaning": "玩",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "consonant-l",
+        "vowel-face"
+      ]
     },
     "pray": {
       "id": "pray",
       "text": "pray",
       "ipa": "pɹeɪ",
-      "phonemes": [
-        "p",
-        "ɹ",
-        "eɪ"
-      ],
       "meaning": "祈祷",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "consonant-r",
+        "vowel-face"
+      ]
     },
     "flee": {
       "id": "flee",
       "text": "flee",
       "ipa": "fli",
-      "phonemes": [
-        "f",
-        "l",
-        "i"
-      ],
       "meaning": "逃离",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "consonant-l",
+        "vowel-fleece"
+      ]
     },
     "free": {
       "id": "free",
       "text": "free",
       "ipa": "fɹi",
-      "phonemes": [
-        "f",
-        "ɹ",
-        "i"
-      ],
       "meaning": "自由",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "consonant-r",
+        "vowel-fleece"
+      ]
     },
     "blew": {
       "id": "blew",
       "text": "blew",
       "ipa": "blu",
-      "phonemes": [
-        "b",
-        "l",
-        "u"
-      ],
       "meaning": "吹过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "consonant-l",
+        "vowel-goose"
+      ]
     },
     "brew": {
       "id": "brew",
       "text": "brew",
       "ipa": "bɹu",
-      "phonemes": [
-        "b",
-        "ɹ",
-        "u"
-      ],
       "meaning": "酿造",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "consonant-r",
+        "vowel-goose"
+      ]
     },
     "clown": {
       "id": "clown",
       "text": "clown",
       "ipa": "klaʊn",
-      "phonemes": [
-        "k",
-        "l",
-        "aʊ",
-        "n"
-      ],
       "meaning": "小丑",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "consonant-l",
+        "vowel-mouth",
+        "consonant-n"
+      ]
     },
     "crown": {
       "id": "crown",
       "text": "crown",
       "ipa": "kɹaʊn",
-      "phonemes": [
-        "k",
-        "ɹ",
-        "aʊ",
-        "n"
-      ],
       "meaning": "王冠",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "consonant-r",
+        "vowel-mouth",
+        "consonant-n"
+      ]
     },
     "flock": {
       "id": "flock",
       "text": "flock",
       "ipa": "flɑk",
-      "phonemes": [
-        "f",
-        "l",
-        "ɑ",
-        "k"
-      ],
       "meaning": "群",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "consonant-l",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "frock": {
       "id": "frock",
       "text": "frock",
       "ipa": "fɹɑk",
-      "phonemes": [
-        "f",
-        "ɹ",
-        "ɑ",
-        "k"
-      ],
       "meaning": "女装",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "consonant-r",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "vest": {
       "id": "vest",
       "text": "vest",
       "ipa": "vɛst",
-      "phonemes": [
-        "v",
-        "ɛ",
-        "s",
-        "t"
-      ],
       "meaning": "背心",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-dress",
+        "consonant-s",
+        "consonant-t"
+      ]
     },
     "west": {
       "id": "west",
       "text": "west",
       "ipa": "wɛst",
-      "phonemes": [
-        "w",
-        "ɛ",
-        "s",
-        "t"
-      ],
       "meaning": "西边",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-dress",
+        "consonant-s",
+        "consonant-t"
+      ]
     },
     "wine": {
       "id": "wine",
       "text": "wine",
       "ipa": "waɪn",
-      "phonemes": [
-        "w",
-        "aɪ",
-        "n"
-      ],
       "meaning": "葡萄酒",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-price",
+        "consonant-n"
+      ]
     },
     "veal": {
       "id": "veal",
       "text": "veal",
       "ipa": "vil",
-      "phonemes": [
-        "v",
-        "i",
-        "l"
-      ],
       "meaning": "小牛肉",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "wheel": {
       "id": "wheel",
       "text": "wheel",
       "ipa": "wil",
-      "phonemes": [
-        "w",
-        "i",
-        "l"
-      ],
       "meaning": "轮子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "vile": {
       "id": "vile",
       "text": "vile",
       "ipa": "vaɪl",
-      "phonemes": [
-        "v",
-        "aɪ",
-        "l"
-      ],
       "meaning": "卑鄙的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-price",
+        "consonant-l"
+      ]
     },
     "while": {
       "id": "while",
       "text": "while",
       "ipa": "waɪl",
-      "phonemes": [
-        "w",
-        "aɪ",
-        "l"
-      ],
       "meaning": "当……时",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-price",
+        "consonant-l"
+      ]
     },
     "vet": {
       "id": "vet",
       "text": "vet",
       "ipa": "vɛt",
-      "phonemes": [
-        "v",
-        "ɛ",
-        "t"
-      ],
       "meaning": "兽医",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-dress",
+        "consonant-t"
+      ]
     },
     "wet": {
       "id": "wet",
       "text": "wet",
       "ipa": "wɛt",
-      "phonemes": [
-        "w",
-        "ɛ",
-        "t"
-      ],
       "meaning": "湿的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-dress",
+        "consonant-t"
+      ]
     },
     "veil": {
       "id": "veil",
       "text": "veil",
       "ipa": "veɪl",
-      "phonemes": [
-        "v",
-        "eɪ",
-        "l"
-      ],
       "meaning": "面纱",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "whale": {
       "id": "whale",
       "text": "whale",
       "ipa": "weɪl",
-      "phonemes": [
-        "w",
-        "eɪ",
-        "l"
-      ],
       "meaning": "鲸鱼",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "vane": {
       "id": "vane",
       "text": "vane",
       "ipa": "veɪn",
-      "phonemes": [
-        "v",
-        "eɪ",
-        "n"
-      ],
       "meaning": "叶片",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "wane": {
       "id": "wane",
       "text": "wane",
       "ipa": "weɪn",
-      "phonemes": [
-        "w",
-        "eɪ",
-        "n"
-      ],
       "meaning": "衰退",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "vow": {
       "id": "vow",
       "text": "vow",
       "ipa": "vaʊ",
-      "phonemes": [
-        "v",
-        "aʊ"
-      ],
       "meaning": "誓言",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-v",
+        "vowel-mouth"
+      ]
     },
     "wow": {
       "id": "wow",
       "text": "wow",
       "ipa": "waʊ",
-      "phonemes": [
-        "w",
-        "aʊ"
-      ],
       "meaning": "哇",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-mouth"
+      ]
     },
     "wait": {
       "id": "wait",
       "text": "wait",
       "ipa": "weɪt",
-      "phonemes": [
-        "w",
-        "eɪ",
-        "t"
-      ],
       "meaning": "等待",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-face",
+        "consonant-t"
+      ]
     },
     "bait": {
       "id": "bait",
       "text": "bait",
       "ipa": "beɪt",
-      "phonemes": [
-        "b",
-        "eɪ",
-        "t"
-      ],
       "meaning": "诱饵",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-face",
+        "consonant-t"
+      ]
     },
     "let": {
       "id": "let",
       "text": "let",
       "ipa": "lɛt",
-      "phonemes": [
-        "l",
-        "ɛ",
-        "t"
-      ],
       "meaning": "让",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-dress",
+        "consonant-t"
+      ]
     },
     "sale": {
       "id": "sale",
       "text": "sale",
       "ipa": "seɪl",
-      "phonemes": [
-        "s",
-        "eɪ",
-        "l"
-      ],
       "meaning": "销售",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "main": {
       "id": "main",
       "text": "main",
       "ipa": "meɪn",
-      "phonemes": [
-        "m",
-        "eɪ",
-        "n"
-      ],
       "meaning": "主要的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "pain": {
       "id": "pain",
       "text": "pain",
       "ipa": "peɪn",
-      "phonemes": [
-        "p",
-        "eɪ",
-        "n"
-      ],
       "meaning": "疼痛",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "sail": {
       "id": "sail",
       "text": "sail",
       "ipa": "seɪl",
-      "phonemes": [
-        "s",
-        "eɪ",
-        "l"
-      ],
       "meaning": "航行",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "fail": {
       "id": "fail",
       "text": "fail",
       "ipa": "feɪl",
-      "phonemes": [
-        "f",
-        "eɪ",
-        "l"
-      ],
       "meaning": "失败",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "fell": {
       "id": "fell",
       "text": "fell",
       "ipa": "fɛl",
-      "phonemes": [
-        "f",
-        "ɛ",
-        "l"
-      ],
       "meaning": "摔倒了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-dress",
+        "consonant-l"
+      ]
     },
     "file": {
       "id": "file",
       "text": "file",
       "ipa": "faɪl",
-      "phonemes": [
-        "f",
-        "aɪ",
-        "l"
-      ],
       "meaning": "文件",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-price",
+        "consonant-l"
+      ]
     },
     "pine": {
       "id": "pine",
       "text": "pine",
       "ipa": "paɪn",
-      "phonemes": [
-        "p",
-        "aɪ",
-        "n"
-      ],
       "meaning": "松树",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-price",
+        "consonant-n"
+      ]
     },
     "take": {
       "id": "take",
       "text": "take",
       "ipa": "teɪk",
-      "phonemes": [
-        "t",
-        "eɪ",
-        "k"
-      ],
       "meaning": "拿",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-face",
+        "consonant-k"
+      ]
     },
     "tyke": {
       "id": "tyke",
       "text": "tyke",
       "ipa": "taɪk",
-      "phonemes": [
-        "t",
-        "aɪ",
-        "k"
-      ],
       "meaning": "小孩",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-price",
+        "consonant-k"
+      ]
     },
     "bite": {
       "id": "bite",
       "text": "bite",
       "ipa": "baɪt",
-      "phonemes": [
-        "b",
-        "aɪ",
-        "t"
-      ],
       "meaning": "咬",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-price",
+        "consonant-t"
+      ]
     },
     "tail": {
       "id": "tail",
       "text": "tail",
       "ipa": "teɪl",
-      "phonemes": [
-        "t",
-        "eɪ",
-        "l"
-      ],
       "meaning": "尾巴",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "tile": {
       "id": "tile",
       "text": "tile",
       "ipa": "taɪl",
-      "phonemes": [
-        "t",
-        "aɪ",
-        "l"
-      ],
       "meaning": "瓦片",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-price",
+        "consonant-l"
+      ]
     },
     "mile": {
       "id": "mile",
       "text": "mile",
       "ipa": "maɪl",
-      "phonemes": [
-        "m",
-        "aɪ",
-        "l"
-      ],
       "meaning": "英里",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-price",
+        "consonant-l"
+      ]
     },
     "mine": {
       "id": "mine",
       "text": "mine",
       "ipa": "maɪn",
-      "phonemes": [
-        "m",
-        "aɪ",
-        "n"
-      ],
       "meaning": "我的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-price",
+        "consonant-n"
+      ]
     },
     "weigh": {
       "id": "weigh",
       "text": "weigh",
       "ipa": "weɪ",
-      "phonemes": [
-        "w",
-        "eɪ"
-      ],
       "meaning": "称重",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-face"
+      ]
     },
     "why": {
       "id": "why",
       "text": "why",
       "ipa": "waɪ",
-      "phonemes": [
-        "w",
-        "aɪ"
-      ],
       "meaning": "为什么",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-price"
+      ]
     },
     "leck": {
       "id": "leck",
       "text": "leck",
       "ipa": "lɛk",
-      "phonemes": [
-        "l",
-        "ɛ",
-        "k"
-      ],
       "meaning": "（少见词）",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-dress",
+        "consonant-k"
+      ]
     },
     "ken": {
       "id": "ken",
       "text": "ken",
       "ipa": "kɛn",
-      "phonemes": [
-        "k",
-        "ɛ",
-        "n"
-      ],
       "meaning": "知识范围",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-dress",
+        "consonant-n"
+      ]
     },
     "hid": {
       "id": "hid",
       "text": "hid",
       "ipa": "hɪd",
-      "phonemes": [
-        "h",
-        "ɪ",
-        "d"
-      ],
       "meaning": "藏起来了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-kit",
+        "consonant-d"
+      ]
     },
     "rid": {
       "id": "rid",
       "text": "rid",
       "ipa": "ɹɪd",
-      "phonemes": [
-        "ɹ",
-        "ɪ",
-        "d"
-      ],
       "meaning": "摆脱",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-kit",
+        "consonant-d"
+      ]
     },
     "red": {
       "id": "red",
       "text": "red",
       "ipa": "ɹɛd",
-      "phonemes": [
-        "ɹ",
-        "ɛ",
-        "d"
-      ],
       "meaning": "红色的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-dress",
+        "consonant-d"
+      ]
     },
     "lit": {
       "id": "lit",
       "text": "lit",
       "ipa": "lɪt",
-      "phonemes": [
-        "l",
-        "ɪ",
-        "t"
-      ],
       "meaning": "点燃了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-kit",
+        "consonant-t"
+      ]
     },
     "sill": {
       "id": "sill",
       "text": "sill",
       "ipa": "sɪl",
-      "phonemes": [
-        "s",
-        "ɪ",
-        "l"
-      ],
       "meaning": "窗台",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-kit",
+        "consonant-l"
+      ]
     },
     "did": {
       "id": "did",
       "text": "did",
       "ipa": "dɪd",
-      "phonemes": [
-        "d",
-        "ɪ",
-        "d"
-      ],
       "meaning": "做过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-kit",
+        "consonant-d"
+      ]
     },
     "dead": {
       "id": "dead",
       "text": "dead",
       "ipa": "dɛd",
-      "phonemes": [
-        "d",
-        "ɛ",
-        "d"
-      ],
       "meaning": "死的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-dress",
+        "consonant-d"
+      ]
     },
     "will": {
       "id": "will",
       "text": "will",
       "ipa": "wɪl",
-      "phonemes": [
-        "w",
-        "ɪ",
-        "l"
-      ],
       "meaning": "将会",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-kit",
+        "consonant-l"
+      ]
     },
     "well": {
       "id": "well",
       "text": "well",
       "ipa": "wɛl",
-      "phonemes": [
-        "w",
-        "ɛ",
-        "l"
-      ],
       "meaning": "很好",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-dress",
+        "consonant-l"
+      ]
     },
     "full": {
       "id": "full",
       "text": "full",
       "ipa": "fʊl",
-      "phonemes": [
-        "f",
-        "ʊ",
-        "l"
-      ],
       "meaning": "满的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-foot",
+        "consonant-l"
+      ]
     },
     "fool": {
       "id": "fool",
       "text": "fool",
       "ipa": "ful",
-      "phonemes": [
-        "f",
-        "u",
-        "l"
-      ],
       "meaning": "傻瓜",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-goose",
+        "consonant-l"
+      ]
     },
     "pool": {
       "id": "pool",
       "text": "pool",
       "ipa": "pul",
-      "phonemes": [
-        "p",
-        "u",
-        "l"
-      ],
       "meaning": "泳池",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-goose",
+        "consonant-l"
+      ]
     },
     "look": {
       "id": "look",
       "text": "look",
       "ipa": "lʊk",
-      "phonemes": [
-        "l",
-        "ʊ",
-        "k"
-      ],
       "meaning": "看",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-foot",
+        "consonant-k"
+      ]
     },
     "Luke": {
       "id": "Luke",
       "text": "Luke",
       "ipa": "luk",
-      "phonemes": [
-        "l",
-        "u",
-        "k"
-      ],
       "meaning": "卢克",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-goose",
+        "consonant-k"
+      ]
     },
     "could": {
       "id": "could",
       "text": "could",
       "ipa": "kʊd",
-      "phonemes": [
-        "k",
-        "ʊ",
-        "d"
-      ],
       "meaning": "能够",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-foot",
+        "consonant-d"
+      ]
     },
     "cooed": {
       "id": "cooed",
       "text": "cooed",
       "ipa": "kud",
-      "phonemes": [
-        "k",
-        "u",
-        "d"
-      ],
       "meaning": "咕咕叫过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-goose",
+        "consonant-d"
+      ]
     },
     "wood": {
       "id": "wood",
       "text": "wood",
       "ipa": "wʊd",
-      "phonemes": [
-        "w",
-        "ʊ",
-        "d"
-      ],
       "meaning": "木头",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-foot",
+        "consonant-d"
+      ]
     },
     "wooed": {
       "id": "wooed",
       "text": "wooed",
       "ipa": "wud",
-      "phonemes": [
-        "w",
-        "u",
-        "d"
-      ],
       "meaning": "追求过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-goose",
+        "consonant-d"
+      ]
     },
     "stood": {
       "id": "stood",
       "text": "stood",
       "ipa": "stʊd",
-      "phonemes": [
-        "s",
-        "t",
-        "ʊ",
-        "d"
-      ],
       "meaning": "站立过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-foot",
+        "consonant-d"
+      ]
     },
     "stewed": {
       "id": "stewed",
       "text": "stewed",
       "ipa": "stud",
-      "phonemes": [
-        "s",
-        "t",
-        "u",
-        "d"
-      ],
       "meaning": "炖过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-goose",
+        "consonant-d"
+      ]
     },
     "soot": {
       "id": "soot",
       "text": "soot",
       "ipa": "sʊt",
-      "phonemes": [
-        "s",
-        "ʊ",
-        "t"
-      ],
       "meaning": "煤烟",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-foot",
+        "consonant-t"
+      ]
     },
     "suit": {
       "id": "suit",
       "text": "suit",
       "ipa": "sut",
-      "phonemes": [
-        "s",
-        "u",
-        "t"
-      ],
       "meaning": "适合",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-goose",
+        "consonant-t"
+      ]
     },
     "bout": {
       "id": "bout",
       "text": "bout",
       "ipa": "baʊt",
-      "phonemes": [
-        "b",
-        "aʊ",
-        "t"
-      ],
       "meaning": "回合",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-mouth",
+        "consonant-t"
+      ]
     },
     "line": {
       "id": "line",
       "text": "line",
       "ipa": "laɪn",
-      "phonemes": [
-        "l",
-        "aɪ",
-        "n"
-      ],
       "meaning": "线",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-price",
+        "consonant-n"
+      ]
     },
     "lawn": {
       "id": "lawn",
       "text": "lawn",
       "ipa": "laʊn",
-      "phonemes": [
-        "l",
-        "aʊ",
-        "n"
-      ],
       "meaning": "草坪",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-mouth",
+        "consonant-n"
+      ]
     },
     "mice": {
       "id": "mice",
       "text": "mice",
       "ipa": "maɪs",
-      "phonemes": [
-        "m",
-        "aɪ",
-        "s"
-      ],
       "meaning": "老鼠（复数）",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-price",
+        "consonant-s"
+      ]
     },
     "foul": {
       "id": "foul",
       "text": "foul",
       "ipa": "faʊl",
-      "phonemes": [
-        "f",
-        "aʊ",
-        "l"
-      ],
       "meaning": "犯规的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-mouth",
+        "consonant-l"
+      ]
     },
     "find": {
       "id": "find",
       "text": "find",
       "ipa": "faɪnd",
-      "phonemes": [
-        "f",
-        "aɪ",
-        "n",
-        "d"
-      ],
       "meaning": "找到",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-price",
+        "consonant-n",
+        "consonant-d"
+      ]
     },
     "found": {
       "id": "found",
       "text": "found",
       "ipa": "faʊnd",
-      "phonemes": [
-        "f",
-        "aʊ",
-        "n",
-        "d"
-      ],
       "meaning": "找到过",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-mouth",
+        "consonant-n",
+        "consonant-d"
+      ]
     },
     "lout": {
       "id": "lout",
       "text": "lout",
       "ipa": "laʊt",
-      "phonemes": [
-        "l",
-        "aʊ",
-        "t"
-      ],
       "meaning": "粗人",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-mouth",
+        "consonant-t"
+      ]
     },
     "tight": {
       "id": "tight",
       "text": "tight",
       "ipa": "taɪt",
-      "phonemes": [
-        "t",
-        "aɪ",
-        "t"
-      ],
       "meaning": "紧的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-price",
+        "consonant-t"
+      ]
     },
     "tout": {
       "id": "tout",
       "text": "tout",
       "ipa": "taʊt",
-      "phonemes": [
-        "t",
-        "aʊ",
-        "t"
-      ],
       "meaning": "兜售",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-mouth",
+        "consonant-t"
+      ]
     },
     "tone": {
       "id": "tone",
       "text": "tone",
       "ipa": "toʊn",
-      "phonemes": [
-        "t",
-        "oʊ",
-        "n"
-      ],
       "meaning": "语气",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-goat",
+        "consonant-n"
+      ]
     },
     "phoned": {
       "id": "phoned",
       "text": "phoned",
       "ipa": "foʊnd",
-      "phonemes": [
-        "f",
-        "oʊ",
-        "n",
-        "d"
-      ],
       "meaning": "打过电话",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-goat",
+        "consonant-n",
+        "consonant-d"
+      ]
     },
     "loud": {
       "id": "loud",
       "text": "loud",
       "ipa": "laʊd",
-      "phonemes": [
-        "l",
-        "aʊ",
-        "d"
-      ],
       "meaning": "大声的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-mouth",
+        "consonant-d"
+      ]
     },
     "load": {
       "id": "load",
       "text": "load",
       "ipa": "loʊd",
-      "phonemes": [
-        "l",
-        "oʊ",
-        "d"
-      ],
       "meaning": "负载",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-goat",
+        "consonant-d"
+      ]
     },
     "bound": {
       "id": "bound",
       "text": "bound",
       "ipa": "baʊnd",
-      "phonemes": [
-        "b",
-        "aʊ",
-        "n",
-        "d"
-      ],
       "meaning": "边界",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-mouth",
+        "consonant-n",
+        "consonant-d"
+      ]
     },
     "boned": {
       "id": "boned",
       "text": "boned",
       "ipa": "boʊnd",
-      "phonemes": [
-        "b",
-        "oʊ",
-        "n",
-        "d"
-      ],
       "meaning": "去骨的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-goat",
+        "consonant-n",
+        "consonant-d"
+      ]
     },
     "how": {
       "id": "how",
       "text": "how",
       "ipa": "haʊ",
-      "phonemes": [
-        "h",
-        "aʊ"
-      ],
       "meaning": "怎样",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-mouth"
+      ]
     },
     "hoe": {
       "id": "hoe",
       "text": "hoe",
       "ipa": "hoʊ",
-      "phonemes": [
-        "h",
-        "oʊ"
-      ],
       "meaning": "锄头",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-goat"
+      ]
     },
     "our": {
       "id": "our",
       "text": "our",
       "ipa": "aʊɚ",
-      "phonemes": [
-        "aʊ",
-        "ɚ"
-      ],
       "meaning": "我们的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-mouth",
+        "vowel-r-colored-schwa"
+      ]
     },
     "oar": {
       "id": "oar",
       "text": "oar",
       "ipa": "oʊɚ",
-      "phonemes": [
-        "oʊ",
-        "ɚ"
-      ],
       "meaning": "桨",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-goat",
+        "vowel-r-colored-schwa"
+      ]
     },
     "fowl": {
       "id": "fowl",
       "text": "fowl",
       "ipa": "faʊl",
-      "phonemes": [
-        "f",
-        "aʊ",
-        "l"
-      ],
       "meaning": "家禽",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-mouth",
+        "consonant-l"
+      ]
     },
     "foal": {
       "id": "foal",
       "text": "foal",
       "ipa": "foʊl",
-      "phonemes": [
-        "f",
-        "oʊ",
-        "l"
-      ],
       "meaning": "小马",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-goat",
+        "consonant-l"
+      ]
     },
     "gout": {
       "id": "gout",
       "text": "gout",
       "ipa": "ɡaʊt",
-      "phonemes": [
-        "ɡ",
-        "aʊ",
-        "t"
-      ],
       "meaning": "痛风",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-g",
+        "vowel-mouth",
+        "consonant-t"
+      ]
     },
     "sour": {
       "id": "sour",
       "text": "sour",
       "ipa": "saʊɹ",
-      "phonemes": [
-        "s",
-        "aʊ",
-        "ɹ"
-      ],
       "meaning": "酸的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-mouth",
+        "consonant-r"
+      ]
     },
     "soar": {
       "id": "soar",
       "text": "soar",
       "ipa": "soʊɹ",
-      "phonemes": [
-        "s",
-        "oʊ",
-        "ɹ"
-      ],
       "meaning": "翱翔",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-goat",
+        "consonant-r"
+      ]
     },
     "fate": {
       "id": "fate",
       "text": "fate",
       "ipa": "feɪt",
-      "phonemes": [
-        "f",
-        "eɪ",
-        "t"
-      ],
       "meaning": "命运",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-face",
+        "consonant-t"
+      ]
     },
     "sane": {
       "id": "sane",
       "text": "sane",
       "ipa": "seɪn",
-      "phonemes": [
-        "s",
-        "eɪ",
-        "n"
-      ],
       "meaning": "理智的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "hale": {
       "id": "hale",
       "text": "hale",
       "ipa": "heɪl",
-      "phonemes": [
-        "h",
-        "eɪ",
-        "l"
-      ],
       "meaning": "健康的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "mate": {
       "id": "mate",
       "text": "mate",
       "ipa": "meɪt",
-      "phonemes": [
-        "m",
-        "eɪ",
-        "t"
-      ],
       "meaning": "伴侣",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-face",
+        "consonant-t"
+      ]
     },
     "mean": {
       "id": "mean",
       "text": "mean",
       "ipa": "min",
-      "phonemes": [
-        "m",
-        "i",
-        "n"
-      ],
       "meaning": "意思是",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-fleece",
+        "consonant-n"
+      ]
     },
     "steel": {
       "id": "steel",
       "text": "steel",
       "ipa": "stil",
-      "phonemes": [
-        "s",
-        "t",
-        "i",
-        "l"
-      ],
       "meaning": "钢",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-fleece",
+        "consonant-l"
+      ]
     },
     "stale": {
       "id": "stale",
       "text": "stale",
       "ipa": "steɪl",
-      "phonemes": [
-        "s",
-        "t",
-        "eɪ",
-        "l"
-      ],
       "meaning": "不新鲜的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-face",
+        "consonant-l"
+      ]
     },
     "mad": {
       "id": "mad",
       "text": "mad",
       "ipa": "mæd",
-      "phonemes": [
-        "m",
-        "æ",
-        "d"
-      ],
       "meaning": "疯狂的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-trap",
+        "consonant-d"
+      ]
     },
     "made": {
       "id": "made",
       "text": "made",
       "ipa": "meɪd",
-      "phonemes": [
-        "m",
-        "eɪ",
-        "d"
-      ],
       "meaning": "制作了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-face",
+        "consonant-d"
+      ]
     },
     "can": {
       "id": "can",
       "text": "can",
       "ipa": "kæn",
-      "phonemes": [
-        "k",
-        "æ",
-        "n"
-      ],
       "meaning": "能；罐头",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-trap",
+        "consonant-n"
+      ]
     },
     "plan": {
       "id": "plan",
       "text": "plan",
       "ipa": "plæn",
-      "phonemes": [
-        "p",
-        "l",
-        "æ",
-        "n"
-      ],
       "meaning": "计划",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "consonant-l",
+        "vowel-trap",
+        "consonant-n"
+      ]
     },
     "plane": {
       "id": "plane",
       "text": "plane",
       "ipa": "pleɪn",
-      "phonemes": [
-        "p",
-        "l",
-        "eɪ",
-        "n"
-      ],
       "meaning": "飞机",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "consonant-l",
+        "vowel-face",
+        "consonant-n"
+      ]
     },
     "tap": {
       "id": "tap",
       "text": "tap",
       "ipa": "tæp",
-      "phonemes": [
-        "t",
-        "æ",
-        "p"
-      ],
       "meaning": "轻拍",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-trap",
+        "consonant-p"
+      ]
     },
     "tape": {
       "id": "tape",
       "text": "tape",
       "ipa": "teɪp",
-      "phonemes": [
-        "t",
-        "eɪ",
-        "p"
-      ],
       "meaning": "胶带",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-t",
+        "vowel-face",
+        "consonant-p"
+      ]
     },
     "hate": {
       "id": "hate",
       "text": "hate",
       "ipa": "heɪt",
-      "phonemes": [
-        "h",
-        "eɪ",
-        "t"
-      ],
       "meaning": "讨厌",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-face",
+        "consonant-t"
+      ]
     },
     "cot": {
       "id": "cot",
       "text": "cot",
       "ipa": "kɑt",
-      "phonemes": [
-        "k",
-        "ɑ",
-        "t"
-      ],
       "meaning": "小床",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-lot",
+        "consonant-t"
+      ]
     },
     "hot": {
       "id": "hot",
       "text": "hot",
       "ipa": "hɑt",
-      "phonemes": [
-        "h",
-        "ɑ",
-        "t"
-      ],
       "meaning": "热的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-h",
+        "vowel-lot",
+        "consonant-t"
+      ]
     },
     "cob": {
       "id": "cob",
       "text": "cob",
       "ipa": "kɑb",
-      "phonemes": [
-        "k",
-        "ɑ",
-        "b"
-      ],
       "meaning": "玉米棒",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-lot",
+        "consonant-b"
+      ]
     },
     "muck": {
       "id": "muck",
       "text": "muck",
       "ipa": "mʌk",
-      "phonemes": [
-        "m",
-        "ʌ",
-        "k"
-      ],
       "meaning": "污物",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-strut",
+        "consonant-k"
+      ]
     },
     "mock": {
       "id": "mock",
       "text": "mock",
       "ipa": "mɑk",
-      "phonemes": [
-        "m",
-        "ɑ",
-        "k"
-      ],
       "meaning": "嘲笑",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-m",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "stock": {
       "id": "stock",
       "text": "stock",
       "ipa": "stɑk",
-      "phonemes": [
-        "s",
-        "t",
-        "ɑ",
-        "k"
-      ],
       "meaning": "库存",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "duck": {
       "id": "duck",
       "text": "duck",
       "ipa": "dʌk",
-      "phonemes": [
-        "d",
-        "ʌ",
-        "k"
-      ],
       "meaning": "鸭子",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-strut",
+        "consonant-k"
+      ]
     },
     "song": {
       "id": "song",
       "text": "song",
       "ipa": "sɑŋ",
-      "phonemes": [
-        "s",
-        "ɑ",
-        "ŋ"
-      ],
       "meaning": "歌曲",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "vowel-lot",
+        "consonant-ng"
+      ]
     },
     "shut": {
       "id": "shut",
       "text": "shut",
       "ipa": "ʃʌt",
-      "phonemes": [
-        "ʃ",
-        "ʌ",
-        "t"
-      ],
       "meaning": "关闭",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-strut",
+        "consonant-t"
+      ]
     },
     "shot": {
       "id": "shot",
       "text": "shot",
       "ipa": "ʃɑt",
-      "phonemes": [
-        "ʃ",
-        "ɑ",
-        "t"
-      ],
       "meaning": "射击",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-sh",
+        "vowel-lot",
+        "consonant-t"
+      ]
     },
     "caught": {
       "id": "caught",
       "text": "caught",
       "ipa": "kɔt",
-      "phonemes": [
-        "k",
-        "ɔ",
-        "t"
-      ],
       "meaning": "抓住了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-thought",
+        "consonant-t"
+      ]
     },
     "stalk": {
       "id": "stalk",
       "text": "stalk",
       "ipa": "stɔk",
-      "phonemes": [
-        "s",
-        "t",
-        "ɔ",
-        "k"
-      ],
       "meaning": "悄悄跟踪",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-thought",
+        "consonant-k"
+      ]
     },
     "not": {
       "id": "not",
       "text": "not",
       "ipa": "nɑt",
-      "phonemes": [
-        "n",
-        "ɑ",
-        "t"
-      ],
       "meaning": "不",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-n",
+        "vowel-lot",
+        "consonant-t"
+      ]
     },
     "naught": {
       "id": "naught",
       "text": "naught",
       "ipa": "nɔt",
-      "phonemes": [
-        "n",
-        "ɔ",
-        "t"
-      ],
       "meaning": "零；顽皮",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-n",
+        "vowel-thought",
+        "consonant-t"
+      ]
     },
     "Don": {
       "id": "Don",
       "text": "Don",
       "ipa": "dɑn",
-      "phonemes": [
-        "d",
-        "ɑ",
-        "n"
-      ],
       "meaning": "唐（人名）",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-lot",
+        "consonant-n"
+      ]
     },
     "dawn": {
       "id": "dawn",
       "text": "dawn",
       "ipa": "dɔn",
-      "phonemes": [
-        "d",
-        "ɔ",
-        "n"
-      ],
       "meaning": "黎明",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-thought",
+        "consonant-n"
+      ]
     },
     "knot": {
       "id": "knot",
       "text": "knot",
       "ipa": "nɑt",
-      "phonemes": [
-        "n",
-        "ɑ",
-        "t"
-      ],
       "meaning": "结",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-n",
+        "vowel-lot",
+        "consonant-t"
+      ]
     },
     "nought": {
       "id": "nought",
       "text": "nought",
       "ipa": "nɔt",
-      "phonemes": [
-        "n",
-        "ɔ",
-        "t"
-      ],
       "meaning": "零",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-n",
+        "vowel-thought",
+        "consonant-t"
+      ]
     },
     "collar": {
       "id": "collar",
       "text": "collar",
       "ipa": "kɑlɚ",
-      "phonemes": [
-        "k",
-        "ɑ",
-        "l",
-        "ɚ"
-      ],
       "meaning": "衣领",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-lot",
+        "consonant-l",
+        "vowel-r-colored-schwa"
+      ]
     },
     "caller": {
       "id": "caller",
       "text": "caller",
       "ipa": "kɔlɚ",
-      "phonemes": [
-        "k",
-        "ɔ",
-        "l",
-        "ɚ"
-      ],
       "meaning": "打电话者",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-thought",
+        "consonant-l",
+        "vowel-r-colored-schwa"
+      ]
     },
     "wok": {
       "id": "wok",
       "text": "wok",
       "ipa": "wɑk",
-      "phonemes": [
-        "w",
-        "ɑ",
-        "k"
-      ],
       "meaning": "炒锅",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-lot",
+        "consonant-k"
+      ]
     },
     "walk": {
       "id": "walk",
       "text": "walk",
       "ipa": "wɔk",
-      "phonemes": [
-        "w",
-        "ɔ",
-        "k"
-      ],
       "meaning": "走路",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-w",
+        "vowel-thought",
+        "consonant-k"
+      ]
     },
     "bud": {
       "id": "bud",
       "text": "bud",
       "ipa": "bʌd",
-      "phonemes": [
-        "b",
-        "ʌ",
-        "d"
-      ],
       "meaning": "花蕾",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-strut",
+        "consonant-d"
+      ]
     },
     "pun": {
       "id": "pun",
       "text": "pun",
       "ipa": "pʌn",
-      "phonemes": [
-        "p",
-        "ʌ",
-        "n"
-      ],
       "meaning": "双关语",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-p",
+        "vowel-strut",
+        "consonant-n"
+      ]
     },
     "ruck": {
       "id": "ruck",
       "text": "ruck",
       "ipa": "ɹʌk",
-      "phonemes": [
-        "ɹ",
-        "ʌ",
-        "k"
-      ],
       "meaning": "麻烦",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-r",
+        "vowel-strut",
+        "consonant-k"
+      ]
     },
     "check": {
       "id": "check",
       "text": "check",
       "ipa": "tʃɛk",
-      "phonemes": [
-        "tʃ",
-        "ɛ",
-        "k"
-      ],
       "meaning": "检查",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-dress",
+        "consonant-k"
+      ]
     },
     "chuck": {
       "id": "chuck",
       "text": "chuck",
       "ipa": "tʃʌk",
-      "phonemes": [
-        "tʃ",
-        "ʌ",
-        "k"
-      ],
       "meaning": "扔",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-ch",
+        "vowel-strut",
+        "consonant-k"
+      ]
     },
     "note": {
       "id": "note",
       "text": "note",
       "ipa": "noʊt",
-      "phonemes": [
-        "n",
-        "oʊ",
-        "t"
-      ],
       "meaning": "笔记",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-n",
+        "vowel-goat",
+        "consonant-t"
+      ]
     },
     "stoke": {
       "id": "stoke",
       "text": "stoke",
       "ipa": "stoʊk",
-      "phonemes": [
-        "s",
-        "t",
-        "oʊ",
-        "k"
-      ],
       "meaning": "使旺盛",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-s",
+        "consonant-t",
+        "vowel-goat",
+        "consonant-k"
+      ]
     },
     "call": {
       "id": "call",
       "text": "call",
       "ipa": "kɔl",
-      "phonemes": [
-        "k",
-        "ɔ",
-        "l"
-      ],
       "meaning": "打电话",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-thought",
+        "consonant-l"
+      ]
     },
     "coal": {
       "id": "coal",
       "text": "coal",
       "ipa": "koʊl",
-      "phonemes": [
-        "k",
-        "oʊ",
-        "l"
-      ],
       "meaning": "煤炭",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-k",
+        "vowel-goat",
+        "consonant-l"
+      ]
     },
     "bought": {
       "id": "bought",
       "text": "bought",
       "ipa": "bɔt",
-      "phonemes": [
-        "b",
-        "ɔ",
-        "t"
-      ],
       "meaning": "买了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-thought",
+        "consonant-t"
+      ]
     },
     "boat": {
       "id": "boat",
       "text": "boat",
       "ipa": "boʊt",
-      "phonemes": [
-        "b",
-        "oʊ",
-        "t"
-      ],
       "meaning": "船",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-goat",
+        "consonant-t"
+      ]
     },
     "ball": {
       "id": "ball",
       "text": "ball",
       "ipa": "bɔl",
-      "phonemes": [
-        "b",
-        "ɔ",
-        "l"
-      ],
       "meaning": "球",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-thought",
+        "consonant-l"
+      ]
     },
     "bowl": {
       "id": "bowl",
       "text": "bowl",
       "ipa": "boʊl",
-      "phonemes": [
-        "b",
-        "oʊ",
-        "l"
-      ],
       "meaning": "碗；保龄球",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-b",
+        "vowel-goat",
+        "consonant-l"
+      ]
     },
     "law": {
       "id": "law",
       "text": "law",
       "ipa": "lɔ",
-      "phonemes": [
-        "l",
-        "ɔ"
-      ],
       "meaning": "法律",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-thought"
+      ]
     },
     "low": {
       "id": "low",
       "text": "low",
       "ipa": "loʊ",
-      "phonemes": [
-        "l",
-        "oʊ"
-      ],
       "meaning": "低的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-l",
+        "vowel-goat"
+      ]
     },
     "awed": {
       "id": "awed",
       "text": "awed",
       "ipa": "ɔd",
-      "phonemes": [
-        "ɔ",
-        "d"
-      ],
       "meaning": "敬畏的",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-thought",
+        "consonant-d"
+      ]
     },
     "owed": {
       "id": "owed",
       "text": "owed",
       "ipa": "oʊd",
-      "phonemes": [
-        "oʊ",
-        "d"
-      ],
       "meaning": "欠了",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "vowel-goat",
+        "consonant-d"
+      ]
     },
     "fawn": {
       "id": "fawn",
       "text": "fawn",
       "ipa": "fɔn",
-      "phonemes": [
-        "f",
-        "ɔ",
-        "n"
-      ],
       "meaning": "小鹿",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-f",
+        "vowel-thought",
+        "consonant-n"
+      ]
     },
     "doll": {
       "id": "doll",
       "text": "doll",
       "ipa": "dɔl",
-      "phonemes": [
-        "d",
-        "ɔ",
-        "l"
-      ],
       "meaning": "玩偶",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-thought",
+        "consonant-l"
+      ]
     },
     "dole": {
       "id": "dole",
       "text": "dole",
       "ipa": "doʊl",
-      "phonemes": [
-        "d",
-        "oʊ",
-        "l"
-      ],
       "meaning": "救济金",
-      "accent": "en-US"
+      "accent": "en-US",
+      "sound_ids": [
+        "consonant-d",
+        "vowel-goat",
+        "consonant-l"
+      ]
     }
   },
   "pairs": [

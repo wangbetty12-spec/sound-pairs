@@ -9,6 +9,9 @@
 ## 已实现
 
 - 音标图双槽选择：先在全宽的元音区、辅音区点击音素 A、音素 B，任意组合即时筛选；完成选择后自动进入听音与对比区，音素按钮显示该音在词库中的覆盖量。
+- Sound-first 数据模型：每个 sound 使用稳定的 `sound_id`，并在 `notations` 中保存 IPA phonetic value、DJ、KK、Modern British、Modern American；单词、词对、舌位与音频均通过 `sound_id` 关联。
+- 顶部 Notation Display Switcher 支持 Modern IPA、DJ、KK、Compare；每个音素详情卡含 Notation Comparison，另有 `notation-comparison.html` 横向对照页，并优先突出 DRESS、FLEECE、LOT、THOUGHT、GOAT、NURSE。
+- 页面解释 Sound ≠ Symbol，并简要区分 `/ /` phonemic transcription 与 `[ ]` phonetic transcription。
 - 点击任意音标按钮会同时完成选择并播放声音；40 个音标按钮使用 Sounds American IPA Chart 的真人音素 sprite，按原始文件中的时间片段播放，因此播放的是音素而不是单词；详情中显示作者、口音、许可与来源。
 - 展开“舌位与嘴形详情”可对照两个音素的舌位、唇形、开口、发音部位、声带状态和气流方式。
 - 清浊/部位/方式/元音分类、词首/词中/词尾筛选。
@@ -24,7 +27,7 @@
 
 ## 维护音频
 
-`data/audio-map.json` 是单词的主发布映射；`data/phoneme-guide.json` 保存音素的舌位说明、sprite 文件 URL、片段起点/时长、作者/口音/许可和维护备注。为支持直接双击打开，三个 JSON 都会同步生成对应的浏览器清单。每个词含一个主录音和 `alternatives` 数组，备用条目使用同一结构。只有 `status=licensed`、`kind=human`、`accent=en-US` 且署名许可齐全的单词条目可播放；音素 sprite 遵循 Sounds American 的 CC BY-NC-ND 4.0 条款，仅远程播放原始文件的指定片段，不制作裁剪副本。主录音错误时依次尝试已许可的备用真人录音；全部失败则提示错误。`missing` / `pending` / `rejected` 都不播放。
+`data/catalog.json` 是 sound-first 主清单：`soundInventory` 保存可选择 sound_id，`sounds` 保存每个 sound 的 `notations`；单词使用 `sound_ids`，词对使用 `contrasts[].sound_ids`。`data/audio-map.json` 是单词的主发布映射；`data/phoneme-guide.json` 保存以 sound_id 为键的舌位说明、sprite 文件 URL、片段起点/时长、作者/口音/许可和维护备注。为支持直接双击打开，三个 JSON 都会同步生成对应的浏览器清单。每个词含一个主录音和 `alternatives` 数组，备用条目使用同一结构。只有 `status=licensed`、`kind=human`、`accent=en-US` 且署名许可齐全的单词条目可播放；音素 sprite 遵循 Sounds American 的 CC BY-NC-ND 4.0 条款，仅远程播放原始文件的指定片段，不制作裁剪副本。主录音错误时依次尝试已许可的备用真人录音；全部失败则提示错误。`missing` / `pending` / `rejected` 都不播放。
 
 修改 `catalog.json`、`audio-map.json` 或 `phoneme-guide.json` 后运行 `python3 tools/sync_embedded_data.py`，同步对应的 `.js` 清单，这样 `file://` 与本地服务器看到的是同一份数据。
 
