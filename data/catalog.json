@@ -182,7 +182,7 @@
       "hidden": false,
       "notations": {
         "ipa": "ɑ",
-        "dj": "ɑː",
+        "dj": "ɒ",
         "kk": "ɑ",
         "modernBritish": "ɒ",
         "modernAmerican": "ɑ"
@@ -278,8 +278,8 @@
       "hidden": false,
       "notations": {
         "ipa": "ɝ",
-        "dj": "ɜːr",
-        "kk": "ɜr",
+        "dj": "ɜː",
+        "kk": "ɝ",
         "modernBritish": "ɜː",
         "modernAmerican": "ɝ"
       },
@@ -294,8 +294,8 @@
       "hidden": false,
       "notations": {
         "ipa": "ɚ",
-        "dj": "ə(r)",
-        "kk": "ər",
+        "dj": "ə",
+        "kk": "ɚ",
         "modernBritish": "ə",
         "modernAmerican": "ɚ"
       },
@@ -476,7 +476,7 @@
         "modernAmerican": "θ"
       },
       "name": "清齿间擦音",
-      "summary": "舌尖轻放在上下齿之间，气流从舌尖两侧擦过。"
+      "summary": "舌尖轻触上齿下缘，气流从舌尖与上齿之间擦过。"
     },
     "consonant-dh": {
       "sound_id": "consonant-dh",
@@ -926,7 +926,7 @@
       "features": [
         "vowel"
       ],
-      "hint": "两个双元音都从前元音起步；/aɪ/ 收得更低、更后。",
+      "hint": "/eɪ/ 的起点较高、靠前，/aɪ/ 的起点更低、开口更大。两个音都滑向 /ɪ/。",
       "sound_ids": [
         "vowel-face",
         "vowel-price"
@@ -974,7 +974,7 @@
       "features": [
         "vowel"
       ],
-      "hint": "都从后元音起步；/aʊ/ 收得更高，/oʊ/ 收得更圆。",
+      "hint": "/aʊ/ 起音时嘴张得更大，随后收圆。/oʊ/ 从较高、较圆的口形开始。",
       "sound_ids": [
         "vowel-mouth",
         "vowel-goat"
@@ -1913,7 +1913,8 @@
         "consonant-ng",
         "consonant-k",
         "syllabic-l"
-      ]
+      ],
+      "stressIndex": 0
     },
     "uncle": {
       "id": "uncle",
@@ -1926,7 +1927,8 @@
         "consonant-ng",
         "consonant-k",
         "syllabic-l"
-      ]
+      ],
+      "stressIndex": 0
     },
     "but": {
       "id": "but",
@@ -2689,24 +2691,24 @@
     "tear": {
       "id": "tear",
       "text": "tear",
-      "ipa": "tɛɹ",
+      "ipa": "tɪɹ",
       "meaning": "眼泪",
       "accent": "en-US",
       "sound_ids": [
         "consonant-t",
-        "vowel-dress",
+        "vowel-kit",
         "consonant-r"
       ]
     },
     "dear": {
       "id": "dear",
       "text": "dear",
-      "ipa": "dɛɹ",
+      "ipa": "dɪɹ",
       "meaning": "亲爱的",
       "accent": "en-US",
       "sound_ids": [
         "consonant-d",
-        "vowel-dress",
+        "vowel-kit",
         "consonant-r"
       ]
     },
@@ -3297,7 +3299,8 @@
         "vowel-dress",
         "consonant-r",
         "vowel-fleece"
-      ]
+      ],
+      "stressIndex": 0
     },
     "very": {
       "id": "very",
@@ -3310,7 +3313,8 @@
         "vowel-dress",
         "consonant-r",
         "vowel-fleece"
-      ]
+      ],
+      "stressIndex": 0
     },
     "belief": {
       "id": "belief",
@@ -3324,7 +3328,8 @@
         "consonant-l",
         "vowel-fleece",
         "consonant-f"
-      ]
+      ],
+      "stressIndex": 2
     },
     "believe": {
       "id": "believe",
@@ -3338,7 +3343,8 @@
         "consonant-l",
         "vowel-fleece",
         "consonant-v"
-      ]
+      ],
+      "stressIndex": 2
     },
     "half": {
       "id": "half",
@@ -3681,30 +3687,32 @@
     "advice": {
       "id": "advice",
       "text": "advice",
-      "ipa": "ædvaɪs",
+      "ipa": "ədvaɪs",
       "meaning": "建议",
       "accent": "en-US",
       "sound_ids": [
-        "vowel-trap",
+        "vowel-schwa",
         "consonant-d",
         "consonant-v",
         "vowel-price",
         "consonant-s"
-      ]
+      ],
+      "stressIndex": 2
     },
     "advise": {
       "id": "advise",
       "text": "advise",
-      "ipa": "ædvaɪz",
+      "ipa": "ədvaɪz",
       "meaning": "建议；劝告",
       "accent": "en-US",
       "sound_ids": [
-        "vowel-trap",
+        "vowel-schwa",
         "consonant-d",
         "consonant-v",
         "vowel-price",
         "consonant-z"
-      ]
+      ],
+      "stressIndex": 2
     },
     "think": {
       "id": "think",
@@ -4941,7 +4949,8 @@
         "vowel-dress",
         "consonant-k",
         "consonant-t"
-      ]
+      ],
+      "stressIndex": 2
     },
     "correct": {
       "id": "correct",
@@ -4956,7 +4965,8 @@
         "vowel-dress",
         "consonant-k",
         "consonant-t"
-      ]
+      ],
+      "stressIndex": 2
     },
     "late": {
       "id": "late",
@@ -5901,12 +5911,12 @@
     "lawn": {
       "id": "lawn",
       "text": "lawn",
-      "ipa": "laʊn",
+      "ipa": "lɔn",
       "meaning": "草坪",
       "accent": "en-US",
       "sound_ids": [
         "consonant-l",
-        "vowel-mouth",
+        "vowel-thought",
         "consonant-n"
       ]
     },
@@ -6107,12 +6117,12 @@
     "oar": {
       "id": "oar",
       "text": "oar",
-      "ipa": "oʊɚ",
+      "ipa": "ɔɹ",
       "meaning": "桨",
       "accent": "en-US",
       "sound_ids": [
-        "vowel-goat",
-        "vowel-r-colored-schwa"
+        "vowel-thought",
+        "consonant-r"
       ]
     },
     "fowl": {
@@ -6166,12 +6176,12 @@
     "soar": {
       "id": "soar",
       "text": "soar",
-      "ipa": "soʊɹ",
+      "ipa": "sɔɹ",
       "meaning": "翱翔",
       "accent": "en-US",
       "sound_ids": [
         "consonant-s",
-        "vowel-goat",
+        "vowel-thought",
         "consonant-r"
       ]
     },
@@ -6521,7 +6531,7 @@
       "id": "naught",
       "text": "naught",
       "ipa": "nɔt",
-      "meaning": "零；顽皮",
+      "meaning": "零；无",
       "accent": "en-US",
       "sound_ids": [
         "consonant-n",
@@ -6588,7 +6598,8 @@
         "vowel-lot",
         "consonant-l",
         "vowel-r-colored-schwa"
-      ]
+      ],
+      "stressIndex": 0
     },
     "caller": {
       "id": "caller",
@@ -6601,7 +6612,8 @@
         "vowel-thought",
         "consonant-l",
         "vowel-r-colored-schwa"
-      ]
+      ],
+      "stressIndex": 0
     },
     "wok": {
       "id": "wok",
@@ -8747,6 +8759,16 @@
       "position": "initial"
     },
     {
+      "id": "lack--rack",
+      "contrastId": "l-r",
+      "wordIds": [
+        "lack",
+        "rack"
+      ],
+      "changedIndex": 0,
+      "position": "initial"
+    },
+    {
       "id": "long--wrong",
       "contrastId": "l-r",
       "wordIds": [
@@ -9257,14 +9279,14 @@
       "position": "medial"
     },
     {
-      "id": "line--lawn",
+      "id": "why--wow",
       "contrastId": "ai-au",
       "wordIds": [
-        "line",
-        "lawn"
+        "why",
+        "wow"
       ],
       "changedIndex": 1,
-      "position": "medial"
+      "position": "final"
     },
     {
       "id": "mice--mouse",
@@ -9377,16 +9399,6 @@
       "position": "final"
     },
     {
-      "id": "our--oar",
-      "contrastId": "au-oʊ",
-      "wordIds": [
-        "our",
-        "oar"
-      ],
-      "changedIndex": 0,
-      "position": "initial"
-    },
-    {
       "id": "fowl--foal",
       "contrastId": "au-oʊ",
       "wordIds": [
@@ -9402,16 +9414,6 @@
       "wordIds": [
         "gout",
         "goat"
-      ],
-      "changedIndex": 1,
-      "position": "medial"
-    },
-    {
-      "id": "sour--soar",
-      "contrastId": "au-oʊ",
-      "wordIds": [
-        "sour",
-        "soar"
       ],
       "changedIndex": 1,
       "position": "medial"

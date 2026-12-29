@@ -1,482 +1,478 @@
-(async function(){
-const $ = (selector) => document.querySelector(selector);
-const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+(function app() {
+  'use strict';
+  const $ = sel=>document.querySelector(sel);
+  const $$ = sel=>Array.from(document.querySelectorAll(sel));
+  const icons = {
+    chart:'M4 10v4m4-9v14m4-16v18m4-14v10m4-7v4',
+    ear:'M3 14v-2a9 9 0 0 1 18 0v2M3 13h3a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2zm18 0h-3a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2z',
+    book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20',
+    help:'M22 12a10 10 0 1 1-20 0a10 10 0 0 1 20 0M9.3 9a2.75 2.75 0 1 1 4 2.5Q12 12 12 14M12 17h.01',
+    pointer:'M8 13V5a1.65 1.65 0 0 1 3.3 0v6-2a1.55 1.55 0 0 1 3.1 0v2.5-1a1.55 1.55 0 0 1 3.1 0v1.5a1.65 1.65 0 0 1 3.3 0v3q0 6-6 6h-2q-3 0-5-2l-4-5q-.9-2.5 2-2l2.2 2M3 6H1m3-4 1 1m10 0 1-1',
+    arrow:'M4 12h16m-7-7 7 7-7 7', down:'M12 4v16m-7-7 7 7 7-7',
+    volume:'M3 9H7L12 5V19L7 15H3ZM16 8q3 4 0 8M19 5q5 7 0 14',
+    left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',layers:'m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+    maximize:'M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6',close:'M6 6l12 12M18 6 6 18',
+    play:'M6.5 4.8Q6.5 3.3 8 4L20 11Q21.5 12 20 13L8 20Q6.5 20.7 6.5 19.2Z',
+    pause:'M7 5h3v14H7zM14 5h3v14h-3z',stop:'M5 5h14v14H5Z',
+    replay:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+    tongue:'M2 10Q4 5 8 5Q10 5 12 6Q14 5 16 5Q20 5 22 10Q21 12 18 13M6 13Q3 12 2 10M4 10Q12 8 20 10M7 10v5a5 5 0 0 0 10 0v-5M12 10v5',
+    lips:'M2 12C5 10 7 5 10 7L12 8L14 7C17 5 19 10 22 12C18 20 6 20 2 12ZM3 12Q8 13 12 12Q16 13 21 12',
+    wave:'M2 12h3l3-8 4 16 4-13 3 5h3',
+    bulb:'M9 18q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4zm1 3h4m-2-8v5m-2-7 2 2 2-2',
+    type:'M3 19 9 4l6 15M5 14h8M16 11q5-2 5 2v6m0-5c-8 0-6 7 0 4',
+    zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6M7 10h6m-3-3v6',
+    swap:'M3 8h17l-4-4M21 16H4l4 4',
+    search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6',
+    copy:'M9 9h11v12H9zM5 16H3V3h12v2',
+    external:'M6 18 18 6M7 6h11v11'
+  };
+  const icon = name=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="${['play','pause','stop'].includes(name)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
+  $$('[data-icon]').forEach(node=>node.outerHTML=icon(node.dataset.icon));
+  const esc = v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const catalog = window.__SOUND_PAIRS_CATALOG__, audio = window.StudioAudio;
+  const {words, sounds, soundInventory, contrasts} = catalog;
+  const teaching = window.TEACHING;
+  const ids = [...soundInventory.vowels,...soundInventory.consonants];
+  const modes = ['ipa','dj','kk','modernBritish','modernAmerican'];
+  const pairs = catalog.pairs.filter(p=>p.wordIds.every(id=>audio.assets(id).length));
+  const first = ids[0];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 960px)');
+  const marked = text=>esc(text).replace(/\*([^*]+)\*/g,'<em>$1</em>');
+  const example = id=>teaching[id].examples[0].replace(/\*/g,'');
+  const symbol = (id,mode=state.notation)=>sounds[id]?.notations[mode]||'';
+  const phon = (id,mode)=>`<span class="ipa">/${symbol(id,mode)}/</span>`;
+  const soundId = val=>ids.includes(val)?val:ids.find(id=>symbol(id,'ipa')===val)||'';
+  const keyAt = (pair,word)=>words[word].sound_ids[pair.changedIndex];
+  const matches = (pair,a,b)=>pair.wordIds.every(w=>[a,b].includes(keyAt(pair,w)));
+  const withSound = id=>pairs.filter(p=>p.wordIds.some(w=>keyAt(p,w)===id));
+  const partners = id=>[...new Set(withSound(id).flatMap(p=>p.wordIds.map(w=>keyAt(p,w))).filter(x=>x!==id))];
+  const positions = {all:'全部位置',initial:'词首',medial:'词中',final:'词尾'};
+  const categories = {all:'全部特征',vowel:'元音',voicing:'清浊',place:'部位',manner:'方式'};
+  const viewTitles = {learn:'音标学习',pairs:'词对练习',compare:'音标对照'};
+  function fromURL(){
+    const q = new URLSearchParams(location.search);
+    const contrast = contrasts.find(c=>c.id===q.get('contrast'));
+    let a = soundId(q.get('soundA')||q.get('phonemeA')||q.get('a'))||contrast?.sound_ids[0]||'';
+    let b = soundId(q.get('soundB')||q.get('phonemeB')||q.get('b'))||contrast?.sound_ids[1]||'';
+    if(a===b)b='';
+    if(q.get('reverse')==='true') [a,b]=[b,a];
+    const page = Object.hasOwn(viewTitles,q.get('view'))?q.get('view'):(q.get('notation')==='compare'?'compare':a&&b?'pairs':'learn');
+    const notation = q.get('notation');
+    const checked = (key,options)=>Object.hasOwn(options,q.get(key))?q.get(key):'all';
+    return {
+      page, selected:soundId(q.get('focus'))||a||b||first,
+      a,b,slot:q.get('activeSlot')==='B'?'B':q.get('activeSlot')==='A'?'A':a?'B':'A',
+      category:checked('category',categories),position:checked('position',positions),search:q.get('search')||'',
+      notation:notation==='modernBritish'?'dj':['dj','kk'].includes(notation)?notation:'ipa'
+    };
+  }
+  let state = fromURL();
+  let auto = true;
+  try {auto = localStorage.getItem('emma-auto')!=='off';} catch {}
+  $('#automatic').setAttribute('aria-checked',String(auto));
+  $('#automatic').onclick=()=>{
+    auto=!auto;
+    if(!auto) audio.stop();
+    $('#automatic').setAttribute('aria-checked',String(auto));
+    try {localStorage.setItem('emma-auto',auto?'on':'off');} catch {}
+  };
+  function save(push=false){
+    const s=state, p=new URLSearchParams({
+      soundA:s.page==='learn'&&!s.b?s.selected:s.a, soundB:s.b,
+      activeSlot:s.page==='learn'&&!s.b?'B':s.slot, category:s.category,position:s.position,
+      search:s.search,reverse:false,notation:s.notation,view:s.page,focus:s.selected
+    });
+    try {history[push?'pushState':'replaceState'](null,'','?'+p);} catch {}
+  }
+  function scrollToPart(node){
+    node.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+  }
+  let notice;
+  function notify(msg){
+    clearTimeout(notice);
+    $('#status').textContent=msg;
+    notice=setTimeout(()=>$('#status').textContent='',3800);
+  }
+  const modal=$('#modal');
+  function dialog(title,html,kind=''){
+    modal.className=kind;
+    $('#modal-title').textContent=title;
+    $('#content').innerHTML=html;
+    modal.showModal();
+    modal.scrollTop=0;
+  }
+  $('#close').onclick=()=>modal.close();
+  modal.addEventListener('click',e=>{
+    const b=modal.getBoundingClientRect();
+    if(e.target===modal&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))modal.close();
+  });
+  modal.onclose=()=>{
+    if(modal.className==='cinema'){
+      $('#stage-slot').append($('#stage'));
+      $('#stage-slot').style.minHeight='';
+      $('#model').scrollLeft=0;
+      $('#expand').focus({preventScroll:true});
+    }
+    $('#content').replaceChildren();
+  };
+  document.addEventListener('studio-audio-error',({detail})=>notify(detail));
+  document.addEventListener('studio-audio',({detail})=>{
+    $$('[data-sound],[data-play],[data-word]').forEach(el=>{
+      const isPlaying=detail && (detail.type==='word'?el.dataset.word===detail.id:(el.dataset.sound||el.dataset.play)===detail.id);
+      el.classList.toggle('playing',!!isPlaying);
+      el.setAttribute('aria-busy',String(!!isPlaying));
+      if(el.classList.contains('speaker')||el.hasAttribute('data-word')) el.innerHTML=icon(isPlaying?'stop':'volume');
+    });
+  });
+  function listen(id){
+    const current=audio.current();
+    if(current?.type==='sound'&&current.id===id) audio.stop();
+    else audio.playSound(id);
+  }
 
-const positionLabels = {all:'全部位置', initial:'词首', medial:'词中', final:'词尾'};
-const categoryLabels = {all:'全部特征', vowel:'元音音质', voicing:'清浊', place:'部位', manner:'方式'};
-const fallbackInventory = {consonants:['consonant-p','consonant-b','consonant-t','consonant-d','consonant-k','consonant-g','consonant-ch','consonant-j','consonant-f','consonant-v','consonant-th','consonant-dh','consonant-s','consonant-z','consonant-sh','consonant-zh','consonant-h','consonant-m','consonant-n','consonant-ng','consonant-l','consonant-r','consonant-w','consonant-y'], vowels:['vowel-fleece','vowel-kit','vowel-face','vowel-dress','vowel-trap','vowel-price','vowel-mouth','vowel-goat','vowel-lot','vowel-thought','vowel-foot','vowel-goose','vowel-strut','vowel-schwa','vowel-nurse','vowel-r-colored-schwa']};
-const notationLabels = {ipa:'Modern IPA', dj:'DJ', kk:'KK', modernBritish:'Modern British', modernAmerican:'Modern American'};
-const notationKeys = ['ipa','dj','kk','modernBritish','modernAmerican'];
+  const slides=['vowel-price','vowel-mouth','vowel-face','vowel-goat'];
+  const stops=['p','b','k','g','t','d','ch','j'].map(k=>'consonant-'+k);
+  let lastState;
+  const tract=window.createTract($('#model'),(t,playing,speed)=>{
+    const control=$('#animate');
+    if(playing!==lastState){
+      const name=playing?'暂停动画':'播放动画';
+      control.innerHTML=icon(playing?'pause':'play');
+      control.setAttribute('aria-label',name);
+      control.title=name;
+      lastState=playing;
+    }
+    $('#timeline').value=Math.round(t*1000);
+    $('#timeline').style.setProperty('--p',t*100+'%');
+    $('#timeline').setAttribute('aria-valuetext',Math.round(t*100)+'%');
+    const id=state.selected;
+    const phase=t<.28?'准备':slides.includes(id)?(t<.46?'起音':t<.91?'滑动':'收音'):stops.includes(id)?(t<.6?'闭塞':'释放'):'发音';
+    if($('#phase').textContent!==phase) $('#phase').textContent=phase;
+    if($('#speed').textContent!==speed+'×')$('#speed').textContent=speed+'×';
+  });
+  $('#animate').onclick=()=>tract.toggle();
+  $('#target').onclick=()=>tract.seek(.38);
+  $('#replay').onclick=()=>tract.select(state.selected,true);
+  $('#timeline').oninput=e=>tract.seek(+e.target.value/1000);
+  $('#speed').onclick=()=>tract.speed();
+  $('#expand').onclick=()=>{
+    if(modal.open){modal.close();return;}
+    $('#stage-slot').style.minHeight=$('#stage-slot').getBoundingClientRect().height+'px';
+    dialog(`/${symbol(state.selected)}/　${sounds[state.selected].name}`,'','cinema');
+    $('#content').append($('#stage'));
+    const viewport=$('#model');
+    viewport.scrollLeft=(viewport.scrollWidth-viewport.clientWidth)/2;
+    const note=document.createElement('p');
+    note.textContent=(viewport.scrollWidth>viewport.clientWidth?'左右滑动查看图中标注。':'')+teaching[state.selected].tongue+'。'+teaching[state.selected].lips+'。';
+    $('#content').append(note);
+  };
 
-let catalog;
-let audioMap;
-let phonemeGuideData;
-let phonemeGuide = {};
-let phonemeAudioDefaults = {};
-let visible = [];
-let currentAudio = null;
-let token = 0;
-let noticeTimer;
-let cancelPending;
-
-const state = {soundA:'', soundB:'', activeSlot:'A', category:'all', position:'all', search:'', reverse:false, notation:'ipa'};
-
-function soundData(soundId) { return catalog?.sounds?.[soundId] || {}; }
-function guideData(soundId) { return phonemeGuide?.[soundId] || {}; }
-function notationFor(soundId, mode = state.notation) {
-  const sound = soundData(soundId);
-  return sound.notations?.[mode] || sound.notations?.modernAmerican || sound.notations?.ipa || soundId;
-}
-function notationMarkup(soundId, mode = state.notation) {
-  if (mode !== 'compare') return `/${esc(notationFor(soundId, mode))}/`;
-  return `<span class="notation-compare-inline">${notationKeys.map((key) => `<span><small>${esc(notationLabels[key])}</small> /${esc(notationFor(soundId, key))}/</span>`).join('')}</span>`;
-}
-function notationRows(soundId) {
-  return notationKeys.map((key) => `<div class="notation-row"><span>${esc(notationLabels[key])}</span><strong>/${esc(notationFor(soundId, key))}/</strong></div>`).join('');
-}
-function legacySoundId(value) {
-  if (!value) return '';
-  if (catalog?.sounds?.[value]) return value;
-  return Object.entries(catalog?.sounds || {}).find(([, sound]) => sound.notations?.ipa === value || sound.notations?.modernAmerican === value)?.[0] || '';
-}
-
-function ensureNavigationUi() {
-  const header = document.querySelector('header');
-  const aboutLink = header?.querySelector('a[href="#about"]');
-  if (header && !header.querySelector('.notation-switcher')) {
-    const tools = document.createElement('div');
-    tools.className = 'header-tools';
-    tools.innerHTML = `<div class="notation-switcher" role="group" aria-label="Notation Display Switcher"><span>Notation Display</span><button data-notation="ipa" aria-pressed="true">Modern IPA</button><button data-notation="dj" aria-pressed="false">DJ</button><button data-notation="kk" aria-pressed="false">KK</button><button data-notation="compare" aria-pressed="false">Compare</button></div><a href="notation-comparison.html">音标体系对照 ↗</a>`;
-    if (aboutLink) {
-      tools.append(aboutLink);
+  const pairCounts=Object.fromEntries(ids.map(id=>[id,withSound(id).length]));
+  function board(){
+    const lesson=state.page==='learn';
+    for(const group of ['vowels','consonants']){
+      const pane=$('#'+group);
+      if(!pane.childElementCount){
+        pane.innerHTML=soundInventory[group].map(id=>`<button data-sound="${id}" class="key"><span class="ipa"></span><small lang="en">${example(id)}</small></button>`).join('');
+      }
+      for(const key of pane.children){
+        const id=key.dataset.sound;
+        const slot=lesson?'':state.a===id?'A':state.b===id?'B':'';
+        const active=lesson?state.selected===id:!!slot;
+        const n=pairCounts[id];
+        key.dataset.choice=slot;
+        key.firstElementChild.textContent=symbol(id);
+        key.setAttribute('aria-pressed',String(active));
+        const label=`/${symbol(id)}/，${example(id)}，${sounds[id].name}，${n} 组词对`;
+        key.setAttribute('aria-label',label);
+        key.title=label;
+      }
+    }
+    $$('[data-notation]').forEach(el=>el.setAttribute('aria-pressed',String(state.notation===el.dataset.notation)));
+    $('#board-note span').textContent=!lesson?`点击音标设置 ${state.slot} 音，选择两个不同的音进行对比`:state.notation==='dj'?'DJ 显示教材常见写法，录音与口形仍按美音示范':'点击音标，查看舌位动画和发音要点';
+  }
+  function lesson(animate){
+    const id=state.selected, data=teaching[id];
+    $('#symbol').innerHTML=`<span>/</span>${symbol(id)}<span>/</span>`;
+    $('#listen').dataset.play=id;
+    $('#sound-name').textContent=sounds[id].name;
+    $('#examples').innerHTML=data.examples.map(e=>`<span>${marked(e)}</span>`).join('<b>·</b>');
+    for(const k of ['tongue','lips','voice','tip'])$('#'+k).textContent=data[k];
+    const partner=partners(id)[0];
+    const p=partner&&pairs.find(p=>matches(p,id,partner));
+    $('#suggestion').innerHTML=p?ordered(p,id).map(w=>`${w} ${phon(keyAt(p,w),'ipa')}`).join(' <span>与</span> '):`用 sheep 和 ship 练习辨音`;
+    const cue=$('#target');
+    const stop=stops.includes(id);
+    cue.hidden=!stop && !/^consonant-(w|y)$/.test(id) && !slides.includes(id);
+    cue.textContent=stop?'看闭塞':'看起音';
+    tract.select(id,animate&&!reduced.matches);
+    printPanel();
+  }
+  function pick(id,fromGrid=false){
+    audio.stop();
+    state.selected=id;
+    if(state.page==='pairs'){
+      const other=state.slot==='A'?state.b:state.a;
+      if(other===id) {
+        notify('这个音已选中。点击 A 或 B 可以切换要替换的音。');
+      } else {
+        state[state.slot.toLowerCase()]=id;
+        state.slot=state.slot==='A'?'B':'A';
+        clearFilters();
+        board();
+        practice();
+        if(state.a&&state.b&&mobile.matches)scrollToPart($('#practice'));
+      }
     } else {
-      const link = document.createElement('a');
-      link.href = '#about';
-      link.textContent = '关于真人录音 ↗';
-      tools.append(link);
+      board();
+      lesson(true);
+      if(fromGrid&&mobile.matches)scrollToPart($('#lesson'));
     }
-    header.append(tools);
+    save();
+    if(auto)audio.playSound(id);
   }
-  const workspace = document.querySelector('.workspace');
-  if (workspace && !document.querySelector('.sound-first-note')) {
-    const note = document.createElement('section');
-    note.className = 'sound-first-note';
-    note.setAttribute('aria-labelledby', 'sound-first-title');
-    note.innerHTML = `<div><div class="eyebrow">SOUND-FIRST, SYMBOL-SECOND</div><h2 id="sound-first-title">Sound ≠ Symbol</h2><p>同一个英语音素，在不同转写传统中可能采用不同符号。不要学习三套声音，而要学习一个 sound，并认识它的不同 labels。</p></div><div class="transcription-key"><p><code>/ /</code> = phonemic transcription · 音位转写，表示语言系统中的对立。</p><p><code>[ ]</code> = phonetic transcription · 语音转写，表示更具体的实际发音。</p><a class="compare-link" href="notation-comparison.html">打开音标体系对照 / Notation Comparison ↗</a></div>`;
-    workspace.before(note);
+  $('#board').onclick=e=>{
+    const sound=e.target.closest('[data-sound]')?.dataset.sound;
+    const mode=e.target.closest('[data-notation]')?.dataset.notation;
+    if(sound)pick(sound,true);
+    if(mode){state.notation=mode; render(); save();}
+  };
+  $('#choose-again').onclick=()=>scrollToPart($('#board'));
+  $('#jump-print').onclick=()=>scrollToPart($('#print'));
+  $('#prev').onclick=()=>pick(ids[(ids.indexOf(state.selected)+ids.length-1)%ids.length]);
+  $('#next').onclick=()=>pick(ids[(ids.indexOf(state.selected)+1)%ids.length]);
+  $('#listen').onclick=()=>listen(state.selected);
+
+  const styles=[
+    ['Text','衬线体','Gentium Plus'],['Book','书刊体','Charis SIL'],['School','教材体','Andika'],
+    ['Sans','无衬线体','Noto Sans'],['Mono','等宽体','Noto Sans Mono'],['Italic','斜体','Noto Serif Italic']
+  ];
+  const extra={
+    fleece:['iː','i:'],goose:['uː','u:'],thought:['ɔː','ɔ:'],lot:['ɑː','ɑ:'],
+    nurse:['ɝː','ɜr','ɜːr'],'r-colored-schwa':['ər','ə(r)'],
+    ch:['t͡ʃ','t͜ʃ','ʧ'],j:['d͡ʒ','d͜ʒ','ʤ'],price:['ai'],mouth:['au']
+  };
+  const longForm={fleece:'iː',goose:'uː',thought:'ɔː',lot:'ɑː'};
+  let specimen, variants;
+  function printPanel(){
+    const id=state.selected, key=id.replace(/^(vowel|consonant)-/,'');
+    variants=[...new Set([symbol(id),...modes.map(mode=>symbol(id,mode)),...extra[key]||[]])];
+    specimen=longForm[key]||symbol(id);
+    $('#spelling').textContent=teaching[id].spelling;
+    $('#variants').innerHTML=variants.length>1?variants.map((v,i)=>`<button class="ipa" data-variant="${i}" title="用六种字体查看 ${v}">${v}</button>`).join(''):'';
+    $('#forms').innerHTML=modes.map((m,i)=>`<span>${['美式 IPA','教材 DJ','KK','常见英式','常见美式'][i]} ${phon(id,m)}</span>`).join('');
+    drawFonts();
   }
-}
-
-function notify(message) {
-  clearTimeout(noticeTimer);
-  $('#status').textContent = message;
-  noticeTimer = setTimeout(() => $('#status').textContent = '', 4500);
-}
-
-function stop() {
-  token += 1;
-  if (cancelPending) { cancelPending(); cancelPending = null; }
-  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  document.querySelectorAll('.play').forEach((button) => {
-    button.textContent = '▶';
-    button.removeAttribute('aria-busy');
-  });
-  document.querySelectorAll('.phoneme-btn').forEach((button) => {
-    button.classList.remove('is-playing');
-    button.removeAttribute('aria-busy');
-  });
-  document.querySelectorAll('.guide-play').forEach((button) => {
-    button.classList.remove('is-playing');
-    button.removeAttribute('aria-busy');
-  });
-}
-
-function assets(word) {
-  const asset = audioMap?.[word];
-  return asset ? [asset, ...(asset.alternatives || [])].filter((item) => item.status === 'licensed' && item.kind === 'human' && item.accent === 'en-US' && item.url && item.licenseUrl && item.speaker) : [];
-}
-
-function soundAssets(soundId) {
-  const guide = guideData(soundId);
-  const sampleFile = guide?.sampleFile || guide?.audioFile || (guide?.sampleUrl ? 'Sounds American phonemes.mp3' : null);
-  if (!sampleFile) return [];
-  const file = sampleFile.replace(/ /g, '_');
-  const encodedFile = encodeURIComponent(file);
-  const source = guide.source || phonemeAudioDefaults.source || 'Wikimedia Commons';
-  const license = guide.license || phonemeAudioDefaults.license || 'CC BY-SA 3.0';
-  const licenseUrl = guide.licenseUrl || phonemeAudioDefaults.licenseUrl || 'https://creativecommons.org/licenses/by-sa/3.0/';
-  const isSprite = Boolean(guide.sampleUrl);
-  return [{
-    status:'licensed',
-    kind:isSprite ? 'human-phoneme-sprite' : guide.sampleType === 'word-context' ? 'human-phoneme-context' : 'human-phoneme',
-    accent:guide.accent || phonemeAudioDefaults.accent || 'phonetic reference',
-    speaker:guide.speaker || phonemeAudioDefaults.speaker || 'Wikimedia Commons contributor',
-    source,
-    sourcePage:guide.sampleSourcePage || `https://commons.wikimedia.org/wiki/File:${encodedFile}`,
-    url:guide.sampleUrl || `https://commons.wikimedia.org/wiki/Special:Redirect/file/${encodedFile}`,
-    license,
-    licenseUrl,
-    changes:guide.changes || phonemeAudioDefaults.changes || 'None; original recording',
-    sampleNote:guide.sampleNote || '',
-    sampleWord:guide.sampleWord || '',
-    samplePosition:guide.samplePosition || '',
-    offset:Number.isFinite(guide.sampleStart) ? guide.sampleStart : null,
-    clipDuration:Number.isFinite(guide.sampleDuration) ? guide.sampleDuration : null,
-    checkedAt:phonemeAudioDefaults.checkedAt || '2026-09-09',
-  }];
-}
-
-function soundChoices(soundId) {
-  const direct = soundAssets(soundId);
-  if (direct.length) return {choices:direct, exampleWord:null};
-  const exampleWord = guideData(soundId)?.exampleWord;
-  return {choices:exampleWord ? assets(exampleWord) : [], exampleWord};
-}
-
-function isReady(pair) { return pair.wordIds.every((word) => assets(word).length > 0); }
-
-function pairDiff(pair) {
-  const [left, right] = pair.wordIds.map((id) => catalog.words[id].sound_ids);
-  if (left.length !== right.length) return null;
-  const differences = [];
-  left.forEach((soundId, index) => { if (soundId !== right[index]) differences.push(index); });
-  return differences.length === 1 ? {index:differences[0], left:left[differences[0]], right:right[differences[0]]} : null;
-}
-
-function selectedPair(pair) {
-  if (!state.soundA || !state.soundB || state.soundA === state.soundB) return false;
-  const diff = pairDiff(pair);
-  if (!diff) return false;
-  return new Set([diff.left, diff.right]).size === 2 && new Set([diff.left, diff.right]).has(state.soundA) && new Set([diff.left, diff.right]).has(state.soundB);
-}
-
-function pairCategory(pair) {
-  const contrast = catalog.contrasts.find((item) => item.id === pair.contrastId);
-  return contrast?.category || 'all';
-}
-
-function countForSound(soundId) {
-  return catalog.pairs.filter((pair) => {
-    const diff = pairDiff(pair);
-    return diff && isReady(pair) && (diff.left === soundId || diff.right === soundId);
-  }).length;
-}
-
-function renderPicker() {
-  const inventory = catalog.soundInventory || fallbackInventory;
-  for (const [id, list] of [['consonants', inventory.consonants], ['vowels', inventory.vowels]]) {
-    const container = $(`#${id}`);
-    container.innerHTML = list.filter((soundId) => !soundData(soundId).hidden).map((soundId) => {
-      const selectedA = state.soundA === soundId;
-      const selectedB = state.soundB === soundId;
-      const selected = selectedA || selectedB;
-      const classes = ['phoneme-btn'];
-      if (!countForSound(soundId)) classes.push('unavailable');
-      if (selectedA) classes.push('slot-a');
-      if (selectedB) classes.push('slot-b');
-      const label = `${notationFor(soundId)}${selectedA ? '，音素 A' : ''}${selectedB ? '，音素 B' : ''}，${countForSound(soundId)} 组词对`;
-      return `<button class="${classes.join(' ')}" data-sound-id="${esc(soundId)}" aria-pressed="${selected}" aria-label="点击选择并播放 /${esc(notationFor(soundId))}/；${esc(label)}" title="点击选择并播放 /${esc(notationFor(soundId))}/"><span class="picker-notation">${notationMarkup(soundId)}</span><small class="phoneme-count">${countForSound(soundId)}</small><em class="phoneme-play" aria-hidden="true">▶</em></button>`;
+  function fontChoice(font){
+    return `<span class="sample" style="font-family:'Studio ${font}';--length:${Math.max(2,Array.from(specimen).length)}">${specimen}</span>`;
+  }
+  function drawFonts(){
+    $$('[data-variant]').forEach(el=>el.setAttribute('aria-pressed',String(specimen===variants[el.dataset.variant])));
+    $('#fonts').innerHTML=styles.map(([font,label,origin],idx)=>`<button data-font="${idx}" title="放大查看 ${origin}">${fontChoice(font)}<small>${label}</small><span lang="en">${origin}</span></button>`).join('');
+  }
+  function magnify(index=0){
+    const [font,label,origin]=styles[index];
+    const colon=variants.some(v=>v.endsWith(':'));
+    const vowel=variants.find(v=>v.endsWith(':'))?.slice(0,-1);
+    const info=colon?`<div class="lengths">${[[vowel+'ː','IPA 长音号','ː　U+02D0'],[vowel+':','普通冒号排法',':　U+003A'],[vowel+'ˑ','半长号，时长不同','ˑ　U+02D1']].map(([char,desc,code])=>`<div><strong style="font-family:'Studio ${font}'">${char}</strong>${desc}<small>${code}</small></div>`).join('')}</div><p>正式标注长音用 <b>ː</b>，它和普通冒号 <b>:</b> 是两个不同的字符。只有一个小三角的 <b>ˑ</b> 表示半长。</p>`:'';
+    const body=`<div class="type-choice">${styles.map(([,label],i)=>`<button aria-pressed="${i===index}" data-font="${i}">${label}</button>`).join('')}</div>
+      <div class="enlarged">${fontChoice(font)}<span>${label} · ${origin}</span></div>
+      <div class="type-choice">${variants.map((v,i)=>`<button data-variant="${i}" class="ipa" aria-pressed="${v===specimen}">${v}</button>`).join('')}</div>
+      <p>${esc(teaching[state.selected].spelling)}</p>${info}
+      <button class="link" id="copy-symbol">${icon('copy')}复制符号 ${specimen}</button>`;
+    if(!modal.open) dialog('放大辨认',body,'typography');
+    else $('#content').innerHTML=body;
+    $('#content').dataset.fontIndex=index;
+    $('#copy-symbol').onclick=()=>copy(specimen,'已复制 '+specimen);
+  }
+  $('#magnify').onclick=()=>magnify();
+  function switchType(e){
+    const btn=e.target.closest('button');
+    if(!btn)return;
+    if(btn.hasAttribute('data-font'))magnify(+btn.dataset.font);
+    if(btn.hasAttribute('data-variant')){
+      specimen=variants[+btn.dataset.variant];
+      drawFonts();
+      if(modal.open)magnify(+$('#content').dataset.fontIndex);
+    }
+  }
+  $('#print').addEventListener('click',switchType);
+  $('#content').addEventListener('click',switchType);
+  function table(kind='all'){
+    $$('[data-kind]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.kind===kind)));
+    $('#rows').innerHTML=ids.filter(id=>kind==='all'||sounds[id].category===kind).map(id=>`<tr><th scope="row"><button data-play="${id}">${icon('volume')}${example(id)}</button></th>${modes.map(mode=>`<td class="${symbol(id,mode)!==symbol(id,'ipa')?'diff':''}">${phon(id,mode)}</td>`).join('')}<td><button data-learn="${id}" class="link">查看${icon('right')}</button></td></tr>`).join('');
+  }
+  $$('[data-kind]').forEach(el=>el.onclick=()=>table(el.dataset.kind));
+  const link=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  function about(guide){
+    dialog(guide?'使用帮助':'真人录音与资料来源',`${guide?`<h3>听一个音</h3><p>点音标听美式真人示范。拖动动画进度条可以停在任意舌位，点 1× 切换半速。粉色表示舌头，蓝色虚线表示气流方向。动画为放慢的侧面示意，左下角是正面唇形，实际发音时长以录音为准。</p>
+    <h3>读懂不同写法</h3><p>切换 IPA、DJ 和 KK 可以看同一例词常见的标音，声音始终示范美音。/ / 标音位，[ ] 记录更具体的发音。这里的 DJ 采用常见英式教材写法，KK 采用美式写法。口音和版本可能不同，请结合例词与书前说明。</p>
+    <h3>练一组词对</h3><p>在词对练习中点 A 或 B，再从音标表中选一个音。可以单听，也可以顺序连播。搜索和位置筛选只作用于当前词对。</p>`:''}
+    <h3>音素与单词录音</h3>
+    <p>40 个音素来自 ${link('https://soundsamerican.net/','Sounds American')} 的 General American 音标图，按原始音频的时间段播放，未剪辑。${link('https://creativecommons.org/licenses/by-nc-nd/4.0/','CC BY-NC-ND 4.0')}，仅限非商业使用。${link('https://soundsamerican.net/article/terms_of_use','使用条款')}</p>
+    <p>${pairs.length} 组词对使用 Wikimedia Commons 的真人美音。点击每个词下方的「来源」可看到作者和许可。录音需要联网，尚未逐条人工听审。</p>
+    <h3>标音与发音参考</h3><p>${link('https://www.internationalphoneticassociation.org/content/ipa-chart','国际音标表')} · ${link('https://dictionary.cambridge.org/help/phonetics.html','剑桥词典')} · ${link('https://iastate.pressbooks.pub/teachingpronunciation/chapter/chapter-3-vowels/','元音')} · ${link('https://iastate.pressbooks.pub/teachingpronunciation/chapter/4-consonants/','辅音')} · ${link('https://doi.org/10.6519/TJL.2014.12(1).2','DJ 与 KK')}。</p>
+    <p>透视图为教学示意，只选取一种常见动作。不同说话人的实际舌位会有差别，尤其是美式 r 音。本站保留原有 40 个常用音素。</p>
+    <h3>字体</h3><p>本地字体子集取自 ${styles.map(s=>s[2]).join('、')}，采用 ${link('https://openfontlicense.org/','SIL OFL 1.1')} 许可。</p>`);
+  }
+  $('#help').onclick=()=>about(true);
+  $('#about').onclick=()=>about(false);
+  async function copy(text,done){
+    try{ await navigator.clipboard.writeText(text); }
+    catch{
+      const area=document.createElement('textarea');
+      area.value=text;
+      (modal.open?modal:document.body).append(area);
+      area.select();
+      const ok=document.execCommand('copy'); area.remove();
+      if(!ok){notify('浏览器未允许复制，请手动选择文字'); return;}
+    }
+    if(modal.open)$('#copy-symbol').textContent=done;
+    else notify(done);
+  }
+  let visible=[];
+  function ordered(pair,firstSound=state.a){
+    const list=pair.wordIds;
+    return keyAt(pair,list[0])===firstSound?list:list.slice().reverse();
+  }
+  function transcription(id,changedIndex){
+    const w=words[id];
+    return '/'+w.sound_ids.map((k,i)=>{
+      const sym=symbol(k,'ipa');
+      return (i===w.stressIndex?'ˈ':'')+(i===changedIndex?`<mark>${sym}</mark>`:sym);
+    }).join('')+'/';
+  }
+  function source(id){
+    const a=audio.assets(id)[0];
+    dialog(`${words[id].text} ${transcription(id)} · 录音来源`,`<p>${esc(words[id].meaning)}</p><h3>作者与口音</h3><p>${esc(a.speaker)} · ${esc(a.accent)}</p>
+    <h3>原始文件与许可</h3><p>${link(a.sourcePage,a.source)}　${link(a.licenseUrl,a.license)}</p>
+    <p>直接播放原始录音，未作修改。许可信息核对于 ${esc(a.checkedAt)}，逐条听感审核待完成。</p>`);
+  }
+  function chips(a){
+    return (partners(a).length?partners(a).map(b=>[a,b]):[['vowel-fleece','vowel-kit'],['consonant-l','consonant-r'],['consonant-s','consonant-sh']])
+      .map(([a,b])=>`<button data-quick="${a},${b}">${phon(a)} ↔ ${phon(b)}</button>`).join('');
+  }
+  function wordCard(id,p){
+    const w=words[id];
+    return `<div class="word"><div class="row"><h3>${esc(w.text)}</h3><button class="icon" data-word="${id}" aria-label="播放 ${esc(w.text)}">${icon('volume')}</button></div>
+    <div class="ipa">${transcription(id,p.changedIndex)}</div><span>${esc(w.meaning)}</span> <button class="source" data-source="${id}">来源${icon('external')}</button></div>`;
+  }
+  function results(){
+    const s=state, ready=s.a&&s.b;
+    const list=ready?pairs.filter(p=>matches(p,s.a,s.b)):[];
+    visible=list.filter(p=>(s.position==='all'||s.position===p.position)&&
+      (s.category==='all'||contrasts.find(c=>c.id===p.contrastId)?.category===s.category)&&
+      p.wordIds.some(w=>(w+' '+words[w].meaning).toLowerCase().includes(s.search.trim().toLowerCase())));
+    $('#count').textContent=`${visible.length} 组词对 · 真人美音 IPA`;
+    $('#copy').disabled=!visible.length;
+    $('#cards').innerHTML=visible.map((p,n)=>{
+      const ids=ordered(p);
+      return `<article class="pair"><div class="row spread"><span>${String(n+1).padStart(2,'0')}　${positions[p.position]}</span>
+      <button data-sequence="${ids.join(',')}" class="link">${icon('play')}A → B 连播</button></div><div class="pair-words">${ids.map(id=>wordCard(id,p)).join('')}</div></article>`;
     }).join('');
+    $('#empty').hidden=!!visible.length;
+    $('#empty strong').textContent=!ready?'可以从这些组合开始':list.length?'当前筛选没有结果':'这两个音暂无录音齐全的词对，试试以下组合';
+    $('.chips').innerHTML=list.length?'<button data-reset>清除筛选</button>':chips(s.a||s.b);
   }
-  for (const [id, soundId, slot] of [['slot-a',state.soundA,'A'],['slot-b',state.soundB,'B']]) {
-    const button = $(`#${id}`);
-    button.classList.toggle('active', state.activeSlot === slot);
-    button.setAttribute('aria-pressed', String(state.activeSlot === slot));
-    button.querySelector('strong').innerHTML = soundId ? notationMarkup(soundId) : '—';
+  function practice(){
+    const {a,b,slot}=state;
+    const ready=a&&b;
+    for(const [name,id] of [['A',a],['B',b]]){
+      const el=$(`[data-slot="${name}"]`);
+      el.setAttribute('aria-pressed',String(name===slot));
+      el.innerHTML=`<b>${name}</b>${id?phon(id):'<small>选择音标</small>'}${id?icon('volume'):''}`;
+    }
+    $('#swap').disabled=!ready;
+    const c=contrasts.find(c=>c.sound_ids.includes(a)&&c.sound_ids.includes(b));
+    $('#hint').textContent=ready?(c?.hint||'点击 A 或 B，再从音标表选一个音进行替换。'):`请在音标表中选择 ${slot} 音。`;
+    $('#duo').hidden=!ready;
+    $('#compare-points').innerHTML=ready?[a,b].map(id=>`<div><button class="link" data-learn="${id}">${phon(id)}查看透视图 ${icon('right')}</button>${['tongue','lips','voice'].map(k=>`<p>${esc(teaching[id][k])}</p>`).join('')}</div>`).join(''):'';
+    for(const id of ['search','category','position'])$('#'+id).value=state[id];
+    results();
   }
-  document.querySelectorAll('[data-notation]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.notation === state.notation)));
-}
-
-function hintForSelection() {
-  if (!state.soundA || !state.soundB) return '从上方音标图中选择音素 A 和音素 B。';
-  const contrast = catalog.contrasts.find((item) => new Set(item.sound_ids).size === 2 && item.sound_ids.includes(state.soundA) && item.sound_ids.includes(state.soundB));
-  return contrast?.hint || '词库会按这两个音素的实际位置寻找只差一个音的词对。';
-}
-
-function guideCard(soundId, slot) {
-  const sound = soundData(soundId);
-  const guide = guideData(soundId);
-  const choice = soundChoices(soundId);
-  const hasAudio = choice.choices.length > 0;
-  const contextSample = choice.choices[0]?.kind === 'human-phoneme-context';
-  const spriteSample = choice.choices[0]?.kind === 'human-phoneme-sprite';
-  const contextWord = choice.choices[0]?.sampleWord || guide.sampleWord;
-  const audioLabel = choice.exampleWord
-    ? `播放示例词 ${choice.exampleWord}`
-    : spriteSample
-      ? '播放真人音素样本'
-    : contextSample && contextWord
-      ? `播放真人 ${contextWord} 样本`
-      : '播放音素样本';
-  const sourceNote = choice.exampleWord
-    ? `暂无合适的孤立音素样本，使用真人示例词 “${choice.exampleWord}” 播放。`
-    : hasAudio
-      ? `${choice.choices[0].sampleNote || '孤立音素样本'} · ${choice.choices[0].source || phonemeAudioDefaults.source || 'Wikimedia Commons'} · ${choice.choices[0].license || phonemeAudioDefaults.license || 'CC BY-SA 3.0'}`
-      : '暂未找到可播放的真人音频。';
-  const sourceLink = hasAudio && choice.choices[0].sourcePage
-    ? ` <a href="${esc(choice.choices[0].sourcePage)}" target="_blank" rel="noopener">查看来源 ↗</a>${spriteSample ? ' <a href="https://soundsamerican.net/article/terms_of_use" target="_blank" rel="noopener">许可条款 ↗</a>' : ''}`
-    : '';
-  const speakerNote = hasAudio && choice.choices[0].speaker ? ` · ${choice.choices[0].speaker}` : '';
-  return `<article class="guide-card" data-sound-id="${esc(soundId)}"><div class="guide-top"><div><span class="guide-slot">${esc(slot)} · ${esc(soundId)}</span><h3>${notationMarkup(soundId)}</h3><p class="guide-name">${esc(sound.lexical_set || guide.name || '发音说明')}</p></div><button class="guide-play" data-guide-sound="${esc(soundId)}" ${hasAudio ? '' : 'disabled'} aria-label="${esc(audioLabel)}">▶ ${esc(audioLabel)}</button></div><p class="guide-summary">${esc(guide.summary || sound.summary || '')}</p><section class="notation-comparison" aria-label="Notation Comparison"><h4>Notation Comparison</h4><div class="notation-grid">${notationRows(soundId)}</div></section><dl class="guide-facts"><dt>舌位</dt><dd>${esc(guide.tongue || '保持自然放松')}</dd><dt>嘴形</dt><dd>${esc(guide.lips || '保持自然')}</dd><dt>开口</dt><dd>${esc(guide.jaw || '中等开口')}</dd><dt>部位</dt><dd>${esc(guide.place || '口腔')}</dd><dt>声带</dt><dd>${esc(guide.voice || '根据音素调整')}</dd><dt>方式</dt><dd>${esc(guide.manner || '气流连续')}</dd></dl><p class="guide-source-note">${esc(sourceNote + speakerNote)}${sourceLink}</p></article>`;
-}
-
-function renderArticulation(hasSelection) {
-  const panel = $('#articulation');
-  if (!panel) return;
-  if (!hasSelection) {
-    panel.hidden = true;
-    panel.open = false;
-    return;
+  function clearFilters(){Object.assign(state,{search:'',category:'all',position:'all'});}
+  function updatePractice(){
+    audio.stop(); board(); practice(); save();
   }
-  panel.hidden = false;
-  const soundIds = state.reverse ? [state.soundB, state.soundA] : [state.soundA, state.soundB];
-  $('#articulation-content').innerHTML = `<p class="guide-intro">把注意力放在舌位、唇形和声带的变化上；详情里的 ▶ 也可以单独播放这个 sound。</p><div class="guide-grid">${guideCard(soundIds[0], '音素 A') }<div class="guide-bridge" aria-hidden="true"><b>↔</b><small>听出动作差异</small></div>${guideCard(soundIds[1], '音素 B')}</div>`;
-}
-
-function save() {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(state)) params.set(key, String(value));
-  history.replaceState(null, '', `?${params}`);
-}
-
-function highlightedIpa(word, pair, mode = state.notation) {
-  const diff = pairDiff(pair);
-  return word.sound_ids.map((soundId, index) => `${index === word.stressIndex ? 'ˈ' : ''}${diff && index === diff.index ? `<mark>${esc(notationFor(soundId, mode))}</mark>` : esc(notationFor(soundId, mode))}`).join('');
-}
-
-function wordNotationMarkup(word, pair) {
-  if (state.notation !== 'compare') return `/${highlightedIpa(word, pair)}/`;
-  return `<span class="word-notation-line"><small>IPA</small> /${highlightedIpa(word, pair, 'ipa')}/</span><span class="word-notation-line"><small>Modern American</small> /${highlightedIpa(word, pair, 'modernAmerican')}/</span>`;
-}
-
-function plainWordNotation(word, mode = state.notation) {
-  return word.sound_ids.map((soundId, index) => `${index === word.stressIndex ? 'ˈ' : ''}${notationFor(soundId, mode)}`).join('');
-}
-
-function wordCopyNotation(word, pair) {
-  if (state.notation !== 'compare') return `/${plainWordNotation(word)}/`;
-  return `/${plainWordNotation(word, 'ipa')}/ [Modern American /${plainWordNotation(word, 'modernAmerican')}/]`;
-}
-
-function render() {
-  stop();
-  save();
-  renderPicker();
-  const hasSelection = state.soundA && state.soundB && state.soundA !== state.soundB;
-  const footerStats = $('#footer-stats');
-  if (footerStats) footerStats.textContent = `${catalog.pairs.filter(isReady).length} 组真人录音词对 · ${Object.values(catalog.soundInventory || {}).flat().length} 个可选音素`;
-  $('#practice').hidden = !hasSelection;
-  renderArticulation(hasSelection);
-  $('#contrast-title').textContent = hasSelection ? (state.reverse ? `/${notationFor(state.soundB)}/ ↔ /${notationFor(state.soundA)}/` : `/${notationFor(state.soundA)}/ ↔ /${notationFor(state.soundB)}/`) : state.soundA ? `/${notationFor(state.soundA)}/ ↔ 选择第二个音` : '先选择两个音素';
-  $('#hint').textContent = hintForSelection();
-  visible = hasSelection ? catalog.pairs.filter((pair) => {
-    const matchesCategory = state.category === 'all' || pairCategory(pair) === state.category;
-    const matchesPosition = state.position === 'all' || pair.position === state.position;
-    const matchesSearch = pair.wordIds.some((word) => `${word} ${catalog.words[word].meaning}`.toLowerCase().includes(state.search.trim().toLowerCase()));
-    return selectedPair(pair) && isReady(pair) && matchesCategory && matchesPosition && matchesSearch;
-  }) : [];
-  $('#count').textContent = hasSelection ? `${visible.length} 组词对 · 全部为真人美音` : '等待选择两个音素';
-  $('#cards').innerHTML = visible.map((pair, index) => {
-    const ids = state.reverse ? [...pair.wordIds].reverse() : pair.wordIds;
-    const category = pairCategory(pair);
-      return `<article class="pair"><div class="pair-top"><span>${String(index + 1).padStart(2,'0')}　${positionLabels[pair.position]} · ${categoryLabels[category]}</span><button data-sequence="${esc(pair.id)}" ${isReady(pair) ? '' : 'disabled'} aria-label="连播 ${esc(ids.join(' 然后 '))}">▶ A → B 连播</button></div><div class="pair-words">${ids.map((id) => {
-      const word = catalog.words[id];
-      const asset = assets(id)[0];
-      return `<div class="word"><div class="word-main"><div><h3>${esc(word.text)}</h3><div class="ipa">${wordNotationMarkup(word, pair)}</div></div><button class="play" data-word="${esc(id)}" ${asset ? '' : 'disabled'} aria-label="播放 ${esc(id)} 真人美音">▶</button></div><div class="meaning">${esc(word.meaning)}</div><span class="badge ${asset ? '' : 'missing'}">${asset ? '真人 · US' : '待补录'}</span><button class="source" data-source="${esc(id)}">${asset ? '来源与许可 ↗' : '查看缺口 ↗'}</button></div>`;
-    }).join('')}</div></article>`;
-  }).join('');
-  $('#empty').hidden = visible.length > 0 || !hasSelection;
-  $('#copy').disabled = visible.length === 0;
-  document.querySelectorAll('[data-position]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.position === state.position)));
-}
-
-function playAsset(asset, myToken, label) {
-  return new Promise((resolve, reject) => {
-    const audio = new Audio();
-    currentAudio = audio;
-    let done = false;
-    let segmentTimer = null;
-    const finish = (error) => {
-      if (done) return;
-      done = true;
-      clearTimeout(timeout);
-      clearTimeout(segmentTimer);
-      audio.onended = null;
-      audio.onerror = null;
-      audio.onplaying = null;
-      audio.onloadedmetadata = null;
-      if (currentAudio === audio) currentAudio = null;
-      cancelPending = null;
-      error ? reject(error) : resolve();
-    };
-    const timeout = setTimeout(() => { audio.pause(); finish(new Error('timeout')); }, 15000);
-    cancelPending = () => { audio.pause(); finish(new Error('cancelled')); };
-    audio.onended = () => finish();
-    audio.onerror = () => finish(new Error('media'));
-    audio.onplaying = () => { if (myToken !== token) { audio.pause(); return; } notify(`正在播放 ${label} · 真人音频`); };
-    const start = () => {
-      if (done) return;
-      if (Number.isFinite(asset.offset)) {
-        try { audio.currentTime = asset.offset; } catch (error) { finish(error); return; }
-      }
-      audio.play().catch(finish);
-      if (Number.isFinite(asset.clipDuration) && asset.clipDuration > 0) {
-        segmentTimer = setTimeout(() => { audio.pause(); finish(); }, asset.clipDuration * 1000 + 80);
-      }
-    };
-    audio.onloadedmetadata = Number.isFinite(asset.offset) ? start : null;
-    audio.preload = 'auto';
-    audio.src = asset.url;
-    if (!Number.isFinite(asset.offset)) start();
+  $('#practice').onclick=e=>{
+    const btn=e.target.closest('button');
+    if(!btn)return;
+    const {word,source:id,sequence,slot,quick}=btn.dataset;
+    if(slot){
+      state.slot=slot;
+      const val=state[slot.toLowerCase()];
+      updatePractice();
+      if(val&&auto)audio.playSound(val);
+      if(mobile.matches)scrollToPart($('#board'));
+    }
+    if(word){
+      if(audio.current()?.type==='word'&&audio.current().id===word) audio.stop();
+      else audio.playWords([word]);
+    }
+    if(sequence)audio.playWords(sequence.split(','));
+    if(id)source(id);
+    if(quick){[state.a,state.b]=quick.split(',');state.slot='A';clearFilters();updatePractice();}
+    if(btn.hasAttribute('data-reset')||btn.id==='reset'){clearFilters();updatePractice();}
+  };
+  $('#swap').onclick=()=>{[state.a,state.b]=[state.b,state.a];updatePractice();};
+  $('#clear-pair').onclick=()=>{
+    Object.assign(state,{a:'',b:'',slot:'A'});clearFilters();updatePractice();
+    if(mobile.matches)scrollToPart($('#board'));
+  };
+  $('#copy').onclick=()=>copy(visible.map(p=>ordered(p).map(w=>`${w} ${transcription(w)}`).join(' ↔ ')).join('\n'),`已复制 ${visible.length} 组词对`);
+  for(const id of ['search','category','position'])$('#'+id).oninput=e=>{
+    audio.stop();state[id]=e.target.value;results();save();
+  };
+  function render(){
+    audio.stop();
+    const active=state.page;
+    document.title=`${viewTitles[active]} · Emma’s Minimal Pairs Studio`;
+    $$('[data-page]').forEach(btn=>{
+      if(btn.dataset.page===active)btn.setAttribute('aria-current','page');
+      else btn.removeAttribute('aria-current');
+    });
+    document.body.dataset.view=active;
+    $('#workspace').hidden=active==='compare';
+    $('#lesson').hidden=$('#launch').hidden=$('#print').hidden=active!=='learn';
+    $('#practice').hidden=active!=='pairs';
+    $('#comparison').hidden=active!=='compare';
+    if(active!=='learn')tract.pause();
+    if(active==='compare'){table();return;}
+    board();
+    if(active==='learn')lesson(false);
+    else practice();
+  }
+  function go(page,fromLesson=false){
+    if(page==='pairs'&&(fromLesson||!state.a||!state.b)){
+      const a=state.selected, b=partners(a)[0];
+      state.a=b?a:first;
+      state.b=b||ids[1];
+      state.slot='A';clearFilters();
+    }
+    state.page=page;save(true);render();
+    if(mobile.matches&&page==='pairs'&&state.a&&state.b)scrollToPart($('#practice'));
+    else window.scrollTo(0,0);
+  }
+  $('#launch').onclick=()=>go('pairs',true);
+  $$('[data-page]').forEach(el=>el.onclick=()=>{if(state.page!==el.dataset.page)go(el.dataset.page);});
+  document.addEventListener('click',e=>{
+    const id=e.target.closest('[data-learn]')?.dataset.learn;
+    if(id){
+      state.selected=id;
+      go('learn');
+      if(mobile.matches)scrollToPart($('#lesson'));
+    }
+    const play=e.target.closest('#rows [data-play]');
+    if(play)listen(play.dataset.play);
   });
-}
-
-async function playWord(word, myToken) {
-  const choices = assets(word);
-  if (!choices.length) throw new Error('missing');
-  for (let index = 0; index < choices.length; index += 1) {
-    if (myToken !== token) throw new Error('cancelled');
-    try {
-      document.querySelectorAll(`[data-word="${CSS.escape(word)}"]`).forEach((button) => { button.textContent = '◼'; button.setAttribute('aria-busy', 'true'); });
-      await playAsset(choices[index], myToken, word);
-      return;
-    } catch (error) {
-      if (myToken !== token || index === choices.length - 1) throw error;
-    } finally {
-      document.querySelectorAll(`[data-word="${CSS.escape(word)}"]`).forEach((button) => { button.textContent = '▶'; button.removeAttribute('aria-busy'); });
+  window.onpopstate=()=>{if(modal.open)modal.close();state=fromURL();render();};
+  render();
+  if(mobile.matches && location.hash!=='#about'){
+    const linkedLesson=state.page==='learn'&&(state.a||state.b||new URLSearchParams(location.search).has('focus'));
+    if(linkedLesson||state.page==='pairs'&&state.a&&state.b){
+      requestAnimationFrame(()=>$(linkedLesson?'#lesson':'#practice').scrollIntoView({block:'start'}));
     }
   }
-}
-
-async function playSound(soundId) {
-  stop();
-  const myToken = token;
-  const choice = soundChoices(soundId);
-  const symbol = notationFor(soundId);
-  if (!choice.choices.length) {
-    notify(`/${symbol}/ 暂无可播放的真人音频`);
-    return;
-  }
-  const selector = `[data-sound-id="${CSS.escape(soundId)}"],[data-guide-sound="${CSS.escape(soundId)}"]`;
-  document.querySelectorAll(selector).forEach((button) => { button.classList.add('is-playing'); button.setAttribute('aria-busy', 'true'); });
-  try {
-    for (const asset of choice.choices) {
-      if (myToken !== token) return;
-      const label = choice.exampleWord ? `/${symbol}/ · 示例词 ${choice.exampleWord}` : `/${symbol}/ · 音素样本`;
-      try {
-        await playAsset(asset, myToken, label);
-        if (myToken === token) notify(choice.exampleWord ? `/${symbol}/ 使用真人示例词 ${choice.exampleWord}` : `/${symbol}/ 音素样本播放完成`);
-        return;
-      } catch (error) {
-        if (myToken !== token || asset === choice.choices.at(-1)) throw error;
-      }
-    }
-  } catch (error) {
-    if (myToken === token && error.message !== 'cancelled') notify(`/${symbol}/ 音频暂时无法播放，请重试或查看来源。`);
-  } finally {
-    document.querySelectorAll(selector).forEach((button) => { button.classList.remove('is-playing'); button.removeAttribute('aria-busy'); });
-  }
-}
-
-async function run(words) {
-  stop();
-  const myToken = token;
-  try {
-    for (const word of words) { if (myToken !== token) return; await playWord(word, myToken); }
-    if (myToken === token) notify('播放完成');
-  } catch (error) {
-    if (myToken === token && error.message !== 'cancelled') notify('录音暂时无法播放，请重试或打开「来源与许可」。');
-  }
-}
-
-function showSource(word) {
-  const wordData = catalog.words[word];
-  const primary = audioMap[word];
-  const approved = assets(word);
-  $('#source-content').innerHTML = `<h3>${esc(wordData.text)} /${esc(wordData.ipa)}/</h3>` + (approved.length ? `<dl><dt>录音作者 / 口音</dt><dd>${esc(primary.speaker)} · ${esc(primary.accent)}</dd><dt>文件来源</dt><dd><a href="${esc(primary.sourcePage)}" target="_blank" rel="noopener">${esc(primary.source)} · 原始文件页面 ↗</a></dd><dt>许可</dt><dd><a href="${esc(primary.licenseUrl)}" target="_blank" rel="noopener">${esc(primary.license)}</a></dd><dt>修改情况</dt><dd>${esc(primary.changes)}</dd><dt>审核记录</dt><dd>来源与许可已核对（${esc(primary.checkedAt)}）；逐条听感审核待完成。</dd></dl>` : '<p>尚无已核准的真人美音录音。这个词已列入补录清单。</p><p>维护者可在 audio-map.json 中补充经许可核对的录音；本页不会使用合成语音代替。</p>');
-  $('#source-dialog').showModal();
-}
-
-ensureNavigationUi();
-
-function reset() {
-  Object.assign(state, {soundA:'', soundB:'', activeSlot:'A', category:'all', position:'all', search:'', reverse:false});
-  $('#search').value = '';
-  $('#category').value = 'all';
-  render();
-}
-
-function chooseSound(soundId) {
-  const wasComplete = Boolean(state.soundA && state.soundB && state.soundA !== state.soundB);
-  if (state.activeSlot === 'A') {
-    if (soundId === state.soundB) { notify('音素 A 与 B 需要不同'); return; }
-    state.soundA = soundId;
-    state.activeSlot = 'B';
-  } else {
-    if (soundId === state.soundA) { notify('音素 A 与 B 需要不同'); return; }
-    state.soundB = soundId;
-    state.activeSlot = 'A';
-  }
-  const becomesComplete = Boolean(state.soundA && state.soundB && state.soundA !== state.soundB) && !wasComplete;
-  render();
-  if (becomesComplete) requestAnimationFrame(() => $('#practice')?.scrollIntoView({behavior:'smooth', block:'start'}));
-}
-
-$('#consonants').onclick = (event) => { const button = event.target.closest('[data-sound-id]'); if (button) { chooseSound(button.dataset.soundId); playSound(button.dataset.soundId); } };
-$('#vowels').onclick = (event) => { const button = event.target.closest('[data-sound-id]'); if (button) { chooseSound(button.dataset.soundId); playSound(button.dataset.soundId); } };
-document.querySelectorAll('[data-notation]').forEach((button) => { button.onclick = () => { state.notation = button.dataset.notation; render(); }; });
-$('#slot-a').onclick = () => { state.activeSlot = 'A'; renderPicker(); };
-$('#slot-b').onclick = () => { state.activeSlot = 'B'; renderPicker(); };
-$('#clear-selection').onclick = () => { state.soundA = ''; state.soundB = ''; state.activeSlot = 'A'; render(); };
-document.querySelectorAll('[data-position]').forEach((button) => { button.onclick = () => { state.position = button.dataset.position; render(); }; });
-$('#search').oninput = (event) => { state.search = event.target.value; render(); };
-$('#category').onchange = (event) => { state.category = event.target.value; render(); };
-$('#swap').onclick = () => { if (!state.soundA || !state.soundB) return; [state.soundA, state.soundB] = [state.soundB, state.soundA]; render(); };
-$('#articulation').onclick = (event) => { const button = event.target.closest('[data-guide-sound]'); if (button) playSound(button.dataset.guideSound); };
-$('#cards').onclick = (event) => {
-  const wordButton = event.target.closest('[data-word]');
-  const sourceButton = event.target.closest('[data-source]');
-  const sequenceButton = event.target.closest('[data-sequence]');
-  if (wordButton) { if (wordButton.getAttribute('aria-busy') === 'true') { stop(); notify('已停止'); } else run([wordButton.dataset.word]); }
-  if (sourceButton) showSource(sourceButton.dataset.source);
-  if (sequenceButton) { const pair = catalog.pairs.find((item) => item.id === sequenceButton.dataset.sequence); if (pair) run(state.reverse ? [...pair.wordIds].reverse() : pair.wordIds); }
-};
-$('#close-dialog').onclick = () => $('#source-dialog').close();
-$('#reset').onclick = reset;
-$('#clear-empty').onclick = reset;
-$('#copy').onclick = async () => {
-  const text = visible.map((pair) => (state.reverse ? [...pair.wordIds].reverse() : pair.wordIds).map((wordId) => `${wordId} ${wordCopyNotation(catalog.words[wordId], pair)}`).join(' ↔ ')).join('\n');
-  try { await navigator.clipboard.writeText(text); notify(`已复制 ${visible.length} 组词对`); } catch { notify('浏览器未允许复制，请手动选择词对文字。'); }
-};
-window.addEventListener('pagehide', stop);
-
-async function loadData() {
-  if (window.__SOUND_PAIRS_CATALOG__ && window.__SOUND_PAIRS_AUDIO_MAP__ && window.__SOUND_PAIRS_PHONEME_GUIDE__) return [window.__SOUND_PAIRS_CATALOG__, window.__SOUND_PAIRS_AUDIO_MAP__, window.__SOUND_PAIRS_PHONEME_GUIDE__];
-  return Promise.all(['data/catalog.json','data/audio-map.json','data/phoneme-guide.json'].map((path) => fetch(path).then((response) => { if (!response.ok) throw new Error(response.status); return response.json(); })));
-}
-
-try {
-  const responses = await loadData();
-  [catalog, audioMap, phonemeGuideData] = responses;
-  phonemeGuide = phonemeGuideData?.sounds || {};
-  phonemeAudioDefaults = phonemeGuideData?.audioDefaults || {};
-  const query = new URLSearchParams(location.search);
-  const oldContrast = query.get('contrast');
-  const contrast = catalog.contrasts.find((item) => item.id === oldContrast);
-  state.soundA = legacySoundId(query.get('soundA') || query.get('phonemeA') || query.get('a')) || contrast?.sound_ids?.[0] || state.soundA;
-  state.soundB = legacySoundId(query.get('soundB') || query.get('phonemeB') || query.get('b')) || contrast?.sound_ids?.[1] || state.soundB;
-  for (const key of ['activeSlot','category','position','search','notation']) if (query.has(key)) state[key] = query.get(key);
-  if (query.has('reverse')) state.reverse = query.get('reverse') === 'true';
-  if (!Object.keys(categoryLabels).includes(state.category)) state.category = 'all';
-  if (!Object.keys(positionLabels).includes(state.position)) state.position = 'all';
-  if (!['A','B'].includes(state.activeSlot)) state.activeSlot = 'A';
-  if (!['ipa','dj','kk','modernBritish','modernAmerican','compare'].includes(state.notation)) state.notation = 'ipa';
-  $('#search').value = state.search;
-  $('#category').value = state.category;
-  render();
-} catch (error) {
-  $('#contrast-title').textContent = '词库暂时未能加载';
-  $('#hint').textContent = '请刷新页面；如果数据仍未显示，再通过本地网站服务打开本页。';
-  notify('加载失败，请检查数据文件或本地服务。');
-}
+  if(location.hash==='#about')about(false);
 })();

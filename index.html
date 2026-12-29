@@ -1,7 +1,165 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163d36"><title>Emma's Minimal Pairs Studio</title><link rel="stylesheet" href="style.css?v=20260915-1"></head><body>
-<header><a class="brand" href="./"><span class="brand-icon">ııı</span><span>Emma's Minimal Pairs Studio</span></a><div class="header-tools"><div class="notation-switcher" role="group" aria-label="Notation Display Switcher"><span>Notation Display</span><button data-notation="ipa" aria-pressed="true">Modern IPA</button><button data-notation="dj" aria-pressed="false">DJ</button><button data-notation="kk" aria-pressed="false">KK</button><button data-notation="compare" aria-pressed="false">Compare</button></div><a href="notation-comparison.html">音标体系对照 ↗</a><a href="#about">关于真人录音 ↗</a></div></header>
-<main><section class="hero"><div><div class="eyebrow">THE MINIMAL PAIR STUDIO · 美式英语</div><h1>Emma's Minimal<br>Pairs Studio</h1><p>把相近的声音放在一起，用真人录音，慢慢听清差别。</p></div><div class="hero-art" aria-hidden="true"><div class="sound-orbit"><span class="orbit-ring ring-one"></span><span class="orbit-ring ring-two"></span><span class="orbit-core"></span></div><div class="signal-copy"><span>LISTEN</span><b>·</b><span>NOTICE</span></div><div class="wave" aria-hidden="true"><i style="--h:24%"></i><i style="--h:42%"></i><i style="--h:68%"></i><i style="--h:92%"></i><i style="--h:56%"></i><i style="--h:34%"></i><i style="--h:76%"></i><i style="--h:48%"></i><i style="--h:28%"></i><i style="--h:62%"></i></div><small>REAL VOICES · CLEAR CONTRASTS</small></div></section>
-<div class="workspace"><aside class="picker"><div class="eyebrow">01 / 选择声音</div><h2>在音标图上点两个音。</h2><p class="picker-copy">先选音素 A，再选音素 B。页面会从词库中找出只差这一个音的词对。</p><div class="selection" role="group" aria-label="当前音素选择"><button id="slot-a" class="slot active" aria-pressed="true"><span>音素 A</span><strong>—</strong></button><span class="selection-arrow">↔</span><button id="slot-b" class="slot" aria-pressed="false"><span>音素 B</span><strong>—</strong></button></div><button id="clear-selection" class="clear-selection">清空选择</button><div class="chart-block"><div class="chart-label">元音</div><div id="vowels" class="phoneme-chart" role="group" aria-label="元音音标"></div><div class="chart-label">辅音</div><div id="consonants" class="phoneme-chart" role="group" aria-label="辅音音标"></div></div><div class="sidebar-note">点击当前已选音素可重新选择。<br>相同音素不能组成 minimal pair。</div></aside>
-<section id="practice" class="practice" hidden aria-label="词对练习"><div class="practice-head"><div><div class="eyebrow">02 / 听音与对比</div><h2 id="contrast-title">先选择两个音素</h2></div><button id="swap" class="light">⇄ 交换顺序</button></div><p id="hint" class="hint">从上方音标图中选择音素 A 和音素 B。</p><details id="articulation" class="articulation" hidden><summary><span><span class="eyebrow">HOW THE SOUND IS MADE</span><strong>展开舌位与嘴形详情</strong></span><span class="detail-chevron" aria-hidden="true">⌄</span></summary><div id="articulation-content"></div></details><div class="filters"><div class="segments" role="group" aria-label="变化音素的位置"><button data-position="all" aria-pressed="true">全部位置</button><button data-position="initial" aria-pressed="false">词首</button><button data-position="medial" aria-pressed="false">词中</button><button data-position="final" aria-pressed="false">词尾</button></div><label class="category-filter"><span class="sr">发音特征</span><select id="category"><option value="all">全部特征</option><option value="vowel">元音音质</option><option value="voicing">清浊 Voicing</option><option value="place">部位 Place</option><option value="manner">方式 Manner</option></select></label><label class="search"><span class="sr">搜索单词或中文词义</span><input id="search" placeholder="搜索单词或词义…" type="search"></label></div><div class="result-bar"><span id="count" aria-live="polite"></span><span class="audio-only-note">仅显示两边都有真人美音的词对</span><button id="copy" class="text-button">复制词对 ↗</button><button id="reset" class="text-button">重置</button></div><div id="cards" class="cards"></div><div id="empty" hidden><h3>这两个音暂时没有可播放词对</h3><p>试试另一个音素组合，或清除筛选。</p><button id="clear-empty">回到音标图</button></div></section></div>
-<section id="about" class="about"><div><div class="eyebrow">REAL VOICES, TRACEABLE SOURCES</div><h2>每一个声音，都有出处。</h2><p>单词卡片使用 Wikimedia Commons 的真人美音录音；40 个音标按钮使用 Sounds American IPA Chart 的真人音素样本，原始音频只按时间片段播放，并在舌位详情中标明作者、口音、许可与来源。</p></div><div><h3>录音缺口单独维护。</h3><p>尚未完成真人音频核验的词会留在补录清单，不会出现在练习结果，也不会用合成语音代替。音素样本遵循 Sounds American 的 CC BY-NC-ND 4.0 条款，仅限非商业使用。</p><a href="https://soundsamerican.net/" target="_blank" rel="noopener">Sounds American ↗</a>　<a href="https://soundsamerican.net/article/terms_of_use" target="_blank" rel="noopener">许可条款 ↗</a><br><a href="data/audio-map.json" target="_blank" rel="noopener">查看音频映射 ↗</a>　<a href="data/audio-gaps.json" target="_blank" rel="noopener">查看待补录清单 ↗</a></div></section>
-</main><footer>Emma's Minimal Pairs Studio / 原创发音练习室 <span id="footer-stats">真人录音词对 · 40 个可选音素</span></footer><div id="status" role="status" aria-live="polite"></div><dialog id="source-dialog"><div class="dialog-top"><h2>录音来源</h2><button id="close-dialog" aria-label="关闭来源详情">✕</button></div><div id="source-content"></div></dialog><script src="data/catalog.js?v=20260915-1"></script><script src="data/audio-map.js?v=20260915-1"></script><script src="data/phoneme-guide.js?v=20260915-1"></script><script src="app.js?v=20260915-1"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#684ce3">
+  <title>Emma’s Minimal Pairs Studio · 英语音标学习</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap row">
+    <a class="brand row" href="index.html" lang="en"><img src="mark.svg" width="40" height="40" alt="">Emma’s <span><b>Minimal Pairs </b>Studio</span></a>
+    <nav aria-label="主导航" class="row">
+      <button data-page="learn"><i data-icon="chart"></i>音标学习</button>
+      <button data-page="pairs"><i data-icon="ear"></i>词对练习</button>
+      <button data-page="compare"><i data-icon="book"></i>音标对照</button>
+    </nav>
+    <div class="actions row">
+      <button id="automatic" aria-checked="true" role="switch">自动发音<span class="toggle"></span></button>
+      <button id="help" class="icon" aria-label="使用帮助与录音来源" title="使用帮助与录音来源"><i data-icon="help"></i></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="workspace" class="workspace">
+    <div class="library">
+      <section class="panel board" id="board">
+        <div class="row spread">
+          <h1>美式音标表</h1>
+          <div class="tabs" role="group" aria-label="切换音标体系">
+            <button data-notation="ipa" title="美式宽式 IPA">IPA</button><button data-notation="dj" title="常见教材 DJ">DJ</button><button data-notation="kk" title="美式 KK">KK</button>
+          </div>
+        </div>
+        <div class="group vowels">
+          <h2>元音 <span>Vowels</span><small>16</small></h2>
+          <div id="vowels" class="keys" role="group" aria-label="元音"></div>
+        </div>
+        <div class="group consonants">
+          <h2>辅音 <span>Consonants</span><small>24</small></h2>
+          <div id="consonants" class="keys" role="group" aria-label="辅音"></div>
+        </div>
+        <div id="board-note" class="row"><i data-icon="pointer"></i><span></span></div>
+      </section>
+      <button class="launch panel" id="launch">
+        <svg class="headset" viewBox="0 0 94 86" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="arch" x1=".2" x2=".9" y2="1"><stop stop-color="#b39aff"/><stop offset=".56" stop-color="#8664f8"/><stop offset="1" stop-color="#5836cf"/></linearGradient>
+            <linearGradient id="ear" x1="0" x2=".8" y2=".85"><stop stop-color="#d6c5ff"/><stop offset=".5" stop-color="#997dff"/><stop offset="1" stop-color="#7854f0"/></linearGradient>
+          </defs>
+          <g transform="rotate(-13 47 43)" stroke-linecap="round">
+            <path d="M14 52V41C14 0 80 0 80 41V53" stroke="#543bb6" stroke-width="8"/>
+            <path d="M14 48V39C14 -1 80 -1 80 39V48" stroke="url(#arch)" stroke-width="9"/>
+            <path d="M14 36C16 10 48 1 67 15" stroke="#d6caff" stroke-width="2"/>
+            <rect x="7" y="42" width="19" height="30" rx="9" fill="url(#ear)"/>
+            <rect x="70" y="42" width="19" height="30" rx="9" fill="url(#ear)"/>
+            <rect x="17" y="38" width="14" height="38" rx="7" fill="url(#arch)"/>
+            <rect x="63" y="38" width="14" height="38" rx="7" fill="url(#arch)"/>
+            <path d="M37 55v5m6-10v14m6-19v23m6-16v10" stroke="#835cf4" stroke-width="3.6"/>
+          </g>
+          <path d="M83 5L85 11L91 13L85 15L83 21L81 15L75 13L81 11Z" fill="#aa83ff"/>
+        </svg>
+        <span class="launch-copy"><strong>易混音练习</strong><span id="suggestion"></span></span>
+        <span class="launch-link">去练习<i data-icon="arrow"></i></span>
+      </button>
+    </div>
+    <section id="lesson" class="panel lesson" aria-label="发音示范">
+      <div class="sound-intro row">
+        <div class="row headline" aria-live="polite">
+          <div class="symbol" id="symbol"></div>
+          <button class="speaker" id="listen" title="播放真人发音" aria-label="播放真人发音"><i data-icon="volume"></i></button>
+        </div>
+        <div class="examples"><h2 id="sound-name"></h2><div id="examples" lang="en"></div></div>
+        <div class="stepper row">
+          <button class="icon" id="prev" title="上一个音" aria-label="上一个音"><i data-icon="left"></i></button>
+          <button class="icon" id="next" title="下一个音" aria-label="下一个音"><i data-icon="right"></i></button>
+        </div>
+      </div>
+      <div id="stage-slot">
+        <div id="stage">
+          <div class="stage-head row spread">
+            <span class="row"><i data-icon="layers"></i>口腔透视</span>
+            <button class="icon" id="expand" title="放大透视图" aria-label="放大透视图"><i data-icon="maximize"></i></button>
+          </div>
+          <div id="model"></div>
+          <div class="player row">
+            <button id="animate" class="icon" title="播放动画" aria-label="播放动画"><i data-icon="play"></i></button>
+            <span id="phase"></span>
+            <button class="link" id="target" hidden>看起音</button>
+            <input type="range" id="timeline" min="0" max="1000" value="1000" aria-label="发音动作进度">
+            <button id="speed" title="切换半速与原速" aria-label="切换动画速度">1×</button>
+            <button id="replay" class="icon" title="从头演示" aria-label="从头演示"><i data-icon="replay"></i></button>
+          </div>
+        </div>
+      </div>
+      <section class="points">
+        <div class="row spread"><h3>发音要点</h3><button id="jump-print" class="link">查看印刷体<i data-icon="down"></i></button></div>
+        <dl>
+          <div><dt><i data-icon="tongue"></i>舌位</dt><dd id="tongue"></dd></div>
+          <div><dt><i data-icon="lips"></i>唇形</dt><dd id="lips"></dd></div>
+          <div><dt><i data-icon="wave"></i>声带</dt><dd id="voice"></dd></div>
+        </dl>
+        <p class="tip"><i data-icon="bulb"></i><span id="tip"></span></p>
+      </section>
+      <button id="choose-again" class="link mobile"><i data-icon="chart"></i>回到音标表</button>
+    </section>
+    <section id="practice" class="panel" hidden aria-label="词对练习">
+      <div class="row spread"><h2>词对练习</h2><button class="link" id="clear-pair"><i data-icon="replay"></i>重新选音</button></div>
+      <div class="slots">
+        <button id="slot-a" data-slot="A"></button>
+        <button id="swap" class="icon" aria-label="交换两个音" title="交换两个音"><i data-icon="swap"></i></button>
+        <button id="slot-b" data-slot="B"></button>
+      </div>
+      <p id="hint"></p>
+      <details id="duo"><summary>对比两个音的发音要点</summary><div id="compare-points"></div></details>
+      <div class="filters row">
+        <label><span class="sr">搜索单词或中文</span><i data-icon="search"></i><input id="search" type="search" placeholder="搜索单词或中文"></label>
+        <select id="position" aria-label="变化音素位置"><option value="all">全部位置</option><option value="initial">词首</option><option value="medial">词中</option><option value="final">词尾</option></select>
+        <select id="category" aria-label="发音特征"><option value="all">全部特征</option><option value="vowel">元音</option><option value="voicing">清浊</option><option value="place">部位</option><option value="manner">方式</option></select>
+      </div>
+      <div class="row result-info"><span id="count" aria-live="polite"></span><button class="link" id="reset">重置筛选</button><button id="copy" class="link"><i data-icon="copy"></i>复制词对</button></div>
+      <div id="cards"></div>
+      <div id="empty"><strong></strong><div class="chips"></div></div>
+    </section>
+  </div>
+  <section class="panel print" id="print" aria-label="印刷体与标音">
+    <div class="spread row print-heading">
+      <h2><i data-icon="type"></i>印刷体对照</h2>
+      <div id="variants" class="row" role="group" aria-label="选择要比较的写法"></div>
+      <button id="magnify" class="link"><i data-icon="zoom"></i>放大辨认</button>
+    </div>
+    <div id="fonts"></div>
+    <p id="spelling"></p>
+    <div id="forms" class="row"></div>
+  </section>
+  <section class="panel reference" id="comparison" hidden>
+    <div class="row spread"><h1>音标对照</h1><div class="tabs"><button data-kind="all">全部</button><button data-kind="vowel">元音</button><button data-kind="consonant">辅音</button></div></div>
+    <p>按例词横向比较常见写法。彩色标出与本站美式 IPA 不同的符号。英美口音的实际发音也可能有差别。</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>例词</th><th>美式 IPA</th><th>教材 DJ</th><th>KK</th><th>常见英式</th><th>常见美式</th><th>发音与字形</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+</main>
+<footer class="wrap row spread">
+  <span lang="en">Emma’s Minimal Pairs Studio</span>
+  <button id="about">真人录音与资料来源<i data-icon="external"></i></button>
+</footer>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="row spread"><h2 id="modal-title"></h2><button class="icon" id="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="status" role="status" aria-live="polite"></div>
+<noscript>请启用 JavaScript 来查看和播放音标。</noscript>
+<script src="data/catalog.js?v=3"></script>
+<script src="data/audio-map.js"></script>
+<script src="data/phoneme-guide.js?v=3"></script>
+<script src="data/teaching.js?v=3"></script>
+<script src="audio.js?v=3"></script>
+<script src="tract.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>

@@ -43,5 +43,5 @@ for sound_id, item in g['sounds'].items():
 gaps=[dict(word=w,ipa=c['words'][w]['ipa'],status=a.get(w,{}).get('status','missing'),reason=a.get(w,{}).get('reason','No approved asset'),nextAction='Find licensed en-US recording or commission a human recording; verify word sense, speaker, license and listening quality.') for w in c['words'] if a.get(w,{}).get('status')!='licensed']
 (r/'data/audio-gaps.json').write_text(json.dumps(gaps,ensure_ascii=False,indent=2))
 ready=sum(all(a.get(w,{}).get('status')=='licensed' for w in p['wordIds']) for p in c['pairs'])
-direct=sum(bool(item.get('audioFile') or item.get('sampleFile') or item.get('sampleUrl')) for item in g['sounds'].values())
-print(f'Validated {len(c["pairs"])} minimal pairs; {len(c["words"])-len(gaps)} licensed words; {ready} complete pairs; {len(gaps)} gaps; {direct}/{len(guide_symbols)} phoneme samples mapped.')
+direct=sum(bool(item.get('audioFile') or item.get('sampleFile') or item.get('sampleUrl')) for key,item in g['sounds'].items() if key in inventory_ids)
+print(f'Validated {len(c["pairs"])} minimal pairs; {len(c["words"])-len(gaps)} licensed words; {ready} complete pairs; {len(gaps)} gaps; {direct}/{len(inventory_ids)} phoneme samples mapped.')

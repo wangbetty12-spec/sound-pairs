@@ -1,0 +1,49 @@
+/* Local IPA subsets, SIL Open Font License 1.1. Sources and notices in README.md. */
+
+@font-face {
+  font-family: "Studio Text";
+  src: url("./studio-text.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Studio Book";
+  src: url("./studio-book.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Studio School";
+  src: url("./studio-school.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Studio Sans";
+  src: url("./studio-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Studio Mono";
+  src: url("./studio-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Studio Italic";
+  src: url("./studio-italic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}

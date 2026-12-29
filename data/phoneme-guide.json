@@ -298,7 +298,7 @@
       "sound_id": "vowel-lot",
       "notations": {
         "ipa": "ɑ",
-        "dj": "ɑː",
+        "dj": "ɒ",
         "kk": "ɑ",
         "modernBritish": "ɒ",
         "modernAmerican": "ɑ"
@@ -496,8 +496,8 @@
       "sound_id": "vowel-nurse",
       "notations": {
         "ipa": "ɝ",
-        "dj": "ɜːr",
-        "kk": "ɜr",
+        "dj": "ɜː",
+        "kk": "ɝ",
         "modernBritish": "ɜː",
         "modernAmerican": "ɝ"
       },
@@ -529,8 +529,8 @@
       "sound_id": "vowel-r-colored-schwa",
       "notations": {
         "ipa": "ɚ",
-        "dj": "ə(r)",
-        "kk": "ər",
+        "dj": "ə",
+        "kk": "ɚ",
         "modernBritish": "ə",
         "modernAmerican": "ɚ"
       },
@@ -870,7 +870,7 @@
     "consonant-th": {
       "category": "consonant",
       "name": "清齿间擦音",
-      "summary": "舌尖轻放在上下齿之间，气流从舌尖两侧擦过。",
+      "summary": "舌尖轻触上齿下缘，气流从舌尖与上齿之间擦过。",
       "tongue": "舌尖略伸出齿缘，舌面保持平放",
       "lips": "嘴唇自然放松",
       "jaw": "开口小，齿间留出窄缝",
